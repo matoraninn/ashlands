@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feFlood flood-color="#c4473a" flood-opacity="0.7"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M32 8 C32 8, 18 28, 18 40 C18 48, 24 54, 32 54 C40 54, 46 48, 46 40 C46 28, 32 8, 32 8 Z" 
+        fill="#c4473a" filter="url(#glow)" stroke="#8b1a1a" stroke-width="1.5"/>
+  <ellipse cx="26" cy="38" rx="3" ry="5" fill="#e8655a" opacity="0.5"/>
+</svg>
