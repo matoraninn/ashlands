@@ -726,7 +726,7 @@
             <caption>Пассивные бонусы S.P.E.C.I.A.L.</caption>
             <thead><tr><th>Стат</th><th><span class="badge base">Р1</span></th><th><span class="badge master">Р2</span></th><th><span class="badge legend">Р3</span></th></tr></thead>
             <tbody>
-              <tr><td class="key"><span class="stat-key">S</span> Сила</td><td>Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару</td><td>Средняя броня и пехотный щит. 1.5H в одной руке, 2H в двух. Превышение класса: -1 AP к пулу</td><td>Тяжелые латы и осадная павеза. Два двуручника или Двуручник+Щит без штрафов</td></tr>
+              <tr><td class="key"><span class="stat-key">S</span> Сила</td><td>Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару</td><td>Средняя броня и пехотный щит. 1.5H в одной руке, 2H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару/действию</td><td>Тяжелые латы и осадная павеза. Два двуручника или Двуручник+Щит без штрафов</td></tr>
               <tr><td class="key"><span class="stat-key">P</span> Восприятие</td><td>Штраф VATS: -4 конечности / -6 голова</td><td>Штраф VATS: -2 конечности / -4 голова. Приоритет хода</td><td>Штраф VATS: 0 конечности / -2 голова. Наивысший приоритет</td></tr>
               <tr><td class="key"><span class="stat-key">E</span> Выносливость</td><td>Естественный True DR: +0</td><td>Естественный True DR: +1</td><td>Естественный True DR: +2</td></tr>
               <tr><td class="key"><span class="stat-key">C</span> Харизма</td><td>Питомец 3 AP</td><td>Питомец 4 AP. Раунд 1: +2 союзникам или -2 врагам</td><td>Питомец 5 AP. Раунд 1: +4 союзникам или -4 врагам</td></tr>
@@ -749,7 +749,7 @@
               <tr><td class="key">Слоты модификаций</td><td>1 / 2 / 3</td><td>по рангу <span class="stat-key">I</span></td></tr>
               <tr><td class="key">Стойкость (True DR)</td><td>0 / 1 / 2</td><td>по рангу <span class="stat-key">E</span></td></tr>
               <tr><td class="key">Порог VATS</td><td>= <span class="stat-key">E</span></td><td>«Император» (IV): +3</td></tr>
-              <tr><td class="key">Скорость</td><td><span class="slot">формула</span></td><td>гексов за 1 AP</td></tr>
+              <tr><td class="key">Скорость</td><td>⌈max(A, E) / 2⌉</td><td>гексов за 1 AP</td></tr>
             </tbody>
           </table>
         </div>
@@ -817,11 +817,11 @@
         <div class="table-wrap">
           <table class="rb-table">
             <caption>Классы доспехов</caption>
-            <thead><tr><th>Класс</th><th>Требуемый ранг <span class="stat-key">S</span></th></tr></thead>
+            <thead><tr><th>Класс</th><th>Требуемый ранг <span class="stat-key">S</span></th><th>Превышение класса</th></tr></thead>
             <tbody>
-              <tr><td class="key">Лёгкая броня</td><td><span class="badge base">Р1</span></td></tr>
-              <tr><td class="key">Средняя броня</td><td><span class="badge master">Р2</span></td></tr>
-              <tr><td class="key">Тяжёлые латы</td><td><span class="badge legend">Р3</span></td></tr>
+              <tr><td class="key">Лёгкая броня</td><td><span class="badge base">Р1</span></td><td>—</td></tr>
+              <tr><td class="key">Средняя броня</td><td><span class="badge master">Р2</span></td><td><span class="mod-neg">−1 AP</span> к пулу </td></tr>
+              <tr><td class="key">Тяжёлые латы</td><td><span class="badge legend">Р3</span></td><td><span class="mod-neg">−1 AP</span> к пулу </td></tr>
             </tbody>
           </table>
         </div>
@@ -833,8 +833,8 @@
             <caption>Хват по рангу Силы</caption>
             <thead><tr><th>Ранг <span class="stat-key">S</span></th><th>В одной руке</th><th>В двух руках</th><th>Щит</th><th>Превышение класса</th></tr></thead>
             <tbody>
-              <tr><td><span class="badge base">Р1</span></td><td class="key">1H</td><td class="key">1.5H</td><td>Баклер</td><td><span class="mod-neg">−1 AP</span> к пулу или <span class="mod-neg">+1 AP</span> к удару</td></tr>
-              <tr><td><span class="badge master">Р2</span></td><td class="key">1.5H</td><td class="key">2H</td><td>Пехотный щит</td><td><span class="mod-neg">−1 AP</span> к пулу</td></tr>
+              <tr><td><span class="badge base">Р1</span></td><td class="key">1H</td><td class="key">1.5H</td><td>Баклер</td><td><span class="mod-neg">+1 AP</span> к удару/действию</td></tr>
+              <tr><td><span class="badge master">Р2</span></td><td class="key">1.5H</td><td class="key">2H</td><td>Пехотный щит</td><td><span class="mod-neg">+1 AP</span> к удару/действию</td></tr>
               <tr><td><span class="badge legend">Р3</span></td><td class="key">2H</td><td class="key">2H × 2</td><td>Осадная павеза</td><td>Двуручник + щит без штрафов</td></tr>
             </tbody>
           </table>
