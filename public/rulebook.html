@@ -1,0 +1,1100 @@
+start public\rulebook.html<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Рулбук — Хроники Пепельных Земель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #131210;
+    --panel: #1e1c19;
+    --panel-2: #262320;
+    --line: #3a342d;
+    --rust: #a5532c;
+    --rust-hi: #d07a45;
+    --bone: #ddd3c2;
+    --ash: #8d857a;
+    --danger: #c4473a;
+    --gold: #c9a04a;
+    --gold-hi: #f3d98a;
+    --violet: #7e22ce;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at top, rgba(165,83,44,0.12), transparent 60%),
+      var(--bg);
+    color: var(--bone);
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #1b1916, #161411);
+    box-shadow: 0 0 0 4px #0e0d0b, 0 0 0 5px var(--line), 0 20px 50px rgba(0,0,0,0.6);
+    padding: 24px;
+    position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; width: 18px; height: 18px;
+    border: 2px solid var(--rust);
+  }
+  .sheet::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+  h1, h2, h3, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 {
+    margin: 0; font-size: clamp(22px, 5vw, 32px); font-weight: 900;
+    text-transform: uppercase; color: var(--bone); text-shadow: 0 2px 0 #000;
+  }
+  .subtitle { color: var(--ash); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .divider {
+    height: 8px; margin: 12px auto 0; max-width: 360px;
+    background: linear-gradient(90deg, transparent, var(--rust), transparent) center / 100% 1px no-repeat;
+    position: relative;
+  }
+  .divider::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+    background: var(--violet); transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 6px rgba(168,85,247,.7);
+  }
+
+  /* НАВИГАЦИЯ */
+  .site-nav { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px; }
+  .nav-link {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 10px 18px; background: var(--panel); border: 1px solid var(--line);
+    color: var(--ash); text-decoration: none; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--bone); border-color: var(--rust); }
+  .nav-link.active {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px rgba(165,83,44,0.15);
+  }
+  .nav-link.disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* МАКЕТ */
+  .rb-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  @media (min-width: 860px) { .rb-layout { grid-template-columns: 240px minmax(0, 1fr); } }
+
+  /* ОГЛАВЛЕНИЕ */
+  .toc {
+    background: var(--panel); border: 1px solid var(--line);
+    border-top: 2px solid var(--rust);
+    position: relative;
+  }
+  @media (min-width: 860px) {
+    .toc { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  }
+  .toc::after {
+    content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 8px;
+    background: var(--violet); transform: translateX(-50%) rotate(45deg);
+    box-shadow: 0 0 8px rgba(168,85,247,.8);
+  }
+  .toc summary {
+    list-style: none; cursor: pointer; padding: 14px 16px 10px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary .chev { transition: transform .2s; color: var(--ash); font-size: 10px; }
+  .toc details[open] summary .chev { transform: rotate(180deg); }
+  @media (min-width: 860px) { .toc summary { cursor: default; } .toc summary .chev { display: none; } }
+  .toc-search { padding: 0 12px 10px; }
+  .toc-search input {
+    width: 100%; background: var(--panel-2); color: var(--bone);
+    border: 1px solid var(--line); padding: 8px 10px; font: inherit; font-size: 13px;
+  }
+  .toc-search input:focus { outline: none; border-color: var(--rust); }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc > details > ol { padding: 0 0 12px; }
+  .toc-group { border-top: 1px solid #2c2823; }
+  .toc-group > a {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 10px 16px; text-decoration: none; color: var(--bone);
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .06em;
+    border-left: 3px solid transparent; transition: background .2s, border-color .2s, color .2s;
+  }
+  .toc-group > a .num { color: var(--rust-hi); font-size: 11px; min-width: 18px; }
+  .toc-sub a {
+    display: block; padding: 5px 16px 5px 47px; font-size: 13px;
+    color: var(--ash); text-decoration: none; border-left: 3px solid transparent;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .toc a:hover { color: var(--bone); background: rgba(165,83,44,.08); }
+  .toc a.current { color: var(--gold-hi); border-left-color: var(--gold); background: linear-gradient(90deg, rgba(201,160,74,.12), transparent); }
+  .toc-group > a.current .num { color: var(--gold); }
+  .toc-empty { padding: 8px 16px; font-size: 12px; color: var(--ash); font-style: italic; }
+
+  /* КОНТЕНТ */
+  .rb-content { min-width: 0; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 20px; margin-bottom: 16px;
+  }
+  .rb-chapter { scroll-margin-top: 16px; }
+  .chapter-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .chapter-num {
+    font-family: "Cinzel", serif; font-weight: 900; font-size: 26px;
+    color: var(--gold); text-shadow: 0 0 10px rgba(201,160,74,.35);
+    width: 52px; height: 52px; flex: 0 0 auto; display: grid; place-items: center;
+    border: 1px solid #5a4a2a; background: radial-gradient(circle, #2a2216, #17130e);
+  }
+  h2 {
+    font-size: clamp(16px, 2.6vw, 20px); text-transform: uppercase; color: var(--bone);
+    margin: 0; line-height: 1.25;
+  }
+  .chapter-en { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--rust-hi); margin-top: 2px; }
+  .chapter-lead { color: var(--ash); font-style: italic; margin: 12px 0 4px; }
+
+  h3 {
+    font-size: 14px; text-transform: uppercase; color: var(--rust-hi);
+    margin: 26px 0 12px; display: flex; align-items: center; gap: 10px;
+    scroll-margin-top: 16px;
+  }
+  h3::before {
+    content: ""; width: 7px; height: 7px; flex: 0 0 auto;
+    background: var(--violet); transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(168,85,247,.7);
+  }
+  h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #4c1d95, var(--line) 30%, var(--line)); }
+  h3 .anchor { color: var(--ash); text-decoration: none; font-size: 12px; opacity: 0; transition: opacity .2s; order: 2; }
+  h3:hover .anchor, h3 .anchor:focus { opacity: 1; }
+  h3 .anchor:hover { color: var(--gold); }
+  h4 { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 18px 0 8px; }
+  p { margin: 0 0 12px; }
+  strong { color: var(--gold-hi); font-weight: 700; }
+  .stat-key {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px; line-height: 1;
+    display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;
+    border: 1px solid var(--rust); color: var(--rust-hi); background: #1a1714;
+    vertical-align: middle; box-sizing: border-box;
+  }
+  /* ФОРМУЛЫ В ТАБЛИЦАХ: единая базовая линия для плашек и знаков */
+  .rb-formula {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    vertical-align: middle; line-height: 1;
+  }
+  .rb-formula .op { color: var(--ash); display: inline-flex; align-items: center; }
+  .rb-formula .fn,
+  .rb-formula .grp { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+  .rb-formula .fn { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .04em; color: var(--bone); }
+  .term { color: var(--gold-hi); border-bottom: 1px dotted var(--gold); }
+
+  /* СПИСКИ */
+  .rb-list { list-style: none; margin: 0 0 14px; padding: 0; }
+  .rb-list li { position: relative; padding: 4px 0 4px 22px; }
+  .rb-list li::before {
+    content: ""; position: absolute; left: 4px; top: 13px; width: 6px; height: 6px;
+    background: var(--rust); transform: rotate(45deg);
+  }
+  .rb-steps { list-style: none; counter-reset: step; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+  .rb-steps li {
+    counter-increment: step; position: relative;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 12px 14px 12px 58px; min-height: 52px;
+  }
+  .rb-steps li::before {
+    content: counter(step, upper-roman);
+    position: absolute; left: 0; top: 0; bottom: 0; width: 44px;
+    display: grid; place-items: center;
+    font-family: "Cinzel", serif; font-weight: 900; font-size: 14px; color: var(--gold);
+    background: #1a1612; border-right: 1px solid var(--line);
+  }
+  .rb-steps .step-title { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .06em; color: var(--bone); display: block; margin-bottom: 2px; }
+  .rb-steps .step-text { font-size: 14px; color: var(--ash); }
+
+  /* CALLOUT */
+  .callout {
+    position: relative; margin: 14px 0; padding: 14px 16px 14px 18px;
+    background: #171411; border: 1px solid #4a3a2a; border-left: 3px solid var(--gold);
+  }
+  .callout-label {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+  }
+  .callout-label svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .callout.blood {
+    border-color: #5c2a1a; border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(196,71,58,.10), #171411 60%);
+  }
+  .callout.blood .callout-label { color: #e8655a; }
+  .callout.example { border-color: var(--line); border-left-color: var(--ash); border-left-style: dashed; }
+  .callout.example .callout-label { color: var(--ash); }
+  .callout.arcane { border-color: #3b2560; border-left-color: #a855f7; background: linear-gradient(90deg, rgba(126,34,206,.10), #171411 60%); }
+  .callout.arcane .callout-label { color: #c084fc; }
+
+  /* КАРТОЧКИ */
+  .card-grid { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 14px; }
+  @media (min-width: 620px) { .card-grid.two { grid-template-columns: 1fr 1fr; } .card-grid.three { grid-template-columns: repeat(3, 1fr); } }
+  .rb-card {
+    background: linear-gradient(180deg, #24201c, #1c1916);
+    border: 1px solid var(--line); border-top: 2px solid var(--rust);
+    padding: 14px 16px; position: relative;
+  }
+  .rb-card.gold { border-top-color: var(--gold); }
+  .rb-card-kicker { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust-hi); }
+  .rb-card-title { font-family: "Cinzel", serif; font-size: 16px; font-weight: 700; color: var(--bone); text-transform: uppercase; letter-spacing: .06em; margin: 2px 0 6px; line-height: 1.2; }
+  .rb-card-sub { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ash); margin: -2px 0 8px; }
+  .rb-card p { font-size: 14px; margin-bottom: 8px; }
+  .rb-card p:last-child { margin-bottom: 0; }
+  .trait {
+    background: #171411; border: 1px solid #4a3a2a; border-left: 3px solid var(--gold);
+    padding: 10px 12px; margin-top: 8px;
+  }
+  .trait-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .trait-name { font-family: "Cinzel", serif; font-size: 15px; font-weight: 700; color: var(--gold-hi); margin: 2px 0 4px; text-shadow: 0 0 8px rgba(201,160,74,.35); }
+  .trait-text { margin: 0; font-size: 13.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+
+  .formula {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+    padding: 14px; margin: 12px 0; background: #14110e; border: 1px solid var(--line);
+    font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .06em; text-align: center;
+  }
+  .formula .op { color: var(--ash); }
+  .formula .res { color: var(--gold-hi); text-shadow: 0 0 8px rgba(201,160,74,.4); }
+
+  /* БЕЙДЖИ */
+  .badge {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 2px 8px; border: 1px solid; line-height: 1.5; white-space: nowrap; display: inline-block;
+  }
+  .badge.base { color: var(--ash); border-color: #4a443c; background: #24211d; }
+  .badge.master {
+    color: var(--gold-hi); border-color: var(--gold);
+    background: linear-gradient(180deg, #4a3a17, #2e2410);
+    box-shadow: 0 0 8px rgba(201,160,74,.45);
+  }
+  .badge.legend {
+    color: #fff1dc; border-color: #ff7a2f;
+    background: linear-gradient(180deg, #c2431a, #6e1c08);
+    box-shadow: 0 0 10px rgba(255,110,40,.6);
+  }
+  .badge.ap { color: #9fd6ff; border-color: #2f5f80; background: #14202a; }
+
+  /* ТАБЛИЦЫ */
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); background: #171411; }
+  .rb-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+  .rb-table caption {
+    caption-side: top; text-align: left; padding: 10px 12px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, rgba(201,160,74,.08), transparent);
+  }
+  .rb-table th {
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--rust-hi); text-align: left;
+    padding: 10px 12px; background: #1f1b17; border-bottom: 1px solid var(--rust);
+  }
+  .rb-table td { padding: 10px 12px; border-bottom: 1px solid #2c2823; vertical-align: top; }
+  .rb-table tbody tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+  .rb-table tbody tr:hover td { background: rgba(165,83,44,.07); }
+  .rb-table tbody tr:last-child td { border-bottom: 0; }
+  .rb-table td.key { font-family: "Cinzel", serif; font-weight: 700; color: var(--bone); white-space: nowrap; }
+  .rb-table td.num { font-family: "Cinzel", serif; font-weight: 700; color: var(--gold-hi); white-space: nowrap; text-align: center; }
+  .rb-table th.num { text-align: center; }
+  .table-wrap.narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
+  .rb-table.compact { min-width: 0; table-layout: fixed; }
+  .rb-table.compact th, .rb-table.compact td { text-align: center; padding-left: 16px; padding-right: 16px; }
+  .rb-table.compact td.num { font-size: 16px; }
+  .mod-pos, .rb-table td.mod-pos { color: #8fce7a; font-weight: 700; }
+  .mod-neg, .rb-table td.mod-neg { color: #e8655a; font-weight: 700; }
+
+  /* ПЛАШКА ДЛЯ ВСТАВКИ ТЕКСТА */
+  .slot {
+    border: 1px dashed #5a4d3c; background: repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 8px, transparent 8px 16px);
+    color: var(--ash); font-size: 13px; font-style: italic; padding: 10px 12px; margin: 0 0 12px;
+  }
+  .slot::before {
+    content: "✎ "; color: var(--gold); font-style: normal;
+  }
+  td .slot, li .slot { margin: 0; padding: 4px 8px; display: inline-block; }
+
+  .back-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 5;
+    width: 42px; height: 42px; display: grid; place-items: center;
+    background: var(--panel); border: 1px solid var(--rust); color: var(--gold);
+    font-family: "Cinzel", serif; font-weight: 900; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .back-top.show { opacity: 1; pointer-events: auto; }
+  .back-top:hover { transform: translateY(-2px); color: var(--gold-hi); }
+
+  .seal {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .seal, .seal-logo { background: transparent !important; border: none; box-shadow: none; }
+  .seal-logo {
+    display: block; width: 70px; height: 50px; margin: 0 auto 6px;
+    object-fit: contain; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.75));
+  }
+  .seal span {
+    font-family: "Orbitron", sans-serif; font-size: 9px; letter-spacing: .4em;
+    color: rgba(192,132,252,.8); text-transform: uppercase;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  a.inline { color: var(--rust-hi); text-decoration: none; border-bottom: 1px solid rgba(208,122,69,.4); }
+  a.inline:hover { color: var(--gold-hi); border-bottom-color: var(--gold); }
+  /* БОЕВАЯ СИСТЕМА */
+  .tier-card.ult { border-top-color: #e8655a; }
+  .tier-card.gold .rank-cost { color: var(--gold-hi); }
+  .tier-card.ult .rank-cost { color: #e8655a; }
+  .callout.rule { border-color: #5a4a38; border-left: 3px solid var(--gold); background: linear-gradient(90deg, rgba(201,160,74,.10), rgba(141,133,122,.06) 50%, #171411); box-shadow: 0 0 14px rgba(201,160,74,.08); }
+  .callout.rule .callout-label { color: var(--gold-hi); }
+  .callout.rule q { color: var(--gold-hi); font-style: italic; quotes: "«" "»"; }
+  .weapon-card { margin-bottom: 14px; }
+  .weapon-moves { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .weapon-moves li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; background: #14110e; border: 1px solid #2c2823; }
+  .weapon-moves .wtext { flex: 1 1 100%; font-size: 14px; }
+  .wbtn { font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; color: #f3e8d8; border: 1px solid var(--rust); background: linear-gradient(180deg, #8f4524, #6a3118); box-shadow: 0 2px 0 #3a1a0c; }
+  .wbtn.base { color: var(--bone); border-color: var(--line); background: linear-gradient(180deg, #2f2a25, #221e1a); box-shadow: 0 2px 0 #0e0d0b; }
+  .status-tag { display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 700; color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА [Кровотечение] ===== */
+  .status-tag.status-bleeding {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: #e8655a; border: 1px solid #6b2a22; background: #2a1411;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag.status-bleeding:hover,
+  .status-tag.status-bleeding:focus-visible {
+    color: #ff9d92; border-color: #a3402f; background: #3d1b16;
+    box-shadow: 0 0 10px rgba(196,71,58,.45);
+    outline: none;
+  }
+  /* ===== КАРТОЧКА СТАТУСА (якорь #status-bleeding) ===== */
+  .status-anchor {
+    margin-top: 18px; padding: 14px 16px; scroll-margin-top: 16px;
+    background: linear-gradient(180deg, #24201c, #1c1916);
+    border: 1px solid var(--line); border-left: 3px solid var(--danger);
+    transition: box-shadow .2s;
+  }
+  .status-anchor:target { box-shadow: 0 0 0 1px var(--danger), 0 0 24px rgba(196,71,58,.28); }
+  .status-anchor-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .status-anchor-icon {
+    flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center;
+    background: #171411; border: 1px solid #5c2a1a; box-shadow: inset 0 0 18px rgba(0,0,0,.7);
+  }
+  .status-anchor-icon svg {
+    width: 24px; height: 24px; color: var(--danger);
+    filter: drop-shadow(0 0 6px rgba(196,71,58,.65));
+  }
+  .status-anchor-title { flex: 1; min-width: 0; }
+  .status-anchor-name {
+    font-family: "Cinzel", serif; font-size: 16px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--bone); line-height: 1.2;
+  }
+  .status-anchor-en { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ash); margin-top: 2px; }
+  .status-anchor-label {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    padding: 3px 10px; border: 1px solid #7a3226; color: var(--danger);
+    background: rgba(196,71,58,.12);
+  }
+  .status-anchor-rows { margin: 12px 0 0; display: grid; gap: 8px; }
+  .status-anchor-row {
+    display: grid; gap: 2px; padding: 8px 10px;
+    background: #171411; border: 1px solid #2f2a24; border-left: 2px solid #4a3a2a;
+  }
+  .status-anchor-row dt {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--rust-hi);
+  }
+  .status-anchor-row dd { margin: 0; font-size: 13.5px; color: var(--bone); }
+  .status-anchor-row dd strong { color: var(--gold-hi); font-weight: 700; }
+  /* цепочка стаков ◆ → ◆ → ◆ → ◇ */
+  .stack-track {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .1em;
+    color: var(--ash);
+  }
+  .stack-track .pip {
+    width: 10px; height: 10px; transform: rotate(45deg);
+    background: var(--danger); box-shadow: 0 0 6px rgba(196,71,58,.7);
+  }
+  .stack-track .zero {
+    width: 10px; height: 10px; transform: rotate(45deg);
+    border: 1px solid #4a443c; background: transparent;
+  }
+  .status-anchor-text { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
+  /* РАНГИ МАСТЕРСТВА */
+  .rank-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #2c2823; }
+  .rank-cost { font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
+  .rank-card.gold .rank-cost { color: var(--gold-hi); }
+  .rank-card.ult { border-top-color: #e8655a; }
+  .rank-card.ult .rank-cost { color: #e8655a; text-shadow: 0 0 8px rgba(196,71,58,.4); }
+  .rank-dl { margin: 0; display: grid; gap: 4px; }
+  .rank-dl dt { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); margin-top: 4px; }
+  .rank-dl dd { margin: 0; font-size: 14px; }
+  /* ПРОКАЧКА */
+  .lvl-grid { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; }
+  .lvl-row {
+    display: grid; grid-template-columns: 120px 1fr 1.6fr; align-items: stretch;
+    background: #171411; border: 1px solid var(--line); position: relative;
+    transition: border-color .2s, background .2s;
+  }
+  .lvl-row:not(.lvl-head):hover { border-color: #5a4a38; background: #1b1814; }
+  .lvl-row > * { padding: 12px 14px; }
+  .lvl-row > * + * { border-left: 1px solid #2c2823; }
+  .lvl-head { background: transparent; border-color: transparent; border-bottom: 1px solid var(--rust); }
+  .lvl-head span { font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rust-hi); padding: 8px 14px; }
+  .lvl-head span + span { border-left: 0; }
+  .lvl-num { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+  .lvl-n {
+    width: 44px; height: 44px; display: grid; place-items: center;
+    font-family: "Cinzel", serif; font-size: 18px; font-weight: 900; color: var(--gold-hi);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: linear-gradient(180deg, #3a3024, #1a1610);
+  }
+  .lvl-tag { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash); margin-top: 4px; }
+  .lvl-stat, .lvl-dev { font-size: 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .lvl-stat { color: var(--bone); }
+  .lvl-cap { display: none; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--ash); }
+  .lvl-dev b { color: var(--bone); }
+  .lvl-ult { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #e8655a; text-shadow: 0 0 8px rgba(196,71,58,.45); }
+  .lvl-flag {
+    display: inline-block; align-self: flex-start; margin-bottom: 4px; padding: 2px 8px;
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .lvl-gold {
+    border-color: var(--gold); background: linear-gradient(90deg, rgba(201,160,74,.14), #171411 70%);
+    box-shadow: inset 3px 0 0 var(--gold), 0 0 14px rgba(201,160,74,.12);
+  }
+  .lvl-gold:not(.lvl-head):hover { border-color: var(--gold-hi); background: linear-gradient(90deg, rgba(201,160,74,.18), #1b1814 70%); }
+  .lvl-gold .lvl-tag { color: var(--gold); }
+  .lvl-gold .lvl-flag { color: #1a1410; background: linear-gradient(180deg, #f3d98a, #c9a04a); }
+  .lvl-gold .lvl-n { background: linear-gradient(180deg, #f3d98a, #9c7428); color: #1a1410; }
+  .lvl-flag.plain { padding: 0; color: var(--bone); }
+  .lvl-apex {
+    border-color: #7a2a5a;
+    background: radial-gradient(ellipse at 0% 50%, rgba(168,85,247,.22), transparent 55%), radial-gradient(ellipse at 100% 50%, rgba(196,71,58,.16), transparent 60%), #160f14;
+    box-shadow: inset 3px 0 0 #a855f7, 0 0 18px rgba(168,85,247,.28), 0 0 32px rgba(196,71,58,.12);
+    animation: apexGlow 3.2s ease-in-out infinite alternate;
+  }
+  .lvl-apex:not(.lvl-head):hover { border-color: #c084fc; }
+  .lvl-apex .lvl-tag { color: #c084fc; }
+  .lvl-apex .lvl-flag { color: #f5e9ff; background: linear-gradient(90deg, #7e22ce, #9b2335); box-shadow: 0 0 10px rgba(168,85,247,.5); }
+  .lvl-apex .lvl-n { background: linear-gradient(180deg, #c084fc, #6b1d4a); color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.5); }
+  .lvl-apex .lvl-dev { color: #ead9f7; }
+  @keyframes apexGlow {
+    from { box-shadow: inset 3px 0 0 #a855f7, 0 0 12px rgba(168,85,247,.2), 0 0 24px rgba(196,71,58,.08); }
+    to { box-shadow: inset 3px 0 0 #a855f7, 0 0 22px rgba(168,85,247,.38), 0 0 40px rgba(196,71,58,.18); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lvl-apex { animation: none; } }
+  @media (max-width: 640px) {
+    .lvl-head { display: none; }
+    .lvl-row { grid-template-columns: 64px 1fr; }
+    .lvl-num { grid-row: span 2; padding: 12px 6px; }
+    .lvl-row > .lvl-dev { border-top: 1px solid #2c2823; }
+    .lvl-cap { display: block; }
+    .lvl-tag { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet" id="top">
+  <nav class="site-nav" aria-label="Навигация по сайту">
+    <a class="nav-link" href="./index.html">Анкета</a>
+    <a class="nav-link" href="./schools.html">Кодекс</a>
+    <a class="nav-link active" href="./rulebook.html" aria-current="page">Рулбук</a>
+    <a class="nav-link" href="./lore.html">Лор</a>
+    <a class="nav-link" href="./statuses.html">Статусы</a>
+  </nav>
+
+  <header>
+    <h1>Рулбук</h1>
+    <div class="subtitle">Книга правил и механик Пепельных Земель</div>
+    <div class="divider"></div>
+  </header>
+
+  <div class="rb-layout">
+    <!-- ОГЛАВЛЕНИЕ -->
+    <aside class="toc" aria-label="Оглавление рулбука">
+      <details id="toc-details" open>
+        <summary>Оглавление <span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="toc-search">
+          <label for="toc-filter" class="sr-only">Поиск по разделам</label>
+          <input type="search" id="toc-filter" placeholder="Поиск по разделам…" autocomplete="off" />
+        </div>
+        <ol id="toc-list">
+          <li class="toc-group">
+            <a href="#intro"><span class="num">0</span>Основы</a>
+            <ol class="toc-sub">
+              <li><a href="#intro-dice">Броски и проверки</a></li>
+              <li><a href="#intro-hex">Гексы и раунды</a></li>
+            </ol>
+          </li>
+          <li class="toc-group">
+            <a href="#creation"><span class="num">I</span>Создание персонажа</a>
+            <ol class="toc-sub">
+              <li><a href="#creation-steps">Порядок создания</a></li>
+              <li><a href="#creation-races">Выбор расы</a></li>
+              <li><a href="#creation-traits">Анатомические черты</a></li>
+              <li><a href="#creation-levels">Прокачка (вехи)</a></li>
+              <li><a href="#creation-tarot">Знак рождения</a></li>
+            </ol>
+          </li>
+          <li class="toc-group">
+            <a href="#special"><span class="num">II</span>S.P.E.C.I.A.L.</a>
+            <ol class="toc-sub">
+              <li><a href="#special-pool">Пул очков</a></li>
+              <li><a href="#special-ranks">Ранги характеристик</a></li>
+              <li><a href="#special-bonuses">Бонусы по рангам</a></li>
+              <li><a href="#special-derived">Производные</a></li>
+            </ol>
+          </li>
+          <li class="toc-group">
+            <a href="#combat"><span class="num">III</span>Боевая система</a>
+            <ol class="toc-sub">
+              <li><a href="#combat-ap">Правило действий: 1–2–3 AP</a></li>
+              <li><a href="#combat-reactions">Система реакций</a></li>
+              <li><a href="#combat-armor">Броня и защита</a></li>
+              <li><a href="#combat-grip">Хват оружия</a></li>
+              <li><a href="#combat-weapons">Приёмы оружия</a></li>
+              <li><a href="#combat-vats">VATS и криты</a></li>
+            </ol>
+          </li>
+          <li class="toc-group">
+            <a href="#schools"><span class="num">IV</span>Школы Мастерств</a>
+            <ol class="toc-sub">
+              <li><a href="#schools-binding">Привязка к статам</a></li>
+              <li><a href="#schools-ranks">Ранги мастерства</a></li>
+              <li><a href="#schools-catalog">Каталог школ</a></li>
+            </ol>
+          </li>
+        </ol>
+        <div class="toc-empty" id="toc-empty" hidden>Ничего не найдено</div>
+      </details>
+    </aside>
+
+    <!-- СОДЕРЖИМОЕ -->
+    <div class="rb-content">
+
+      <!-- ===================== 0. ОСНОВЫ ===================== -->
+      <section class="panel rb-chapter" id="intro" aria-labelledby="h-intro">
+        <div class="chapter-head">
+          <div class="chapter-num" aria-hidden="true">0</div>
+          <div>
+            <h2 id="h-intro">Основы</h2>
+            <div class="chapter-en">Как читать эту книгу</div>
+          </div>
+        </div>
+        <p><strong>О чём игра?</strong> Тыква ебнулся и написал собственную НРИ.</p>
+
+        <h3 id="intro-dice">Броски и проверки <a class="anchor" href="#intro-dice" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Основной кубик системы — <span class="term">d20</span>. Натуральная <strong>20</strong> — критический успех, натуральная <strong>1</strong> — критический промах.</p>
+        <p>Базовая формула проверки: <strong>d20 + Характеристика ≥ Порог сложности</strong>.</p>
+        <div class="table-wrap narrow">
+          <table class="rb-table compact">
+            <caption>Сложность проверок</caption>
+            <thead><tr><th>Сложность</th><th class="num">Порог d20</th></tr></thead>
+            <tbody>
+              <tr><td class="key">Простая</td><td class="num">10</td></tr>
+              <tr><td class="key">Обычная</td><td class="num">15</td></tr>
+              <tr><td class="key">Трудная</td><td class="num">20</td></tr>
+              <tr><td class="key">Безумная</td><td class="num">25</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="intro-hex">Гексы и раунды <a class="anchor" href="#intro-hex" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Поле боя размечено гексами. Бой идёт раундами; в свой ход персонаж тратит <span class="term">очки действий (AP)</span>.</p>
+        <h4>Инициатива и порядок хода</h4>
+        <p>Порядок хода полностью определяется характеристикой <span class="term">Восприятие</span>. Чем выше Восприятие персонажа, тем раньше он ходит в раунде.</p>
+
+        <div class="callout">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Одинаковое Восприятие</div>
+          <ul class="rb-list">
+            <li><b>Игрок и противник (NPC)</b> — приоритет всегда у игрока: игрок ходит первым.</li>
+            <li><b>Два игрока</b> — очерёдность решается по взаимной договорённости либо встречным броском характеристики <span class="term">Удача</span>.</li>
+          </ul>
+        </div>
+
+        <h4>Раунд и ход</h4>
+        <p>Каждый раунд все участники боя совершают по одному ходу в порядке инициативы, тратя доступные <span class="term">Очки Действий (AP)</span>. В начале нового раунда AP обновляются.</p>
+      </section>
+
+      <!-- ===================== I. СОЗДАНИЕ ПЕРСОНАЖА ===================== -->
+      <section class="panel rb-chapter" id="creation" aria-labelledby="h-creation">
+        <div class="chapter-head">
+          <div class="chapter-num" aria-hidden="true">I</div>
+          <div>
+            <h2 id="h-creation">Создание персонажа</h2>
+            <div class="chapter-en">Раса · Уровни · Анатомия</div>
+          </div>
+        </div>
+
+        <h3 id="creation-steps">Порядок создания <a class="anchor" href="#creation-steps" aria-label="Ссылка на раздел">§</a></h3>
+        <ol class="rb-steps">
+          <li><span class="step-title">Личность</span><span class="step-text">Имя, портрет, стартовый уровень 1.</span></li>
+          <li><span class="step-title">Раса</span><span class="step-text">Определяет анатомическую черту и список статов для расового бонуса +1.</span></li>
+          <li><span class="step-title">S.P.E.C.I.A.L.</span><span class="step-text">Распределите 21 очко пула по семи характеристикам (база 1, максимум 7).</span></li>
+          <li><span class="step-title">Школа Мастерства</span><span class="step-text">Выберите школу из <a class="inline" href="./schools.html">Кодекса</a>.</span></li>
+          <li><span class="step-title">Знак рождения</span><span class="step-text">Вытяните карту Старшего Аркана — один раз и навсегда.</span></li>
+        </ol>
+        <div class="callout">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Примечание</div>
+          <p>Все шаги можно пройти прямо в <a class="inline" href="./index.html">Анкете</a> — производные значения пересчитываются автоматически.</p>
+        </div>
+
+        <h3 id="creation-races">Выбор расы <a class="anchor" href="#creation-races" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Раса даёт <strong>+1 бесплатно</strong> к одной характеристике из списка (не тратится из пула) и врождённую анатомическую черту.</p>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Расы Пепельных Земель</caption>
+            <thead><tr><th>Раса</th><th>Расовый бонус +1</th><th>Анатомическая черта</th></tr></thead>
+            <tbody>
+              <tr><td class="key">Пепельный Человек</td><td>Любая характеристика</td><td>Второе дыхание</td></tr>
+              <tr><td class="key">Зверолюд</td><td><span class="stat-key">A</span> или <span class="stat-key">S</span></td><td>Когти и Запах крови</td></tr>
+              <tr><td class="key">Бледный</td><td><span class="stat-key">C</span> или <span class="stat-key">A</span></td><td>Жажда крови</td></tr>
+              <tr><td class="key">Глубинный</td><td><span class="stat-key">E</span> или <span class="stat-key">I</span></td><td>Скользкая кожа</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="creation-traits">Анатомические черты <a class="anchor" href="#creation-traits" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="card-grid two">
+          <article class="rb-card">
+            <div class="rb-card-kicker">Ash Human</div>
+            <div class="rb-card-title">Пепельный Человек</div>
+            <p>Выжившие из сожжённых городов. Гибки и упрямы — пепел научил их всему.</p>
+            <div class="trait">
+              <div class="trait-label">Анатомическая черта</div>
+              <div class="trait-name">Второе дыхание</div>
+              <p class="trait-text">1 раз за бой, когда HP падает ниже 50%, мгновенно снимает с себя нокдаун/оглушение и получает +2 AP на 1 раунд.</p>
+            </div>
+          </article>
+          <article class="rb-card">
+            <div class="rb-card-kicker">Териантроп · Beastfolk</div>
+            <div class="rb-card-title">Зверолюд</div>
+            <p>Дети луны и стаи. Инстинкт у них острее любой стали.</p>
+            <div class="trait">
+              <div class="trait-label">Анатомическая черта</div>
+              <div class="trait-name">Когти и Запах крови</div>
+              <p class="trait-text">Природное оружие: когти/челюсти (1d6 урона, невозможно разоружить). Пассивно чувствует раненых врагов сквозь стены и тьму — раненый враг не может застать его врасплох.</p>
+            </div>
+          </article>
+          <article class="rb-card">
+            <div class="rb-card-kicker">Вампир · Pale One</div>
+            <div class="rb-card-title">Бледный</div>
+            <p>Аристократы ночи, чья жизнь течёт в чужих жилах.</p>
+            <div class="trait">
+              <div class="trait-label">Анатомическая черта</div>
+              <div class="trait-name">Жажда крови</div>
+              <p class="trait-text">+1 AP в свой ход, если на поле боя есть хотя бы один враг со статусом <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>. Способность за 2 AP: укус упавшего/схваченного врага восстанавливает 1d6 HP.</p>
+            </div>
+          </article>
+          <article class="rb-card">
+            <div class="rb-card-kicker">Амфибия · Deep One</div>
+            <div class="rb-card-title">Глубинный</div>
+            <p>Пришельцы из затопленных бездн. Холодны, скользки и терпеливы.</p>
+            <div class="trait">
+              <div class="trait-label">Анатомическая черта</div>
+              <div class="trait-name">Скользкая кожа</div>
+              <p class="trait-text">Иммунитет к удушью и штрафам движения в воде/грязи. Автоматический успех при попытке вырваться из захвата врага.</p>
+            </div>
+          </article>
+        </div>
+        <p>Анатомическая черта выбирается единожды при создании персонажа и не подлежит замене в ходе кампании.</p>
+
+        <h3 id="creation-levels">Прокачка: сетка 7 уровней (система вех) <a class="anchor" href="#creation-levels" aria-label="Ссылка на раздел">§</a></h3>
+        <p>В игре отсутствует гринд и подсчёт очков опыта (XP). Уровни выдаются Мастером за закрытие ключевых сюжетных глав.</p>
+        <div class="lvl-grid" role="table" aria-label="Сетка прогрессии: уровни 1–7">
+          <div class="lvl-row lvl-head" role="row"><span role="columnheader">Уровень</span><span role="columnheader">Бонус к характеристикам</span><span role="columnheader">Развитие Мастерств и награды</span></div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">1</span><span class="lvl-tag">Старт</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt"><strong>28</strong> очков пула + бонусы Расы</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt">Выбор Знака Судьбы (Аркан Таро) + <b>Школа А</b> — Ранг 1: пассивная способность</span></div>
+          </div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">2</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к связанному стату Школы А</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt"><b>Школа А</b> — открывается Ранг 2: боевой приём / активный навык</span></div>
+          </div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">3</span><span class="lvl-tag">Вторая школа</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к связанному стату Школы Б</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-flag plain">Выбор второй школы</span><span class="lvl-txt"><b>Школа Б</b> — Ранг 1: пассивная способность</span></div>
+          </div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">4</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к связанному стату Школы А</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt"><b>Школа А</b> — Ранг 3: <span class="lvl-ult">ультимативная способность</span></span></div>
+          </div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">5</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к связанному стату Школы Б</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt"><b>Школа Б</b> — открывается Ранг 2: боевой приём / активный навык</span></div>
+          </div>
+          <div class="lvl-row" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">6</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к связанному стату Школы Б</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt"><b>Школа Б</b> — Ранг 3: <span class="lvl-ult">ультимативная способность</span></span></div>
+          </div>
+          <div class="lvl-row lvl-apex" role="row">
+            <div class="lvl-num" role="rowheader"><span class="lvl-n">7</span><span class="lvl-tag">Апофеоз</span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt">+1 к любому стату на выбор</span></div>
+            <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-flag">★ Апофеоз</span><span class="lvl-txt">Уникальный кастомный виток развития, создаваемый игроком совместно с Мастером — абсолютный пик силы персонажа</span></div>
+          </div>
+        </div>
+
+        <h3 id="creation-tarot">Знак рождения <a class="anchor" href="#creation-tarot" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="callout arcane">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/></svg>Таро · 22 Старших Аркана</div>
+          <p>Судьба каждого странника вытягивается из колоды один раз — при рождении — и сопровождает его до конца пути. Знак не меняется.</p>
+        </div>
+        <p>Аркан Судьбы вытягивается строго один раз при регистрации персонажа. Перетягивать или менять выпавшую карту запрещено — судьба странника неизменна.</p>
+      </section>
+
+      <!-- ===================== II. S.P.E.C.I.A.L. ===================== -->
+      <section class="panel rb-chapter" id="special" aria-labelledby="h-special">
+        <div class="chapter-head">
+          <div class="chapter-num" aria-hidden="true">II</div>
+          <div>
+            <h2 id="h-special">Система S.P.E.C.I.A.L.</h2>
+            <div class="chapter-en">Пул · Ранги · Бонусы</div>
+          </div>
+        </div>
+        <p class="chapter-lead">Семь характеристик: Сила, Восприятие, Выносливость, Харизма, Интеллект, Ловкость, Удача.</p>
+
+        <h3 id="special-pool">Распределение пула очков <a class="anchor" href="#special-pool" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="formula" aria-label="7 база плюс 21 пул плюс 1 раса равно 29">
+          <span>7 база</span><span class="op">+</span><span>21 пул</span><span class="op">+</span><span>1 раса</span><span class="op">=</span><span class="res">29</span>
+        </div>
+        <ul class="rb-list">
+          <li>Каждая характеристика начинается со значения <strong>1</strong>.</li>
+          <li>Пул — <strong>21 очко</strong>; вручную характеристику можно поднять до <strong>7</strong>.</li>
+          <li>Значение <strong>8</strong> при создании доступно только через расовый бонус +1.</li>
+          <li>Значения <strong>9–10</strong> — эндгейм, недоступны при создании.</li>
+        </ul>
+        <div class="callout blood">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Важно</div>
+          <p>Неиспользованные очки пула характеристик не переносятся и сгорают при завершении генерации персонажа. Перераспределять очки характеристик после создания запрещено.</p>
+        </div>
+
+        <h3 id="special-ranks">Ранги характеристик <a class="anchor" href="#special-ranks" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="card-grid three">
+          <div class="rb-card"><span class="badge base">Р1 · База</span><div class="rb-card-title" style="margin-top:8px">1 – 6</div><p>Стартовый уровень владения.</p></div>
+          <div class="rb-card gold"><span class="badge master">Р2 · Мастер</span><div class="rb-card-title" style="margin-top:8px">7 – 8</div><p>Открывает улучшенные пассивы.</p></div>
+          <div class="rb-card" style="border-top-color:#ff7a2f"><span class="badge legend">Р3 · Легенда</span><div class="rb-card-title" style="margin-top:8px">9 – 10</div><p>Эндгейм, недоступно при создании.</p></div>
+        </div>
+
+        <h3 id="special-bonuses">Бонусы по рангам <a class="anchor" href="#special-bonuses" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Пассивные бонусы S.P.E.C.I.A.L.</caption>
+            <thead><tr><th>Стат</th><th><span class="badge base">Р1</span></th><th><span class="badge master">Р2</span></th><th><span class="badge legend">Р3</span></th></tr></thead>
+            <tbody>
+              <tr><td class="key"><span class="stat-key">S</span> Сила</td><td>Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару</td><td>Средняя броня и пехотный щит. 1.5H в одной руке, 2H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару/действию</td><td>Тяжелые латы и осадная павеза. Два двуручника или Двуручник+Щит без штрафов</td></tr>
+              <tr><td class="key"><span class="stat-key">P</span> Восприятие</td><td>Штраф VATS: -4 конечности / -6 голова</td><td>Штраф VATS: -2 конечности / -4 голова. Приоритет хода</td><td>Штраф VATS: 0 конечности / -2 голова. Наивысший приоритет</td></tr>
+              <tr><td class="key"><span class="stat-key">E</span> Выносливость</td><td>Естественный True DR: +0</td><td>Естественный True DR: +1</td><td>Естественный True DR: +2</td></tr>
+              <tr><td class="key"><span class="stat-key">C</span> Харизма</td><td>Питомец 3 AP</td><td>Питомец 4 AP. Раунд 1: +2 союзникам или -2 врагам</td><td>Питомец 5 AP. Раунд 1: +4 союзникам или -4 врагам</td></tr>
+              <tr><td class="key"><span class="stat-key">I</span> Интеллект</td><td>1 слот модификаций. Осечка древнего оружия на 1</td><td>2 слота модификаций. Древнее оружие не клинит</td><td>3 слота модификаций. Авто-переброс единиц на d20</td></tr>
+              <tr><td class="key"><span class="stat-key">A</span> Ловкость</td><td>4 AP в раунд</td><td>5 AP в раунд</td><td>6 AP в раунд</td></tr>
+              <tr><td class="key"><span class="stat-key">L</span> Удача</td><td>Крит только на нат. 20 (урон x2)</td><td>Крит на 19–20 (урон x2)</td><td>Крит на 18–20 (урон x2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="special-derived">Производные характеристики <a class="anchor" href="#special-derived" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Формулы</caption>
+            <thead><tr><th>Параметр</th><th>Формула</th><th>Примечание</th></tr></thead>
+            <tbody>
+              <tr><td class="key">Здоровье (HP)</td><td><span class="rb-formula"><span class="op">(</span><span class="stat-key">E</span><span class="op">× 3) +</span><span class="stat-key">S</span></span></td><td>—</td></tr>
+              <tr><td class="key">Очки действий (AP)</td><td><span class="rb-formula"><span class="op">4 / 5 / 6</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">A</span></span></td></tr>
+              <tr><td class="key">Уклонение</td><td><span class="rb-formula"><span class="op">8 +</span><span class="stat-key">A</span></span></td><td><span class="rb-formula"><span class="op">«Луна» (XVIII): 9 +</span><span class="stat-key">A</span></span></td></tr>
+              <tr><td class="key">Слоты модификаций</td><td><span class="rb-formula"><span class="op">1 / 2 / 3</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">I</span></span></td></tr>
+              <tr><td class="key">Стойкость (True DR)</td><td><span class="rb-formula"><span class="op">0 / 1 / 2</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">E</span></span></td></tr>
+              <tr><td class="key">Порог VATS</td><td><span class="rb-formula"><span class="op">=</span><span class="stat-key">E</span></span></td><td><span class="rb-formula"><span class="op">«Император» (IV): +3</span></span></td></tr>
+              <tr><td class="key">Скорость</td><td><span class="rb-formula"><span class="op">⌈</span><span class="fn">max</span><span class="op">(</span><span class="stat-key">A</span><span class="op">,</span><span class="stat-key">E</span><span class="op">)</span><span class="op">/ 2</span><span class="op">⌉</span></span></td><td>гексов за 1 AP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== III. БОЕВАЯ СИСТЕМА ===================== -->
+      <section class="panel rb-chapter" id="combat" aria-labelledby="h-combat">
+        <div class="chapter-head">
+          <div class="chapter-num" aria-hidden="true">III</div>
+          <div>
+            <h2 id="h-combat">Боевая система</h2>
+            <div class="chapter-en">AP · Реакции · Броня · Оружие</div>
+          </div>
+        </div>
+
+        <h3 id="combat-ap">Правило действий: 1 – 2 – 3 AP <a class="anchor" href="#combat-ap" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Каждый раунд персонаж получает пул Очков Действий (AP), рассчитываемый от Ловкости (базово от <span class="badge ap">4 AP</span> до <span class="badge ap">6 AP</span>).</p>
+        <div class="card-grid three">
+          <article class="rb-card tier-card">
+            <div class="rank-top"><span class="badge ap">1 AP</span><span class="rank-cost">Быстрое</span></div>
+            <p>Перемещение (на количество гексов = параметру «Скорость»), смена боевой стойки, достать/убрать оружие или предмет с пояса.</p>
+          </article>
+          <article class="rb-card tier-card gold">
+            <div class="rank-top"><span class="badge ap">2 AP</span><span class="rank-cost">Стандартное</span></div>
+            <p>Обычная базовая атака по корпусу (ближний или дальний бой), применение большинства активных приёмов.</p>
+          </article>
+          <article class="rb-card tier-card ult">
+            <div class="rank-top"><span class="badge ap">3 AP</span><span class="rank-cost">Сложное</span></div>
+            <p>Прицельный выстрел или точечный силовой удар по зонам тела (система V.A.T.S.), ультимативные приёмы (Ранг 3).</p>
+          </article>
+        </div>
+
+        <h3 id="combat-reactions">Система реакций: оборона в чужой ход <a class="anchor" href="#combat-reactions" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="callout rule">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Фундаментальное правило</div>
+          <p>Если боец потратил все свои AP в свой ход — он <strong>не может</strong> реагировать в чужой ход (он выдохся и открыт для атак). Чтобы совершить реакцию, игрок в конце своего хода обязан заявить: <q>Я сохраняю 2 AP на реакцию</q>.</p>
+        </div>
+        <p>Базовые универсальные реакции, доступные всем бойцам:</p>
+        <div class="card-grid two">
+          <article class="rb-card react-card">
+            <div class="rank-top"><span class="rank-cost">Парирование</span><span class="badge ap">2 AP</span></div>
+            <dl class="rank-dl">
+              <dt>Триггер</dt><dd>Враг атакует вас в ближнем бою.</dd>
+              <dt>Механика</dt><dd>Встречный бросок. Враг бросает атаку (<strong>d20 + модификатор</strong>), вы бросаете защиту (<strong>d20 + значение оружия ближнего боя</strong>). Если ваш результат равен или выше броска врага — атака отбита и наносит <strong>0</strong> урона.</dd>
+            </dl>
+          </article>
+          <article class="rb-card react-card">
+            <div class="rank-top"><span class="rank-cost">Атака по возможности</span><span class="badge ap">2 AP</span></div>
+            <dl class="rank-dl">
+              <dt>Триггер</dt><dd>Враг на соседнем с вами гексе пытается уйти или сделать шаг прочь без специальных навыков отхода.</dd>
+              <dt>Механика</dt><dd>Вы наносите мгновенный внеочередной базовый удар в спину убегающему.</dd>
+            </dl>
+          </article>
+        </div>
+
+        <h3 id="combat-armor">Броня и защита <a class="anchor" href="#combat-armor" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="card-grid three">
+          <div class="rb-card"><div class="rb-card-kicker">Physical DR</div><div class="rb-card-title">Броня · P.DR</div><p>Поглощает физический урон (мечи, пули, когти). Диапазон <strong>0–5</strong>, зависит от доспеха.</p></div>
+          <div class="rb-card"><div class="rb-card-kicker">Magical DR</div><div class="rb-card-title">Сопротивление · M.DR</div><p>Поглощает магию, стихии и реликтовый урон. Диапазон <strong>0–5</strong>, зависит от экипировки.</p></div>
+          <div class="rb-card gold"><div class="rb-card-kicker">True DR</div><div class="rb-card-title">Стойкость</div><p>Врождённый срез <em>любого</em> входящего урона: <strong>0 / 1 / 2</strong> по рангу Выносливости.</p></div>
+        </div>
+        <div class="formula" aria-label="Урон минус DR минус True DR равно итоговый урон">
+          <span>Урон</span><span class="op">−</span><span>P.DR или M.DR</span><span class="op">−</span><span>True DR</span><span class="op">=</span><span class="res">Итог</span>
+        </div>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Классы доспехов</caption>
+            <thead><tr><th>Класс</th><th>Требуемый ранг <span class="stat-key">S</span></th><th>Превышение класса</th></tr></thead>
+            <tbody>
+              <tr><td class="key">Лёгкая броня</td><td><span class="badge base">Р1</span></td><td>—</td></tr>
+              <tr><td class="key">Средняя броня</td><td><span class="badge master">Р2</span></td><td><span class="mod-neg">−1 AP</span> к пулу </td></tr>
+              <tr><td class="key">Тяжёлые латы</td><td><span class="badge legend">Р3</span></td><td><span class="mod-neg">−1 AP</span> к пулу </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="combat-grip">Хват оружия: 1H / 1.5H / 2H <a class="anchor" href="#combat-grip" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Класс оружия определяет, сколько рук нужно, чтобы владеть им без штрафа. Допустимый хват зависит от ранга <span class="stat-key">S</span>.</p>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Хват по рангу Силы</caption>
+            <thead><tr><th>Ранг <span class="stat-key">S</span></th><th>В одной руке</th><th>В двух руках</th><th>Щит</th><th>Превышение класса</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge base">Р1</span></td><td class="key">1H</td><td class="key">1.5H</td><td>Баклер</td><td><span class="mod-neg">+1 AP</span> к удару/действию</td></tr>
+              <tr><td><span class="badge master">Р2</span></td><td class="key">1.5H</td><td class="key">2H</td><td>Пехотный щит</td><td><span class="mod-neg">+1 AP</span> к удару/действию</td></tr>
+              <tr><td><span class="badge legend">Р3</span></td><td class="key">2H</td><td class="key">2H × 2</td><td>Осадная павеза</td><td>Двуручник + щит без штрафов</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="combat-weapons">Механика оружия: приёмы и кнопки (в стиле FTK2) <a class="anchor" href="#combat-weapons" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Оружие в Пепельных Землях — это не просто модификатор урона, а уникальный боевой стиль. Каждое оружие дарует владельцу <strong>Базовую атаку (2 AP)</strong> и <strong>1–2 уникальные встроенные кнопки-приёма</strong>.</p>
+        <article class="rb-card gold weapon-card">
+          <div class="rb-card-kicker">Пример</div>
+          <div class="rb-card-title">Зубчатый тесак</div>
+          <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+          <ul class="weapon-moves">
+            <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Сила</strong> физического урона.</span></li>
+            <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню, накладывает <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>.</span></li>
+          </ul>
+        </article>
+
+        <h3 id="combat-vats">VATS и криты <a class="anchor" href="#combat-vats" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Модификаторы прицельной атаки (по <span class="stat-key">P</span>) и крит (по <span class="stat-key">L</span>)</caption>
+            <thead><tr><th>Ранг</th><th class="num">Конечности</th><th class="num">Голова</th><th class="num">Крит-диапазон</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge base">Р1</span></td><td class="num mod-neg">−4</td><td class="num mod-neg">−6</td><td class="num">20</td></tr>
+              <tr><td><span class="badge master">Р2</span></td><td class="num mod-neg">−2</td><td class="num mod-neg">−4</td><td class="num">19–20</td></tr>
+              <tr><td><span class="badge legend">Р3</span></td><td class="num">0</td><td class="num mod-neg">−2</td><td class="num">18–20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Порог VATS</div>
+          <p>Минимальный чистый урон, необходимый для наложения <strong>Нокдауна</strong> (ноги, 2 AP на подъём) или <strong>Травмы руки</strong> (−4 к атакам цели на 1 раунд). Равен Выносливости цели.</p>
+        </div>
+      </section>
+
+      <!-- ===================== IV. ШКОЛЫ МАСТЕРСТВ ===================== -->
+      <section class="panel rb-chapter" id="schools" aria-labelledby="h-schools">
+        <div class="chapter-head">
+          <div class="chapter-num" aria-hidden="true">IV</div>
+          <div>
+            <h2 id="h-schools">Школы Мастерств</h2>
+            <div class="chapter-en">Привязка · Ранги · Каталог</div>
+          </div>
+        </div>
+
+        <h3 id="schools-binding">Привязка к статам <a class="anchor" href="#schools-binding" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Каждая школа связана с двумя характеристиками S.P.E.C.I.A.L. Ранг стата, указанный как <strong>Ранг [X]</strong>, подставляется в формулы способностей.</p>
+        <div class="callout example">
+          <div class="callout-label">Пример</div>
+          <p>Blood Mastery привязана к <span class="stat-key">E</span> + <span class="stat-key">C</span>. «Алая связь» накладывает стаки <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a> в количестве = Ранг <span class="stat-key">C</span> (макс. 3 на цель).</p>
+        </div>
+
+        <h3 id="schools-ranks">Ранги мастерства <a class="anchor" href="#schools-ranks" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="card-grid three">
+          <article class="rb-card rank-card">
+            <div class="rank-top"><span class="badge base">Ранг 1</span><span class="rank-cost">Пассивно</span></div>
+            <dl class="rank-dl">
+              <dt>Открытие</dt><dd><strong>1</strong> ур. (Школа А) / <strong>3</strong> ур. (Школа Б)</dd>
+              <dt>Механика</dt><dd>Пассивная способность. Действует постоянно, не требует затрат AP.</dd>
+            </dl>
+          </article>
+          <article class="rb-card rank-card gold">
+            <div class="rank-top"><span class="badge master">Ранг 2</span><span class="rank-cost">1–2 AP · 1/раунд</span></div>
+            <dl class="rank-dl">
+              <dt>Открытие</dt><dd><strong>2</strong> ур. (Школа А) / <strong>5</strong> ур. (Школа Б)</dd>
+              <dt>Механика</dt><dd>Активный боевой приём или заклинание. Тратит 1–2 AP; применение — строго не чаще 1 раза за раунд.</dd>
+            </dl>
+          </article>
+          <article class="rb-card rank-card ult">
+            <div class="rank-top"><span class="badge legend">Ранг 3</span><span class="rank-cost">3 AP · 1/бой</span></div>
+            <dl class="rank-dl">
+              <dt>Открытие</dt><dd><strong>4</strong> ур. (Школа А) / <strong>6</strong> ур. (Школа Б)</dd>
+              <dt>Механика</dt><dd>Ультимативная способность школы. Тратит 3 AP; применение — строго 1 раз за весь бой.</dd>
+            </dl>
+          </article>
+        </div>
+        <div class="callout blood">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Ограничение</div>
+          <p>Смена школы невозможна. Выбор Школы А (на 1 ур.) и Школы Б (на 3 ур.) окончателен и неизменен на протяжении всей игры.</p>
+        </div>
+
+        <h3 id="schools-catalog">Каталог школ <a class="anchor" href="#schools-catalog" aria-label="Ссылка на раздел">§</a></h3>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Школы в Кодексе</caption>
+            <thead><tr><th>Школа</th><th>Статы</th><th>Способности</th><th>Статус</th></tr></thead>
+            <tbody id="schools-catalog-body">
+              <tr><td colspan="4" style="color:var(--ash);font-style:italic">Загрузка Кодекса…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="seal">
+    <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
+    <span>JESTER STUDIO</span>
+  </footer>
+</main>
+<a href="#top" class="back-top" id="back-top" aria-label="Наверх">↑</a>
+
+<script src="./schools-data.js"></script>
+<script>
+  (() => {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // Каталог школ из общего schools-data.js
+    const body = document.getElementById("schools-catalog-body");
+    if (typeof SCHOOLS_DATA !== "undefined" && body) {
+      body.innerHTML = SCHOOLS_DATA.map(s => {
+        const stats = s.stats.map(k => `<span class="stat-key">${esc(k)}</span>`).join(" + ");
+        const name = s.status === "ready"
+          ? `<a class="inline" href="./school.html?id=${encodeURIComponent(s.id)}">${esc(s.name)}</a>`
+          : esc(s.name);
+        const ranks = s.ranks.length
+          ? s.ranks.map(r => `${["I","II","III"][r.level - 1] || r.level}. ${esc(r.name)}`).join("<br>")
+          : "—";
+        const status = s.status === "ready"
+          ? `<span class="badge" style="background:${esc(s.color)};border-color:transparent;color:#fff">Доступно</span>`
+          : `<span class="badge base">Скоро</span>`;
+        return `<tr><td class="key">${name}<div class="chapter-en" style="margin-top:2px">${esc(s.en)}</div></td><td>${stats}</td><td>${ranks}</td><td>${status}</td></tr>`;
+      }).join("");
+    }
+
+    // Оглавление: свёрнуто на мобильных
+    const details = document.getElementById("toc-details");
+    const mq = window.matchMedia("(min-width: 860px)");
+    const syncToc = () => { details.open = mq.matches; };
+    syncToc();
+    mq.addEventListener("change", syncToc);
+    details.querySelector("summary").addEventListener("click", e => { if (mq.matches) e.preventDefault(); });
+    details.addEventListener("click", e => {
+      if (e.target.closest("a") && !mq.matches) details.open = false;
+    });
+
+    // Подсветка текущего раздела
+    const links = [...document.querySelectorAll(".toc a[href^='#']")];
+    const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+    const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    const groupOf = el => el.closest(".rb-chapter");
+    function setCurrent(id) {
+      links.forEach(a => a.classList.remove("current"));
+      const el = document.getElementById(id);
+      if (!el) return;
+      byId.get(id)?.classList.add("current");
+      const chapter = groupOf(el);
+      if (chapter) byId.get(chapter.id)?.classList.add("current");
+    }
+    function onScroll() {
+      const y = window.scrollY + 90;
+      let cur = targets[0]?.id;
+      for (const t of targets) if (t.getBoundingClientRect().top + window.scrollY <= y) cur = t.id;
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = targets[targets.length - 1].id;
+      setCurrent(cur);
+      document.getElementById("back-top").classList.toggle("show", window.scrollY > 600);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Фильтр оглавления
+    const filter = document.getElementById("toc-filter");
+    const empty = document.getElementById("toc-empty");
+    filter.addEventListener("input", () => {
+      const q = filter.value.trim().toLowerCase();
+      let any = false;
+      document.querySelectorAll(".toc-group").forEach(g => {
+        const head = g.querySelector(":scope > a");
+        const groupHit = head.textContent.toLowerCase().includes(q);
+        let subHit = false;
+        g.querySelectorAll(".toc-sub li").forEach(li => {
+          const hit = !q || groupHit || li.textContent.toLowerCase().includes(q);
+          li.hidden = !hit;
+          subHit = subHit || hit;
+        });
+        g.hidden = !(groupHit || subHit);
+        any = any || !g.hidden;
+      });
+      empty.hidden = any;
+    });
+  })();
+</script>
+</body>
+</html>
