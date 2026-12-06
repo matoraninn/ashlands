@@ -152,6 +152,8 @@
   .status-card.debuff { --accent: var(--danger); }
   .status-card.buff { --accent: var(--gold); }
   .status-card.state { --accent: var(--violet-hi); }
+  /* [Ожог] — оранжевый акцент; правило идёт после .debuff, чтобы перебить его по порядку */
+  .status-card#status-burn { --accent: #ff6b35; }
 
   .status-card-head { display: flex; align-items: center; gap: 12px; }
   .status-icon {
@@ -222,6 +224,31 @@
   }
   .synergy-note a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,160,74,.4); }
   .synergy-note a:hover { color: var(--gold-hi); border-bottom-color: var(--gold); }
+
+  /* ===== БЕЙДЖ [Ожог] ===== */
+  .status-tag.status-burn {
+    color: #ff6b35;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s;
+  }
+  .status-tag.status-burn:hover {
+    color: #ff8c5a;
+    text-shadow: 0 0 6px rgba(255,107,53,.5);
+  }
+
+  /* ===== БЕЙДЖ [Безумие] ===== */
+  .status-madness, .status-tag.status-madness {
+    color: #a855f7;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s;
+  }
+  .status-madness:hover, .status-tag.status-madness:hover {
+    color: #c084fc;
+    text-shadow: 0 0 6px rgba(168,85,247,.5);
+  }
+  .status-card#status-madness { --accent: #a855f7; }
 
   .statuses-note {
     margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed #4a443c;
@@ -324,7 +351,7 @@
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Накладывает стаки (максимум до 3 стаков на одну цель).<br />
-              В начале каждого своего хода цель получает чистый урон, равный текущему числу стаков, после чего автоматически теряет 1 стак (3 → 2 → 1 → 0).</p>
+              В НАЧАЛЕ каждого своего хода цель получает чистый урон, равный текущему числу стаков, после чего автоматически теряет 1 стак (3 → 2 → 1 → 0).</p>
               <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
@@ -338,10 +365,82 @@
             <dd>Автоматическое затухание: по 1 стаку в начале хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
           </div>
         </dl>
-
-        <span class="synergy-note">Общесистемный дебафф — частные синергии описаны в умениях соответствующих школ и талантов.</span>
       </article>
 
+      <!-- ОЖОГ -->
+      <article class="status-card debuff" id="status-burn" aria-labelledby="h-burn">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#ff6b35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#ff6b35">
+              <path d="M32 8 C28 20, 20 28, 20 40 C20 50, 25 56, 32 56 C39 56, 44 50, 44 40 C44 32, 38 26, 36 20 C34 28, 30 30, 30 36 C30 40, 31 43, 32 44 C30 40, 28 36, 30 30 C32 24, 36 18, 32 8 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M32 44 C30 40, 28 36, 30 30 C32 24, 36 18, 32 8" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-burn">[Ожог]</div>
+            <div class="status-en">Burn</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Огненное оружие, приёмы ближнего и дальнего боя, умения школ.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Накладывает стаки (максимум до 3 стаков на одну цель).<br />В КОНЦЕ каждого своего хода цель получает чистый урон, равный текущему числу стаков, после чего автоматически теряет 1 стак (3 → 2 → 1 → 0).</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Автоматическое затухание: по 1 стаку в конце хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- БЕЗУМИЕ -->
+      <article class="status-card debuff" id="status-madness" aria-labelledby="h-madness">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 32 C8 32, 20 20, 32 20 C44 20, 56 32, 56 32 C56 32, 44 44, 32 44 C20 44, 8 32, 8 32 Z" fill="currentColor" fill-opacity="0.18" />
+              <circle cx="32" cy="32" r="6" fill="currentColor" fill-opacity="0.4" />
+              <path d="M20 20 L28 28 M44 20 L36 28 M20 44 L28 36 M44 44 L36 36" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-madness">[Безумие]</div>
+            <div class="status-en">Madness</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Умения школ (Flame Mastery · Ранг 3).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Накладывает стаки (максимум 3 стака на одну цель).<br />
+              За каждый стак [Безумия] цель теряет 1 AP в свой ход и не может использовать реакции. Спадается по 1 стаку в конце хода цели.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Автоматическое: по 1 стаку в конце хода цели.</dd>
+          </div>
+        </dl>
+      </article>
     </div>
     <p class="statuses-note">Каталог пополняется по мере утверждения статусов. Остальные эффекты (баффы, состояния, прочие дебаффы) появятся здесь после финального согласования формулировок.</p>
   </section>

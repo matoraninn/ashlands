@@ -18,6 +18,8 @@
     --bone: #ddd3c2;
     --ash: #8d857a;
     --gold: #c9a04a;
+    --violet: #7e22ce;
+    --violet-hi: #c084fc;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -160,6 +162,16 @@
     letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
   }
   .rank-head { font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--school, var(--gold)); }
+  /* ===== ИКОНКА РАНГА (PNG, Deadlock-стиль) ===== */
+  .rank-title-row { display: flex; align-items: center; gap: 10px; }
+  .rank-icon {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    display: block;
+    border-radius: 4px;
+    object-fit: cover;
+  }
   .rank-name { font-size: 18px; font-weight: 700; color: #f3d98a; margin: 4px 0 6px; text-shadow: 0 0 8px rgba(201,160,74,.35); }
   .rank-desc { margin: 0; font-size: 14px; color: var(--bone); }
   /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА ===== */
@@ -175,6 +187,30 @@
     color: #ff9d92; border-color: #a3402f; background: #3d1b16;
     box-shadow: 0 0 10px rgba(196,71,58,.45);
     outline: none;
+  }
+
+  /* ===== БЕЙДЖ [Ожог] ===== */
+  .status-tag.status-burn {
+    color: #ff6b35;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s;
+  }
+  .status-tag.status-burn:hover {
+    color: #ff8c5a;
+    text-shadow: 0 0 6px rgba(255,107,53,.5);
+  }
+
+  /* ===== БЕЙДЖ [Безумие] ===== */
+  .status-madness, .status-tag.status-madness {
+    color: #a855f7;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s;
+  }
+  .status-madness:hover, .status-tag.status-madness:hover {
+    color: #c084fc;
+    text-shadow: 0 0 6px rgba(168,85,247,.5);
   }
 
   .seal {
@@ -279,7 +315,10 @@
     } else {
       ranksEl.innerHTML = s.ranks.map(r => `
         <div class="rank-card">
-          <div class="rank-head">Ранг ${r.level} · ${r.type}</div>
+          <div class="rank-title-row">
+            ${r.icon || ""}
+            <div class="rank-head">Ранг ${r.level} · ${r.type}</div>
+          </div>
           <div class="rank-name cinzel">${r.name}</div>
           <p class="rank-desc">${r.desc}</p>
         </div>`).join("");
