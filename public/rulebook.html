@@ -1,5 +1,5 @@
-start public\rulebook.html<!DOCTYPE html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru" style="background-color: #131210;">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,6 +25,8 @@ start public\rulebook.html<!DOCTYPE html>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 16px; }
   html, body { margin: 0; }
+  /* Anti-FOUC: hard dark background on the root elements so the page never flashes white. */
+  html, body { background: #131210 !important; }
   body {
     background:
       radial-gradient(ellipse at top, rgba(165,83,44,0.12), transparent 60%),
@@ -512,7 +514,7 @@ start public\rulebook.html<!DOCTYPE html>
   }
 </style>
 </head>
-<body>
+<body style="background-color: #131210; color: #ddd3c2;">
 <main class="sheet" id="top">
   <nav class="site-nav" aria-label="Навигация по сайту">
     <a class="nav-link" href="./index.html">Анкета</a>
