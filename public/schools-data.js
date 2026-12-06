@@ -5,8 +5,8 @@ const SCHOOLS_DATA = [
     en: 'Магия Крови',
     stats: ['E', 'C'],
     color: '#c4473a',
-    art: '/img/schools/blood-full.png',
-    thumb: '/img/schools/blood-thumb.png',
+    art: './img/schools/blood-full.png',
+    thumb: './img/schools/blood-thumb.png',
     status: 'ready',
     quote: 'Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.',
     ranks: [
@@ -21,8 +21,8 @@ const SCHOOLS_DATA = [
     en: 'Пиромантия',
     stats: ['E', 'L'],
     color: '#ff6b35',
-    art: '/img/schools/flame-full.png',
-    thumb: '/img/schools/flame-thumb.png',
+    art: './img/schools/flame-full.png',
+    thumb: './img/schools/flame-thumb.png',
     status: 'ready',
     quote: 'Пламя не знает пощады. Оно жжёт и своих, и чужих — но мастер владеет обоими.',
     ranks: [
