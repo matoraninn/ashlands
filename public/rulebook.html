@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+start public\rulebook.html<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
@@ -181,10 +181,20 @@
   p { margin: 0 0 12px; }
   strong { color: var(--gold-hi); font-weight: 700; }
   .stat-key {
-    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px; line-height: 1;
     display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;
-    border: 1px solid var(--rust); color: var(--rust-hi); background: #1a1714; vertical-align: 1px;
+    border: 1px solid var(--rust); color: var(--rust-hi); background: #1a1714;
+    vertical-align: middle; box-sizing: border-box;
   }
+  /* ФОРМУЛЫ В ТАБЛИЦАХ: единая базовая линия для плашек и знаков */
+  .rb-formula {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    vertical-align: middle; line-height: 1;
+  }
+  .rb-formula .op { color: var(--ash); display: inline-flex; align-items: center; }
+  .rb-formula .fn,
+  .rb-formula .grp { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+  .rb-formula .fn { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .04em; color: var(--bone); }
   .term { color: var(--gold-hi); border-bottom: 1px dotted var(--gold); }
 
   /* СПИСКИ */
@@ -360,6 +370,75 @@
   .wbtn { font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; color: #f3e8d8; border: 1px solid var(--rust); background: linear-gradient(180deg, #8f4524, #6a3118); box-shadow: 0 2px 0 #3a1a0c; }
   .wbtn.base { color: var(--bone); border-color: var(--line); background: linear-gradient(180deg, #2f2a25, #221e1a); box-shadow: 0 2px 0 #0e0d0b; }
   .status-tag { display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 700; color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА [Кровотечение] ===== */
+  .status-tag.status-bleeding {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: #e8655a; border: 1px solid #6b2a22; background: #2a1411;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag.status-bleeding:hover,
+  .status-tag.status-bleeding:focus-visible {
+    color: #ff9d92; border-color: #a3402f; background: #3d1b16;
+    box-shadow: 0 0 10px rgba(196,71,58,.45);
+    outline: none;
+  }
+  /* ===== КАРТОЧКА СТАТУСА (якорь #status-bleeding) ===== */
+  .status-anchor {
+    margin-top: 18px; padding: 14px 16px; scroll-margin-top: 16px;
+    background: linear-gradient(180deg, #24201c, #1c1916);
+    border: 1px solid var(--line); border-left: 3px solid var(--danger);
+    transition: box-shadow .2s;
+  }
+  .status-anchor:target { box-shadow: 0 0 0 1px var(--danger), 0 0 24px rgba(196,71,58,.28); }
+  .status-anchor-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .status-anchor-icon {
+    flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center;
+    background: #171411; border: 1px solid #5c2a1a; box-shadow: inset 0 0 18px rgba(0,0,0,.7);
+  }
+  .status-anchor-icon svg {
+    width: 24px; height: 24px; color: var(--danger);
+    filter: drop-shadow(0 0 6px rgba(196,71,58,.65));
+  }
+  .status-anchor-title { flex: 1; min-width: 0; }
+  .status-anchor-name {
+    font-family: "Cinzel", serif; font-size: 16px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--bone); line-height: 1.2;
+  }
+  .status-anchor-en { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ash); margin-top: 2px; }
+  .status-anchor-label {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+    padding: 3px 10px; border: 1px solid #7a3226; color: var(--danger);
+    background: rgba(196,71,58,.12);
+  }
+  .status-anchor-rows { margin: 12px 0 0; display: grid; gap: 8px; }
+  .status-anchor-row {
+    display: grid; gap: 2px; padding: 8px 10px;
+    background: #171411; border: 1px solid #2f2a24; border-left: 2px solid #4a3a2a;
+  }
+  .status-anchor-row dt {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--rust-hi);
+  }
+  .status-anchor-row dd { margin: 0; font-size: 13.5px; color: var(--bone); }
+  .status-anchor-row dd strong { color: var(--gold-hi); font-weight: 700; }
+  /* цепочка стаков ◆ → ◆ → ◆ → ◇ */
+  .stack-track {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .1em;
+    color: var(--ash);
+  }
+  .stack-track .pip {
+    width: 10px; height: 10px; transform: rotate(45deg);
+    background: var(--danger); box-shadow: 0 0 6px rgba(196,71,58,.7);
+  }
+  .stack-track .zero {
+    width: 10px; height: 10px; transform: rotate(45deg);
+    border: 1px solid #4a443c; background: transparent;
+  }
+  .status-anchor-text { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
   /* РАНГИ МАСТЕРСТВА */
   .rank-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #2c2823; }
   .rank-cost { font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); }
@@ -440,6 +519,7 @@
     <a class="nav-link" href="./schools.html">Кодекс</a>
     <a class="nav-link active" href="./rulebook.html" aria-current="page">Рулбук</a>
     <a class="nav-link" href="./lore.html">Лор</a>
+    <a class="nav-link" href="./statuses.html">Статусы</a>
   </nav>
 
   <header>
@@ -622,7 +702,7 @@
             <div class="trait">
               <div class="trait-label">Анатомическая черта</div>
               <div class="trait-name">Жажда крови</div>
-              <p class="trait-text">+1 AP в свой ход, если на поле боя есть хотя бы один враг со статусом «Кровотечение». Способность за 2 AP: укус упавшего/схваченного врага восстанавливает 1d6 HP.</p>
+              <p class="trait-text">+1 AP в свой ход, если на поле боя есть хотя бы один враг со статусом <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>. Способность за 2 AP: укус упавшего/схваченного врага восстанавливает 1d6 HP.</p>
             </div>
           </article>
           <article class="rb-card">
@@ -710,7 +790,7 @@
         </ul>
         <div class="callout blood">
           <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Важно</div>
-          <div class="slot">Правило о неиспользованных очках пула и перераспределении.</div>
+          <p>Неиспользованные очки пула характеристик не переносятся и сгорают при завершении генерации персонажа. Перераспределять очки характеристик после создания запрещено.</p>
         </div>
 
         <h3 id="special-ranks">Ранги характеристик <a class="anchor" href="#special-ranks" aria-label="Ссылка на раздел">§</a></h3>
@@ -743,13 +823,13 @@
             <caption>Формулы</caption>
             <thead><tr><th>Параметр</th><th>Формула</th><th>Примечание</th></tr></thead>
             <tbody>
-              <tr><td class="key">Здоровье (HP)</td><td>(<span class="stat-key">E</span> × 3) + <span class="stat-key">S</span></td><td>—</td></tr>
-              <tr><td class="key">Очки действий (AP)</td><td>4 / 5 / 6</td><td>по рангу <span class="stat-key">A</span></td></tr>
-              <tr><td class="key">Уклонение</td><td>8 + <span class="stat-key">A</span></td><td>«Луна» (XVIII): 9 + A</td></tr>
-              <tr><td class="key">Слоты модификаций</td><td>1 / 2 / 3</td><td>по рангу <span class="stat-key">I</span></td></tr>
-              <tr><td class="key">Стойкость (True DR)</td><td>0 / 1 / 2</td><td>по рангу <span class="stat-key">E</span></td></tr>
-              <tr><td class="key">Порог VATS</td><td>= <span class="stat-key">E</span></td><td>«Император» (IV): +3</td></tr>
-              <tr><td class="key">Скорость</td><td>⌈max(A, E) / 2⌉</td><td>гексов за 1 AP</td></tr>
+              <tr><td class="key">Здоровье (HP)</td><td><span class="rb-formula"><span class="op">(</span><span class="stat-key">E</span><span class="op">× 3) +</span><span class="stat-key">S</span></span></td><td>—</td></tr>
+              <tr><td class="key">Очки действий (AP)</td><td><span class="rb-formula"><span class="op">4 / 5 / 6</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">A</span></span></td></tr>
+              <tr><td class="key">Уклонение</td><td><span class="rb-formula"><span class="op">8 +</span><span class="stat-key">A</span></span></td><td><span class="rb-formula"><span class="op">«Луна» (XVIII): 9 +</span><span class="stat-key">A</span></span></td></tr>
+              <tr><td class="key">Слоты модификаций</td><td><span class="rb-formula"><span class="op">1 / 2 / 3</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">I</span></span></td></tr>
+              <tr><td class="key">Стойкость (True DR)</td><td><span class="rb-formula"><span class="op">0 / 1 / 2</span></span></td><td><span class="rb-formula"><span class="op">по рангу</span><span class="stat-key">E</span></span></td></tr>
+              <tr><td class="key">Порог VATS</td><td><span class="rb-formula"><span class="op">=</span><span class="stat-key">E</span></span></td><td><span class="rb-formula"><span class="op">«Император» (IV): +3</span></span></td></tr>
+              <tr><td class="key">Скорость</td><td><span class="rb-formula"><span class="op">⌈</span><span class="fn">max</span><span class="op">(</span><span class="stat-key">A</span><span class="op">,</span><span class="stat-key">E</span><span class="op">)</span><span class="op">/ 2</span><span class="op">⌉</span></span></td><td>гексов за 1 AP</td></tr>
             </tbody>
           </table>
         </div>
@@ -847,7 +927,7 @@
           <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
           <ul class="weapon-moves">
             <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Сила</strong> физического урона.</span></li>
-            <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню, накладывает статус <span class="status-tag">Кровотечение</span> (−2 HP в начале каждого хода цели).</span></li>
+            <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню, накладывает <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>.</span></li>
           </ul>
         </article>
 
@@ -883,7 +963,7 @@
         <p>Каждая школа связана с двумя характеристиками S.P.E.C.I.A.L. Ранг стата, указанный как <strong>Ранг [X]</strong>, подставляется в формулы способностей.</p>
         <div class="callout example">
           <div class="callout-label">Пример</div>
-          <p>Blood Mastery привязана к <span class="stat-key">E</span> + <span class="stat-key">C</span>. «Алая связь» накладывает стаки Кровотечения в количестве = Ранг [C].</p>
+          <p>Blood Mastery привязана к <span class="stat-key">E</span> + <span class="stat-key">C</span>. «Алая связь» накладывает стаки <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a> в количестве = Ранг <span class="stat-key">C</span> (макс. 3 на цель).</p>
         </div>
 
         <h3 id="schools-ranks">Ранги мастерства <a class="anchor" href="#schools-ranks" aria-label="Ссылка на раздел">§</a></h3>

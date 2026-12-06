@@ -10,6 +10,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // Все HTML-страницы проекта лежат в public/ — она же корень статики.
+  publicDir: 'public',
+  build: {
+    rollupOptions: {
+      input: fileURLToPath(new URL('./public/index.html', import.meta.url)),
+    },
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

@@ -162,6 +162,20 @@
   .rank-head { font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--school, var(--gold)); }
   .rank-name { font-size: 18px; font-weight: 700; color: #f3d98a; margin: 4px 0 6px; text-shadow: 0 0 8px rgba(201,160,74,.35); }
   .rank-desc { margin: 0; font-size: 14px; color: var(--bone); }
+  /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА ===== */
+  .status-tag.status-bleeding {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: #e8655a; border: 1px solid #6b2a22; background: #2a1411;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag.status-bleeding:hover,
+  .status-tag.status-bleeding:focus-visible {
+    color: #ff9d92; border-color: #a3402f; background: #3d1b16;
+    box-shadow: 0 0 10px rgba(196,71,58,.45);
+    outline: none;
+  }
 
   .seal {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -185,6 +199,7 @@
     <a class="nav-link active">Кодекс</a>
     <a class="nav-link" href="./rulebook.html">Рулбук</a>
     <a class="nav-link" href="./lore.html">Лор</a>
+    <a class="nav-link" href="./statuses.html">Статусы</a>
   </nav>
   <a class="back-link" href="schools.html">← Вернуться к Кодексу</a>
   <header>
@@ -231,6 +246,7 @@
         <a class="nav-link active">Кодекс</a>
         <a class="nav-link" href="./rulebook.html">Рулбук</a>
         <a class="nav-link" href="./lore.html">Лор</a>
+        <a class="nav-link" href="./statuses.html">Статусы</a>
       </nav>
       <a class="back-link" href="schools.html">← Вернуться к Кодексу</a>
       <section class="panel" style="text-align:center;padding:40px 16px">
