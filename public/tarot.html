@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Галерея Таро — Хроники Пепельных Земель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #131210;
+    --panel: #1e1c19;
+    --panel-2: #262320;
+    --line: #3a342d;
+    --rust: #a5532c;
+    --rust-hi: #d07a45;
+    --bone: #ddd3c2;
+    --ash: #8d857a;
+    --gold: #c9a04a;
+    --gold-hi: #f3d98a;
+    --violet: #7e22ce;
+    /* Заглушка закрытой карты */
+    --lock-bg: #2d1b4e;
+    --lock-bg-2: #1a1a1a;
+    --lock-frame: #5c4a2a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at top, rgba(165,83,44,0.12), transparent 60%),
+      var(--bg);
+    color: var(--bone);
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  .sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #1b1916, #161411);
+    box-shadow: 0 0 0 4px #0e0d0b, 0 0 0 5px var(--line), 0 20px 50px rgba(0,0,0,0.6);
+    padding: 24px;
+    position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; width: 18px; height: 18px;
+    border: 2px solid var(--rust);
+  }
+  .sheet::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+  h1, h2, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 {
+    margin: 0; font-size: clamp(22px, 5vw, 32px); font-weight: 900;
+    text-transform: uppercase; color: var(--bone);
+  }
+  .subtitle { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ash); margin-top: 4px; }
+  .divider {
+    height: 1px; margin: 14px auto 0; max-width: 320px;
+    background: linear-gradient(90deg, transparent, var(--rust), transparent);
+  }
+
+  .site-nav { max-width: 1120px; margin: 0 auto 16px; display: flex; gap: 8px; padding: 0 4px; flex-wrap: wrap; }
+  .nav-link {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 10px 18px; background: var(--panel); border: 1px solid var(--line);
+    color: var(--ash); text-decoration: none; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--bone); border-color: var(--rust); }
+  .nav-link.active {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px rgba(165,83,44,0.15);
+  }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 16px; margin-bottom: 16px;
+  }
+  .tarot-lead { margin: 0 0 16px; color: var(--ash); font-style: italic; font-size: 13px; }
+
+  /* ===== СЕТКА КАРТ ===== */
+  .tarot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .tarot-tile {
+    position: relative; margin: 0; padding: 0; border: 0; background: none;
+    cursor: pointer; display: block; width: 100%;
+    aspect-ratio: 2 / 3;
+    transition: transform .2s ease, filter .2s ease;
+  }
+  .tarot-tile:hover, .tarot-tile:focus-visible {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 8px 18px rgba(201,160,74,.35));
+    outline: none;
+  }
+  .tarot-tile:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+  .tarot-tile img {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 3px #0e0d0b, 0 0 0 4px #4a3a20, 0 6px 16px rgba(0,0,0,.6);
+    background: #0f0f0f;
+  }
+
+  /* ===== ЗАГЛУШКА ЗАКРЫТОЙ КАРТЫ ===== */
+  .tarot-lock {
+    position: relative; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 12px; text-align: center;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,160,74,.05) 0 2px, transparent 2px 10px),
+      repeating-linear-gradient(-45deg, rgba(201,160,74,.05) 0 2px, transparent 2px 10px),
+      radial-gradient(ellipse at 50% 35%, var(--lock-bg), var(--lock-bg-2) 78%);
+    border: 1px solid var(--lock-frame);
+    box-shadow: 0 0 0 3px #0e0d0b, 0 0 0 4px #3a2f1c, 0 6px 16px rgba(0,0,0,.6);
+    overflow: hidden;
+  }
+  .tarot-lock::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1px solid rgba(92,74,42,.85); pointer-events: none;
+  }
+  .tarot-lock-num {
+    font-family: "Cinzel", serif; font-size: clamp(20px, 4vw, 30px); font-weight: 900;
+    color: var(--gold-hi); line-height: 1; letter-spacing: .06em;
+    text-shadow: 0 0 12px rgba(201,160,74,.5);
+  }
+  .tarot-lock-sep {
+    width: 46px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lock-frame), transparent);
+  }
+  .tarot-lock-name {
+    font-family: "Cinzel", serif; font-size: clamp(10px, 2.2vw, 12px); font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--bone);
+    line-height: 1.3; opacity: .9;
+  }
+  .tarot-lock-badge {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ash); white-space: nowrap;
+  }
+
+  /* ===== МОДАЛКА ===== */
+  .modal {
+    position: fixed; inset: 0; z-index: 60;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(8,7,6,.88);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .modal.open { display: flex; opacity: 1; }
+  .modal-box {
+    position: relative; width: 100%; max-width: 860px; max-height: 92vh; overflow-y: auto;
+    background: linear-gradient(180deg, #24201c, #17130f 75%);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 3px #0e0d0b, 0 0 0 4px #4a3a20, 0 24px 60px rgba(0,0,0,.8);
+    padding: 24px;
+    display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start;
+    transform: translateY(8px) scale(.985);
+    transition: transform .2s ease;
+  }
+  .modal.open .modal-box { transform: none; }
+  .modal-box::before {
+    content: ""; position: absolute; inset: 6px;
+    border: 1px solid rgba(201,160,74,.3); pointer-events: none;
+  }
+  /* Арт в модалке: крупный, фиксированная высота, пропорция 2:3 */
+  .modal-art {
+    flex: 0 0 auto; width: auto; margin: 0 auto;
+    height: min(580px, 62vh);
+    aspect-ratio: 2 / 3;
+    background: #0f0f0f;
+    border: 1px solid #5c4a2a;
+    box-shadow: 0 0 0 2px #0e0d0b, 0 0 0 3px #3a2f1c, 0 8px 22px rgba(0,0,0,.6);
+    position: relative;
+  }
+  .modal-art .tarot-tile { cursor: zoom-in; height: 100%; }
+  .modal-art .tarot-tile:hover { transform: none; filter: none; }
+  .modal-art img {
+    width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+    border: 0; box-shadow: none; background: #0f0f0f;
+  }
+  /* Подсказка-лупа в углу арта */
+  .modal-zoom-hint {
+    position: absolute; right: 8px; bottom: 8px; z-index: 2;
+    width: 30px; height: 30px; display: grid; place-items: center;
+    background: rgba(15,15,15,.82); border: 1px solid #5c4a2a; color: var(--gold);
+    pointer-events: none; transition: color .2s, border-color .2s;
+  }
+  .modal-art:hover .modal-zoom-hint { color: var(--gold-hi); border-color: var(--gold); }
+  .modal-zoom-hint svg { width: 16px; height: 16px; }
+  .modal-info { flex: 1 1 280px; min-width: 0; }
+  .modal-num {
+    font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .modal-name {
+    font-family: "Cinzel", serif; font-size: clamp(20px, 4vw, 26px); font-weight: 900;
+    text-transform: uppercase; color: var(--gold-hi); margin: 6px 0 0;
+    text-shadow: 0 0 14px rgba(201,160,74,.4);
+  }
+  .modal-en { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ash); margin-top: 4px; }
+  .modal-sep {
+    height: 1px; margin: 14px 0;
+    background: linear-gradient(90deg, var(--rust), transparent);
+  }
+  .modal-type {
+    display: inline-block; padding: 2px 8px; margin-bottom: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--rust-hi); border: 1px solid #6b3a22; background: #2a1811;
+  }
+  .modal-bonus { margin: 0; font-size: 14px; color: var(--bone); line-height: 1.6; }
+  .modal-status {
+    margin-top: 14px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ash);
+  }
+  .modal-status.open-card { color: var(--gold); }
+  .modal-close {
+    position: absolute; top: 10px; right: 12px; z-index: 2;
+    width: 30px; height: 30px; display: grid; place-items: center;
+    background: #17130f; border: 1px solid var(--line); color: var(--ash);
+    font-size: 18px; line-height: 1; cursor: pointer; transition: all .2s;
+  }
+  .modal-close:hover { color: var(--bone); border-color: var(--rust); }
+
+  /* ===== ПОЛНОЭКРАННЫЙ ПРОСМОТР АРТА ===== */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80;
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+    background: rgba(4,4,4,.96);
+    opacity: 0;
+    transition: opacity .2s ease;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; opacity: 1; }
+  .lightbox img {
+    max-width: 96vw; max-height: 94vh;
+    width: auto; height: auto;
+    object-fit: contain;
+    border: 1px solid #5c4a2a;
+    box-shadow: 0 0 0 3px #0e0d0b, 0 0 0 4px #3a2f1c, 0 24px 60px rgba(0,0,0,.9);
+    background: #0f0f0f;
+    cursor: default;
+  }
+  .lightbox-close {
+    position: absolute; top: 14px; right: 16px; z-index: 2;
+    width: 36px; height: 36px; display: grid; place-items: center;
+    background: #17130f; border: 1px solid #5c4a2a; color: var(--ash);
+    font-size: 20px; line-height: 1; cursor: pointer; transition: all .2s;
+  }
+  .lightbox-close:hover { color: var(--bone); border-color: var(--gold); }
+  .lightbox-caption {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--ash); text-align: center;
+    pointer-events: none;
+  }
+
+  .tarot-count {
+    margin: 16px 0 0; font-size: 12px; color: var(--ash);
+    letter-spacing: .1em; text-transform: uppercase; text-align: center;
+  }
+
+  /* Мобильные: арт сверху на всю ширину, текст снизу */
+  @media (max-width: 767px) {
+    .modal { padding: 12px; }
+    .modal-box {
+      padding: 16px; gap: 16px; max-height: 94vh;
+      flex-direction: column; align-items: stretch;
+    }
+    .modal-art {
+      width: min(90vw, 420px); height: auto; margin: 0 auto;
+      aspect-ratio: 2 / 3;
+    }
+    .modal-info { flex: 1 1 auto; }
+    .lightbox { padding: 8px; }
+    .lightbox img { max-width: 98vw; max-height: 88vh; }
+  }
+
+  @media (max-width: 640px) {
+    .sheet { padding: 16px; }
+    .tarot-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+    .modal-box { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tarot-tile, .modal-close, .modal, .modal-box, .lightbox { transition: none; }
+  }
+
+  .seal {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .seal, .seal-logo { background: transparent !important; border: none; box-shadow: none; }
+  .seal-logo {
+    display: block; width: 70px; height: 50px; margin: 0 auto 6px;
+    object-fit: contain; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.75));
+  }
+  .seal span {
+    font-family: "Orbitron", sans-serif; font-size: 9px; letter-spacing: .4em;
+    color: rgba(192,132,252,.8); text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <nav class="site-nav" aria-label="Навигация по сайту">
+    <a class="nav-link" href="./index.html">Анкета</a>
+    <a class="nav-link" href="./schools.html">Кодекс</a>
+    <a class="nav-link" href="./rulebook.html">Рулбук</a>
+    <a class="nav-link" href="./lore.html">Лор</a>
+    <a class="nav-link" href="./statuses.html">Статусы</a>
+    <a class="nav-link active" aria-current="page">Таро</a>
+  </nav>
+  <header>
+    <h1>Галерея Таро</h1>
+    <div class="subtitle">Хроники Пепельных Земель · 22 Старших Аркана</div>
+    <div class="divider"></div>
+  </header>
+
+  <section class="panel">
+    <p class="tarot-lead">Знак рождения определяет судьбу странника. Каждая карта — особый дар и особое проклятие. Открытые арканы доступны для вытягивания при создании персонажа.</p>
+    <div class="tarot-grid" id="tarot-grid"></div>
+    <p class="tarot-count" id="tarot-count"></p>
+  </section>
+
+  <footer class="seal">
+    <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
+    <span>JESTER STUDIO</span>
+  </footer>
+</main>
+
+<div class="modal" id="tarot-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <div class="modal-art" id="modal-art"></div>
+    <div class="modal-info">
+      <div class="modal-num" id="modal-num"></div>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <div class="modal-en" id="modal-en"></div>
+      <div class="modal-sep"></div>
+      <span class="modal-type" id="modal-type"></span>
+      <p class="modal-bonus" id="modal-bonus"></p>
+      <div class="modal-status" id="modal-status"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="tarot-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр арта карты">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть просмотр">×</button>
+  <img id="lightbox-img" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script src="./tarot-data.js"></script>
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // «Лицо» карты: либо PNG, либо заглушка закрытой карты
+    function cardFace(card, interactive) {
+      const inner = card.available
+        ? `<img src="./img/tarot/${card.file}" alt="${esc(card.name)}" loading="lazy" />`
+        : `<span class="tarot-lock" aria-hidden="true">
+             <span class="tarot-lock-num">${esc(card.numeral)}</span>
+             <span class="tarot-lock-sep"></span>
+             <span class="tarot-lock-name">${esc(card.name)}</span>
+             <span class="tarot-lock-badge">Закрыт</span>
+           </span>`;
+      if (!interactive) return `<div class="tarot-tile">${inner}</div>`;
+      return `<button class="tarot-tile" type="button" data-id="${card.id}"
+                aria-label="${esc(card.numeral)}. ${esc(card.name)}${card.available ? "" : " — карта закрыта"}">${inner}</button>`;
+    }
+
+    function renderGrid() {
+      $("tarot-grid").innerHTML = TAROT_CARDS.map(c => cardFace(c, true)).join("");
+      const open = TAROT_CARDS.filter(c => c.available).length;
+      $("tarot-count").textContent = `Открыто ${open} из ${TAROT_CARDS.length} арканов`;
+    }
+
+    let lastFocus = null;
+    let currentCard = null;
+
+    function openModal(id) {
+      const card = TAROT_CARDS.find(c => c.id === id);
+      if (!card) return;
+      currentCard = card;
+      lastFocus = document.activeElement;
+
+      // арт + подсказка-лупа (только для открытых карт с реальным изображением)
+      const art = $("modal-art");
+      art.innerHTML = cardFace(card, false);
+      if (card.available) {
+        art.insertAdjacentHTML("beforeend", `
+          <span class="modal-zoom-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/>
+            </svg>
+          </span>`);
+        art.querySelector(".tarot-tile").style.cursor = "zoom-in";
+      }
+
+      $("modal-num").textContent = `Аркан ${card.numeral}`;
+      $("modal-name").textContent = card.name;
+      $("modal-en").textContent = card.en;
+      $("modal-type").textContent = card.type;
+      $("modal-bonus").textContent = card.bonus;
+      const st = $("modal-status");
+      st.textContent = card.available ? "Карта открыта · доступна при вытягивании" : "Карта ещё не открыта";
+      st.classList.toggle("open-card", card.available);
+      $("tarot-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("modal-close").focus();
+    }
+
+    function closeModal() {
+      closeLightbox();
+      $("tarot-modal").classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    /* ===== Полноэкранный просмотр арта ===== */
+    function openLightbox() {
+      if (!currentCard || !currentCard.available) return;
+      const img = $("lightbox-img");
+      img.src = `./img/tarot/${currentCard.file}`;
+      img.alt = `${currentCard.numeral}. ${currentCard.name}`;
+      $("lightbox-caption").textContent = `${currentCard.numeral} · ${currentCard.name}`;
+      $("tarot-lightbox").classList.add("open");
+      $("lightbox-close").focus();
+    }
+
+    function closeLightbox() {
+      const lb = $("tarot-lightbox");
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      $("lightbox-img").src = "";
+    }
+
+    $("tarot-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tarot-tile[data-id]");
+      if (btn) openModal(Number(btn.dataset.id));
+    });
+
+    // клик по арту в модалке → полный экран
+    $("modal-art").addEventListener("click", (e) => {
+      if (e.target.closest(".tarot-tile")) openLightbox();
+    });
+
+    $("lightbox-close").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    $("tarot-lightbox").addEventListener("click", (e) => {
+      if (e.target !== $("lightbox-img")) closeLightbox();
+    });
+
+    $("modal-close").addEventListener("click", closeModal);
+    $("tarot-modal").addEventListener("click", (e) => {
+      if (e.target === $("tarot-modal")) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      // сначала закрываем полноэкранный просмотр, затем модалку
+      if ($("tarot-lightbox").classList.contains("open")) closeLightbox();
+      else if ($("tarot-modal").classList.contains("open")) closeModal();
+    });
+
+    renderGrid();
+  })();
+</script>
+</body>
+</html>

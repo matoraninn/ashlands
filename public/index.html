@@ -446,7 +446,8 @@ input[type="number"]:focus-visible {
   .tarot-layout { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
   .tarot-stage { perspective: 1100px; flex: 0 0 auto; margin: 0 auto; }
   .tarot-card {
-    position: relative; width: 210px; height: 320px;
+    position: relative; width: 232px;
+    min-height: 460px;
     transform-style: preserve-3d;
     transition: transform .7s cubic-bezier(.25,.7,.3,1);
   }
@@ -457,6 +458,8 @@ input[type="number"]:focus-visible {
     border: 1px solid var(--gold);
     box-shadow: 0 0 0 3px #0e0d0b, 0 0 0 4px #4a3a20, 0 10px 24px rgba(0,0,0,.6);
   }
+  /* Лицевая сторона участвует в потоке, чтобы карточка росла под длинный текст */
+  .tarot-front { position: relative; inset: auto; }
   .tarot-back {
     background:
       repeating-linear-gradient(45deg, rgba(201,160,74,.07) 0 2px, transparent 2px 10px),
@@ -491,11 +494,64 @@ input[type="number"]:focus-visible {
     transform: rotateY(180deg);
     background: linear-gradient(180deg, #262017, #17130f 70%);
     display: flex; flex-direction: column; align-items: center;
-    padding: 20px 16px 16px; text-align: center; overflow: hidden;
+    padding: 14px 12px 14px; text-align: center;
+    overflow: visible;
+    height: auto; min-height: 100%;
   }
   .tarot-front::before {
     content: ""; position: absolute; inset: 6px;
     border: 1px solid rgba(201,160,74,.35); pointer-events: none;
+  }
+  /* ===== АРТ ВЫТЯНУТОЙ КАРТЫ ===== */
+  /* Контейнер фиксирован 2:3, арт вписывается целиком (contain), поля залиты тёмным */
+  .tarot-art {
+    width: 200px; max-width: 100%; flex: 0 0 auto;
+    aspect-ratio: 2 / 3;
+    background: #0f0f0f;
+    overflow: hidden;
+  }
+  .tarot-art img {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 2px #0e0d0b, 0 0 0 3px #4a3a20, 0 6px 16px rgba(0,0,0,.6);
+    background: #0f0f0f;
+  }
+  /* Заглушка, если арт не загрузился — в стиле галереи Таро */
+  .tarot-art-lock {
+    position: relative; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 12px; text-align: center;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,160,74,.05) 0 2px, transparent 2px 10px),
+      repeating-linear-gradient(-45deg, rgba(201,160,74,.05) 0 2px, transparent 2px 10px),
+      radial-gradient(ellipse at 50% 35%, #2d1b4e, #1a1a1a 78%);
+    border: 1px solid #5c4a2a;
+    box-shadow: 0 0 0 2px #0e0d0b, 0 0 0 3px #3a2f1c, 0 6px 16px rgba(0,0,0,.6);
+    overflow: hidden;
+  }
+  .tarot-art-lock::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1px solid rgba(92,74,42,.85); pointer-events: none;
+  }
+  .tarot-art-lock-num {
+    font-family: "Cinzel", serif; font-size: 30px; font-weight: 900;
+    color: #f3d98a; line-height: 1; letter-spacing: .06em;
+    text-shadow: 0 0 12px rgba(201,160,74,.5);
+  }
+  .tarot-art-lock-sep {
+    width: 46px; height: 1px;
+    background: linear-gradient(90deg, transparent, #5c4a2a, transparent);
+  }
+  .tarot-art-lock-name {
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--bone);
+    line-height: 1.3; opacity: .9;
+  }
+  .tarot-art-lock-badge {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ash); white-space: nowrap;
   }
   .tarot-card.flipped .tarot-front { animation: cardGlow .9s ease; }
   @keyframes cardGlow {
@@ -507,24 +563,29 @@ input[type="number"]:focus-visible {
     .tarot-card { transition: none; }
     .tarot-card.flipped .tarot-front { animation: none; }
   }
-  .tarot-num {
-    font-size: 36px; font-weight: 900; color: #f3d98a; line-height: 1;
-    text-shadow: 0 0 12px rgba(201,160,74,.55);
-  }
   .tarot-name {
-    font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--bone); margin-top: 8px; line-height: 1.25;
+    font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--bone); margin-top: 10px; line-height: 1.25;
   }
   .tarot-sep {
-    width: 60%; height: 1px; margin: 10px 0;
+    width: 60%; height: 1px; margin: 8px 0;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
   .tarot-type {
-    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
     color: var(--rust-hi); border: 1px solid #6a4a2c; background: #1d150f;
-    padding: 3px 10px; line-height: 1.5;
+    padding: 2px 8px; line-height: 1.4; margin-top: 8px;
   }
-  .tarot-text { font-size: 12.5px; color: var(--bone); margin: 10px 0 0; line-height: 1.5; }
+  .tarot-text {
+    font-size: 12px; color: var(--bone); line-height: 1.45;
+    margin: 8px 0 0; padding: 0 2px;
+    height: auto; min-height: 2.9em;
+    overflow: visible;
+    white-space: normal;
+    word-wrap: break-word; overflow-wrap: break-word; word-break: break-word;
+    hyphens: auto;
+    text-align: center;
+  }
   .tarot-controls { flex: 1 1 260px; min-width: 240px; display: flex; flex-direction: column; gap: 14px; }
   .tarot-draw {
     display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -533,6 +594,14 @@ input[type="number"]:focus-visible {
   .tarot-draw svg { width: 18px; height: 18px; flex: 0 0 auto; }
   .tarot-draw:disabled { opacity: .5; cursor: wait; }
   .tarot-note { font-size: 12px; color: var(--ash); font-style: italic; }
+  .tarot-gallery-link {
+    display: inline-block; margin-top: 10px;
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    padding: 8px 14px; color: var(--gold); text-decoration: none;
+    border: 1px solid #5c4a2a; background: #1a1714; transition: all .2s;
+  }
+  .tarot-gallery-link:hover { color: var(--gold-hi); border-color: var(--gold); box-shadow: 0 0 12px rgba(201,160,74,.25); }
 
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
@@ -687,6 +756,7 @@ input[type="number"]:focus-visible {
   <a class="nav-link" href="./rulebook.html">Рулбук</a>
   <a class="nav-link" href="./lore.html">Лор</a>
   <a class="nav-link" href="./statuses.html">Статусы</a>
+  <a class="nav-link" href="./tarot.html">Таро</a>
 </nav>
   <header>
     <div class="head-row">
@@ -878,11 +948,11 @@ input[type="number"]:focus-visible {
             <div class="tarot-ticker" id="tarot-ticker">&nbsp;</div>
           </div>
           <div class="tarot-face tarot-front">
-            <div class="tarot-num cinzel" id="t-num"></div>
+            <div class="tarot-art" id="t-art"></div>
             <div class="tarot-name cinzel" id="t-name"></div>
             <div class="tarot-sep"></div>
-            <div class="tarot-type" id="t-type"></div>
             <p class="tarot-text" id="t-text" aria-live="polite"></p>
+            <div class="tarot-type" id="t-type"></div>
           </div>
         </div>
       </div>
@@ -899,6 +969,7 @@ input[type="number"]:focus-visible {
           <select id="tarot-select"></select>
         </label>
         <p class="tarot-note">Знак выбирается один раз и не меняется. Знак «VII. Колесница» добавляет +1 гекс к Скорости.</p>
+        <a class="tarot-gallery-link" href="./tarot.html">Посмотреть все карты →</a>
       </div>
     </div>
   </section>
@@ -978,6 +1049,7 @@ input[type="number"]:focus-visible {
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="schools-data.js"></script>
+<script src="tarot-data.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <script>
@@ -1195,12 +1267,43 @@ const TIERS = [
     return Math.ceil(Math.max(finalVal("A"), finalVal("E")) / 2) + (sign === CHARIOT ? 1 : 0);
   }
 
+  // Есть ли арт у карты: берём из общего tarot-data.js, если он подключён
+  function hasTarotArt(i) {
+    if (typeof TAROT_CARDS !== "undefined" && Array.isArray(TAROT_CARDS)) {
+      const c = TAROT_CARDS.find(x => x.id === i);
+      return !!(c && c.available);
+    }
+    return false;
+  }
+
+  // Заглушка в стиле «Галереи Таро» — если PNG ещё не залит
+  function tarotLockHTML(t) {
+    return `<div class="tarot-art-lock">
+              <span class="tarot-art-lock-num">${t.numeral}</span>
+              <span class="tarot-art-lock-sep"></span>
+              <span class="tarot-art-lock-name">${t.name}</span>
+              <span class="tarot-art-lock-badge">Закрыт</span>
+            </div>`;
+  }
+
   function fillCard(i) {
     const t = TAROT[i];
-    $("t-num").textContent = t.numeral;
     $("t-name").textContent = t.name;
     $("t-type").textContent = t.type;
     $("t-text").textContent = t.effect;
+
+    const art = $("t-art");
+    if (hasTarotArt(i)) {
+      const img = document.createElement("img");
+      img.src = `./img/tarot/tarot${i}.png`;
+      img.alt = `${t.numeral}. ${t.name}`;
+      // Если файла нет — подменяем на заглушку в том же стиле
+      img.addEventListener("error", () => { art.innerHTML = tarotLockHTML(t); }, { once: true });
+      art.innerHTML = "";
+      art.appendChild(img);
+    } else {
+      art.innerHTML = tarotLockHTML(t);
+    }
   }
 
   function renderCard() {
