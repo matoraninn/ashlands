@@ -33,7 +33,7 @@
     min-height: 100vh;
   }
   .sheet {
-    max-width: 860px;
+    max-width: 1080px;
     margin: 0 auto;
     border: 1px solid var(--line);
     background: linear-gradient(180deg, #1b1916, #161411);
@@ -72,7 +72,7 @@
     box-shadow: 0 0 6px rgba(168,85,247,.7);
   }
 
-  .site-nav { max-width: 860px; margin: 0 auto 16px; display: flex; gap: 8px; padding: 0 4px; }
+  .site-nav { max-width: 1080px; margin: 0 auto 16px; display: flex; gap: 8px; padding: 0 4px; }
   .nav-link {
     font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
     letter-spacing: 0.12em; text-transform: uppercase;
@@ -95,17 +95,78 @@
   }
   .codex-lead { margin: 0 0 18px; color: var(--ash); font-style: italic; font-size: 13px; }
 
+  /* ===== ПАНЕЛЬ ФИЛЬТРОВ S.P.E.C.I.A.L. ===== */
+  .codex-filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 0 0 16px; padding: 12px 14px;
+    background: #171411; border: 1px solid var(--line);
+  }
+  .filter-label {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--ash);
+    margin-right: 2px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    min-width: 36px; padding: 7px 10px; cursor: pointer;
+    color: var(--ash); background: var(--panel-2);
+    border: 1px solid var(--line);
+    transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+  }
+  .filter-btn:hover { color: var(--bone); border-color: var(--rust); }
+  .filter-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+  .filter-btn[aria-pressed="true"] {
+    color: #1a1614; border-color: var(--gold);
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+    box-shadow: 0 0 12px rgba(201,160,74,.35);
+  }
+  .filter-btn.wide { min-width: auto; padding: 7px 14px; }
+  .filter-sep { flex: 1 1 0; min-width: 0; }
+  .filter-toggle {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    padding: 7px 12px; cursor: pointer;
+    color: var(--ash); background: var(--panel-2);
+    border: 1px solid var(--line);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color .18s, border-color .18s, background .18s;
+  }
+  .filter-toggle:hover { color: var(--bone); border-color: var(--rust); }
+  .filter-toggle:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+  .filter-toggle::before {
+    content: ""; width: 9px; height: 9px; flex: 0 0 auto;
+    border: 1px solid currentColor; background: transparent;
+  }
+  .filter-toggle[aria-pressed="true"] { color: var(--bone); border-color: var(--gold); }
+  .filter-toggle[aria-pressed="true"]::before { background: var(--gold); box-shadow: 0 0 8px rgba(201,160,74,.7); }
+  .filter-count {
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ash); margin-left: auto; white-space: nowrap;
+  }
+  .filter-empty {
+    grid-column: 1 / -1; padding: 40px 16px; text-align: center;
+    color: var(--ash); font-style: italic; font-size: 13.5px;
+    border: 1px dashed var(--line);
+  }
+  .filter-empty::before { content: "✎ "; color: var(--gold); font-style: normal; }
+
+  /* ===== СЕТКА: 3 колонки на десктопе, 2 на планшете, 1 на мобильном ===== */
   .schools-grid {
-    display: grid; gap: 16px;
+    display: grid; gap: 14px;
     grid-template-columns: 1fr;
   }
-  @media (min-width: 560px) { .schools-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 560px) { .schools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .schools-grid { grid-template-columns: repeat(3, 1fr); } }
   .school-card {
-    display: block; text-decoration: none; color: var(--bone);
+    display: flex; flex-direction: column;
+    text-decoration: none; color: var(--bone);
     background: var(--panel-2); border: 1px solid var(--line);
-    padding: 14px; transition: border-color .2s, transform .2s, box-shadow .2s;
-    position: relative;
+    padding: 12px; transition: border-color .2s, transform .2s, box-shadow .2s;
+    position: relative; min-width: 0;
   }
+  .school-card[hidden] { display: none; }
   .school-card.ready { cursor: pointer; }
   .school-card.ready:hover {
     border-color: var(--rust);
@@ -115,14 +176,14 @@
   .school-status.ready { color: #fff; border-color: transparent; }
   .school-card.soon { opacity: 0.5; cursor: not-allowed; }
   .school-art {
-    width: 100%; aspect-ratio: 4 / 3; margin-bottom: 12px;
+    width: 100%; aspect-ratio: 4 / 3; margin-bottom: 10px;
     border: 1px solid rgba(255,255,255,.12);
     box-shadow: inset 0 0 40px rgba(0,0,0,.55);
     display: grid; place-items: center;
     overflow: hidden;
   }
   .school-art span {
-    font-family: "Cinzel", serif; font-weight: 900; font-size: 40px;
+    font-family: "Cinzel", serif; font-weight: 900; font-size: 34px;
     color: rgba(255,255,255,.85); text-shadow: 0 2px 6px rgba(0,0,0,.7);
   }
   .school-art img {
@@ -131,26 +192,37 @@
     object-fit: cover;
     display: block;
   }
-  .school-card-name { font-family: "Cinzel", serif; font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; }
-  .school-card-en { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust-hi); margin-top: 2px; }
-  .school-card-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
-  .stat-chips { display: flex; gap: 6px; }
+  .school-card-name {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 14px;
+    letter-spacing: .04em; text-transform: uppercase; line-height: 1.3;
+  }
+  .school-card-en {
+    font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--rust-hi); margin-top: 3px; line-height: 1.4;
+  }
+  /* подпись прижата к низу — карточки в ряду одной высоты */
+  .school-card-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto; padding-top: 10px; gap: 6px; flex-wrap: wrap;
+  }
+  .stat-chips { display: flex; gap: 5px; }
   .stat-chip {
-    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px;
-    width: 26px; height: 26px; display: grid; place-items: center;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 10px;
+    width: 24px; height: 24px; display: grid; place-items: center;
     border: 1px solid var(--rust); color: var(--rust-hi); background: #1a1714;
   }
   .school-status {
-    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase;
-    padding: 3px 10px; border: 1px solid; line-height: 1.5;
+    font-family: "Cinzel", serif; font-size: 9px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 8px; border: 1px solid; line-height: 1.5;
+    white-space: nowrap;
   }
   .school-status.soon { color: var(--ash); border-color: #4a443c; background: #24211d; }
 
   /* ===== ЗАГОТОВКИ: акцентный цвет школы на рамке эмблемы и плашке статуса ===== */
   .school-emblem {
     display: grid; place-items: center;
-    width: 96px; height: 96px;
+    width: 76px; height: 76px;
     border: 1px solid var(--school, var(--rust));
     border-radius: 50%;
     background: #141414;
@@ -158,7 +230,7 @@
     box-shadow: 0 0 18px color-mix(in srgb, var(--school, #a5532c) 38%, transparent),
                 inset 0 0 22px rgba(0,0,0,.65);
   }
-  .school-emblem svg { width: 64px; height: 64px; display: block; }
+  .school-emblem svg { width: 52px; height: 52px; display: block; }
   .school-card.wip { cursor: pointer; }
   .school-card.wip:hover {
     border-color: var(--school, var(--rust));
@@ -204,6 +276,24 @@
 
   <section class="panel">
     <p class="codex-lead">Школы боевых и мистических искусств Пепельных Земель. Мастерство открывает три ранга способностей — от сингнатуры до вершины пути.</p>
+
+    <div class="codex-filters" role="group" aria-label="Фильтр мастерств по характеристикам">
+      <span class="filter-label">Фильтр</span>
+      <div class="filter-group" id="filter-group">
+        <button type="button" class="filter-btn wide" data-stat="all" aria-pressed="true">Все</button>
+        <button type="button" class="filter-btn" data-stat="S" aria-pressed="false" aria-label="Сила">S</button>
+        <button type="button" class="filter-btn" data-stat="P" aria-pressed="false" aria-label="Восприятие">P</button>
+        <button type="button" class="filter-btn" data-stat="E" aria-pressed="false" aria-label="Выносливость">E</button>
+        <button type="button" class="filter-btn" data-stat="C" aria-pressed="false" aria-label="Харизма">C</button>
+        <button type="button" class="filter-btn" data-stat="I" aria-pressed="false" aria-label="Интеллект">I</button>
+        <button type="button" class="filter-btn" data-stat="A" aria-pressed="false" aria-label="Ловкость">A</button>
+        <button type="button" class="filter-btn" data-stat="L" aria-pressed="false" aria-label="Удача">L</button>
+      </div>
+      <span class="filter-sep" aria-hidden="true"></span>
+      <button type="button" class="filter-toggle" id="filter-ready" aria-pressed="false">Только доступные</button>
+      <span class="filter-count" id="filter-count" aria-live="polite"></span>
+    </div>
+
     <div class="schools-grid" id="schools-grid"></div>
   </section>
 
@@ -247,6 +337,61 @@
       <div class="school-card-row"><span class="stat-chips">${chips}</span><span class="school-status soon">Скоро</span></div>
     </div>`;
   }).join("");
+
+  /* ===== Фильтрация по S.P.E.C.I.A.L. ===== */
+  (() => {
+    const grid = document.getElementById("schools-grid");
+    const group = document.getElementById("filter-group");
+    const readyBtn = document.getElementById("filter-ready");
+    const countEl = document.getElementById("filter-count");
+
+    // привязываем каждую карточку к её данным (порядок совпадает с SCHOOLS_DATA)
+    const cards = [...grid.querySelectorAll(".school-card")].map((el, i) => ({
+      el,
+      stats: SCHOOLS_DATA[i].stats,
+      ready: SCHOOLS_DATA[i].status === "ready",
+    }));
+
+    let activeStat = "all";
+    let onlyReady = false;
+
+    const empty = document.createElement("p");
+    empty.className = "filter-empty";
+    empty.hidden = true;
+    empty.textContent = "Под этот фильтр не подходит ни одна школа.";
+    grid.appendChild(empty);
+
+    function apply() {
+      let shown = 0;
+      for (const c of cards) {
+        const byStat = activeStat === "all" || c.stats.includes(activeStat);
+        const byReady = !onlyReady || c.ready;
+        const ok = byStat && byReady;
+        c.el.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.hidden = shown !== 0;
+      countEl.textContent = shown + " из " + cards.length;
+    }
+
+    group.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeStat = btn.dataset.stat;
+      group.querySelectorAll(".filter-btn").forEach(b => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      apply();
+    });
+
+    readyBtn.addEventListener("click", () => {
+      onlyReady = !onlyReady;
+      readyBtn.setAttribute("aria-pressed", onlyReady ? "true" : "false");
+      apply();
+    });
+
+    apply();
+  })();
 </script>
 </body>
 </html>
