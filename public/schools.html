@@ -147,6 +147,30 @@
   }
   .school-status.soon { color: var(--ash); border-color: #4a443c; background: #24211d; }
 
+  /* ===== ЗАГОТОВКИ: акцентный цвет школы на рамке эмблемы и плашке статуса ===== */
+  .school-emblem {
+    display: grid; place-items: center;
+    width: 96px; height: 96px;
+    border: 1px solid var(--school, var(--rust));
+    border-radius: 50%;
+    background: #141414;
+    color: var(--school, var(--rust-hi));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--school, #a5532c) 38%, transparent),
+                inset 0 0 22px rgba(0,0,0,.65);
+  }
+  .school-emblem svg { width: 64px; height: 64px; display: block; }
+  .school-card.wip { cursor: pointer; }
+  .school-card.wip:hover {
+    border-color: var(--school, var(--rust));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 20px color-mix(in srgb, var(--school, #a5532c) 45%, transparent);
+  }
+  .school-status.wip {
+    color: var(--school, var(--rust-hi));
+    border-color: var(--school, var(--rust));
+    background: color-mix(in srgb, var(--school, #a5532c) 16%, #1a1714);
+  }
+
   .seal {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
@@ -190,18 +214,30 @@
 </main>
 
 <script src="./schools-data.js"></script>
+<script src="./schools-emblems.js"></script>
 <script>
   document.getElementById("schools-grid").innerHTML = SCHOOLS_DATA.map(s => {
     const chips = s.stats.map(k => `<span class="stat-chip">${k}</span>`).join("");
+    const emblem = s.emblem && SCHOOL_EMBLEMS[s.emblem] ? SCHOOL_EMBLEMS[s.emblem] : "";
     const art = s.thumb
       ? `<img src="${s.thumb}" alt="${s.name}" />`
-      : `<span>${s.name.charAt(0)}</span>`;
+      : emblem
+        ? `<span class="school-emblem">${emblem}</span>`
+        : `<span>${s.name.charAt(0)}</span>`;
     if (s.status === "ready") {
       return `<a class="school-card ready" href="school.html?id=${s.id}" style="--school:${s.color}">
         <div class="school-art" style="background:${s.color}">${art}</div>
         <div class="school-card-name cinzel">${s.name}</div>
         <div class="school-card-en">${s.en}</div>
         <div class="school-card-row"><span class="stat-chips">${chips}</span><span class="school-status ready" style="background:${s.color}">Доступно</span></div>
+      </a>`;
+    }
+    if (s.status === "wip") {
+      return `<a class="school-card wip" href="school.html?id=${s.id}" style="--school:${s.color}">
+        <div class="school-art" style="background:${s.color}">${art}</div>
+        <div class="school-card-name cinzel">${s.name}</div>
+        <div class="school-card-en">${s.en}</div>
+        <div class="school-card-row"><span class="stat-chips">${chips}</span><span class="school-status wip">В разработке</span></div>
       </a>`;
     }
     return `<div class="school-card soon" aria-disabled="true">

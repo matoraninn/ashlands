@@ -150,6 +150,30 @@
     color: var(--ash); padding: 40px 0;
     border: 1px dashed var(--line); margin-top: 6px;
   }
+  .wip-banner {
+    text-align: center; padding: 34px 20px; margin-top: 6px;
+    border: 1px dashed var(--school, var(--line));
+    background: color-mix(in srgb, var(--school, #a5532c) 9%, #171411);
+  }
+  .wip-banner-title {
+    font-weight: 900; font-size: clamp(20px, 4vw, 28px);
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--school, var(--gold));
+  }
+  .wip-banner-text {
+    margin: 10px auto 0; max-width: 46ch;
+    color: var(--ash); font-style: italic; font-size: 13px; line-height: 1.6;
+  }
+  .school-emblem {
+    display: grid; place-items: center;
+    width: 128px; height: 128px; margin: 0 auto;
+    border: 1px solid var(--school, var(--rust));
+    border-radius: 50%; background: #141414;
+    color: var(--school, var(--rust-hi));
+    box-shadow: 0 0 24px color-mix(in srgb, var(--school, #a5532c) 38%, transparent),
+                inset 0 0 30px rgba(0,0,0,.65);
+  }
+  .school-emblem svg { width: 86px; height: 86px; display: block; }
 
   .rank-card {
     background: var(--panel-2); border: 1px solid var(--line);
@@ -363,6 +387,7 @@
 </main>
 
 <script src="./schools-data.js"></script>
+<script src="./schools-emblems.js"></script>
 <script>
   const id = new URLSearchParams(location.search).get("id");
   const s = SCHOOLS_DATA.find(x => x.id === id);
@@ -394,6 +419,8 @@
     const artWrap = document.getElementById("s-art-wrap");
     if (s.art) {
       artWrap.innerHTML = `<img src="${s.art}" alt="${s.name}" class="school-art-img" />`;
+    } else if (s.emblem && typeof SCHOOL_EMBLEMS !== "undefined" && SCHOOL_EMBLEMS[s.emblem]) {
+      artWrap.innerHTML = `<div class="school-art-big" style="background:#141414"><span class="school-emblem">${SCHOOL_EMBLEMS[s.emblem]}</span></div>`;
     } else {
       artWrap.innerHTML = `<div class="school-art-big" style="background:${s.color}"><span>${s.name.charAt(0)}</span></div>`;
     }
@@ -402,7 +429,13 @@
     document.getElementById("s-quote").textContent = s.quote;
 
     const ranksEl = document.getElementById("s-ranks");
-    if (s.status === "soon" || !s.ranks.length) {
+    if (s.status === "wip") {
+      ranksEl.innerHTML = `
+        <div class="wip-banner">
+          <div class="wip-banner-title cinzel">В разработке</div>
+          <p class="wip-banner-text">Ранги этой школы ещё не утверждены. Способности появятся в одном из следующих обновлений Кодекса.</p>
+        </div>`;
+    } else if (s.status === "soon" || !s.ranks.length) {
       ranksEl.innerHTML = `<div class="soon-banner">Скоро</div>`;
     } else {
       ranksEl.innerHTML = s.ranks.map(r => {

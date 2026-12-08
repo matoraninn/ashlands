@@ -82,4 +82,38 @@ const SCHOOLS_DATA = [
       }
     ]
   },
+  /* ===== ЗАГОТОВКИ (муляжи): карточки видны, внутренние страницы — «В разработке» ===== */
+  {
+    id: 'venom',
+    name: 'Venom Mastery',
+    en: 'AGILE · POISON · DEBUFF',
+    stats: ['I', 'A'],
+    color: '#389852',
+    emblem: 'venom',
+    status: 'wip',
+    quote: 'Яд не спрашивает разрешения. Он просто ждёт.',
+    ranks: [],
+  },
+  {
+    id: 'abyss',
+    name: 'Abyss Mastery',
+    en: 'MIND · FEAR · MADNESS',
+    stats: ['P', 'L'],
+    color: '#7B4B94',
+    emblem: 'abyss',
+    status: 'wip',
+    quote: 'Тот, кто смотрит в бездну, слышит, как она смотрит в ответ.',
+    ranks: [],
+  },
+  {
+    id: 'martyr',
+    name: 'Martyr Mastery',
+    en: 'MELEE · BERSERK · HIGH RISK',
+    stats: ['S', 'E'],
+    color: '#5C768D',
+    emblem: 'martyr',
+    status: 'wip',
+    quote: 'Боль — это не наказание. Это счёт, который ты выставляешь сам.',
+    ranks: [],
+  },
 ];
