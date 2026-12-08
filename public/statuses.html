@@ -161,7 +161,7 @@
   /* [Травма] — костяной: перелом */
   .status-card#status-injury { --accent: #ddd3c2; }
   /* [Страх] — бледно-ржавый: крик/паника */
-  .status-card#status-fear { --accent: #d07a45; }
+  .status-card#status-fear { --accent: #7b6cd9; }
   /* [Смятение] — пепельно-серый: помехи/статика */
   .status-card#status-confusion { --accent: #8d857a; }
   /* [Яд] — зелёный: токсины */
@@ -340,8 +340,6 @@
   .status-card.anchor-flash {
     animation: anchorFlash 2.4s ease;
   }
-  /* отступ при прокрутке к карточке, чтобы её не срезала верхняя кромка окна */
-  .status-card { scroll-margin-top: 20px; }
   @keyframes anchorFlash {
     0%, 100% { box-shadow: none; }
     12%, 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 28px color-mix(in srgb, var(--accent) 45%, transparent); }
@@ -820,7 +818,7 @@
           </div>
           <div class="status-row">
             <dt>Иммунитет</dt>
-            <dd>Школа Carnivore, Ранг 1 «Вечный голод» — полный иммунитет к <a class="status-tag status-poison" href="statuses.html#status-poison">[Яду]</a>.</dd>
+            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -1133,6 +1131,10 @@
   const hadHash = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (!focusAnchor(hadHash, { instant: true })) {
     go(TYPES.includes(urlType) ? urlType : "debuff", urlPage);
+  } else if (!grid.childElementCount) {
+    // якорь указывал на карточку на уже активной вкладке/странице —
+    // go() не вызывался, поэтому сетка осталась пустой. Форсируем первую отрисовку.
+    render();
   }
 
   // 7. Переход по якорю уже на открытой странице

@@ -372,6 +372,18 @@
   .wbtn { font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; color: #f3e8d8; border: 1px solid var(--rust); background: linear-gradient(180deg, #8f4524, #6a3118); box-shadow: 0 2px 0 #3a1a0c; }
   .wbtn.base { color: var(--bone); border-color: var(--line); background: linear-gradient(180deg, #2f2a25, #221e1a); box-shadow: 0 2px 0 #0e0d0b; }
   .status-tag { display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 700; color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  /* ===== ФОРМУЛЫ В ОПИСАНИЯХ ШКОЛ ===== */
+  /* Внимание: .formula в рульбуке уже занят блочными формулами (display:flex),
+     поэтому инлайн-выделение формул в описаниях называется .formula-inline */
+  .formula-inline {
+    font-weight: 700;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+  }
   /* ===== ЦВЕТА СТАТУСОВ (синхронизированы с statuses.html) =====
      Цвет задаётся через --status-c, чтобы текст и рамка бейджа были одного цвета. */
   .status-tag.status-bleeding  { --status-c: #c4473a; }
@@ -380,7 +392,7 @@
   .status-tag.status-knockdown { --status-c: #a5532c; }
   .status-tag.status-stun      { --status-c: #c9a04a; }
   .status-tag.status-injury    { --status-c: #ddd3c2; }
-  .status-tag.status-fear      { --status-c: #d07a45; }
+  .status-tag.status-fear      { --status-c: #7b6cd9; }
   .status-tag.status-confusion { --status-c: #8d857a; }
   .status-tag.status-poison    { --status-c: #22c55e; }
   .status-tag.status-toxin     { --status-c: #fbbf24; }
