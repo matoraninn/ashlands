@@ -50,14 +50,14 @@ const TAROT_CARDS = [
   {
     id: 5, numeral: "V", name: "Иерофант", en: "The Hierophant",
     file: "tarot5.png", available: true,
-    type: "Пассивно",
-    bonus: "Полный иммунитет к Страху, Панике и Безумию. Союзники на соседних гексах получают +2 к проверкам ментальной стойкости."
+    type: "Пассивно + 1 раз за бой (Реакция, 0 AP)",
+    bonus: "Полный иммунитет к <a class=\"status-tag status-madness\" href=\"statuses.html#status-madness\">[Безумию]</a>, <a class=\"status-tag status-fear\" href=\"statuses.html#status-fear\">[Страху]</a> и <a class=\"status-tag status-confusion\" href=\"statuses.html#status-confusion\">[Смятению]</a>. Снять все дебаффы с одного союзника на соседнем гексе."
   },
   {
     id: 6, numeral: "VI", name: "Влюблённые", en: "The Lovers",
     file: "tarot6.png", available: true,
     type: "Пассивно",
-    bonus: "Пока вы находитесь на соседнем гексе хотя бы с одним союзником, вы оба получаете +1 к Броне (DR)."
+    bonus: "Пока вы находитесь на соседнем гексе хотя бы с одним союзником, вы и один союзник на выбор получаете +1 к Броне (DR). Бонус не стакается при нескольких союзниках рядом."
   },
   {
     id: 7, numeral: "VII", name: "Колесница", en: "The Chariot",

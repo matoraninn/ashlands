@@ -171,6 +171,27 @@
     display: block;
     border-radius: 4px;
     object-fit: cover;
+    background: #1a1a1a;
+    border: 1px solid #5c4a2a;
+  }
+  /* Если иконки нет — рисуем заглушку того же размера, чтобы заголовок ранга
+     стоял на одном месте во всех школах (иначе карточка «съезжает» влево). */
+  .rank-icon-fallback {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,160,74,.05) 0 2px, transparent 2px 10px),
+      radial-gradient(ellipse at 50% 35%, #2d1b4e, #1a1a1a 78%);
+    border: 1px solid #5c4a2a;
+    color: #c9a04a;
+    font-family: "Cinzel", serif;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1;
   }
   .rank-name { font-size: 18px; font-weight: 700; color: #f3d98a; margin: 4px 0 6px; text-shadow: 0 0 8px rgba(201,160,74,.35); }
   .rank-desc { margin: 0; font-size: 14px; color: var(--bone); }
@@ -227,6 +248,49 @@
   .status-tag.status-madness:hover, .status-tag.status-madness:focus-visible {
     color: #d8b4fe; border-color: #7e22ce; background: #321a45;
     box-shadow: 0 0 10px rgba(168,85,247,.45);
+    outline: none;
+  }
+
+  /* ===== ЦВЕТА ОСТАЛЬНЫХ СТАТУСОВ (синхронизированы с statuses.html) =====
+     Единый бейдж: текст и рамка берут цвет из --status-c. */
+  .status-tag.status-knockdown { --status-c: #d08a5c; }
+  .status-tag.status-stun      { --status-c: #f3d98a; }
+  .status-tag.status-injury    { --status-c: #ddd3c2; }
+  .status-tag.status-fear      { --status-c: #d07a45; }
+  .status-tag.status-confusion { --status-c: #a8a096; }
+  .status-tag.status-poison    { --status-c: #22c55e; }
+  .status-tag.status-toxin     { --status-c: #fbbf24; }
+  .status-tag.status-rage      { --status-c: #2dd4bf; }
+  .status-tag.status-ecstasy   { --status-c: #b91c1c; }
+
+  .status-tag.status-knockdown,
+  .status-tag.status-stun,
+  .status-tag.status-injury,
+  .status-tag.status-fear,
+  .status-tag.status-confusion,
+  .status-tag.status-poison,
+  .status-tag.status-toxin,
+  .status-tag.status-rage,
+  .status-tag.status-ecstasy {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: var(--status-c);
+    border: 1px solid var(--status-c);
+    background: #211f1b;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag.status-knockdown:hover,
+  .status-tag.status-stun:hover,
+  .status-tag.status-injury:hover,
+  .status-tag.status-fear:hover,
+  .status-tag.status-confusion:hover,
+  .status-tag.status-poison:hover,
+  .status-tag.status-toxin:hover,
+  .status-tag.status-rage:hover,
+  .status-tag.status-ecstasy:hover {
+    background: #2c2924;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--status-c) 50%, transparent);
     outline: none;
   }
 
@@ -331,15 +395,36 @@
     if (s.status === "soon" || !s.ranks.length) {
       ranksEl.innerHTML = `<div class="soon-banner">Скоро</div>`;
     } else {
-      ranksEl.innerHTML = s.ranks.map(r => `
+      ranksEl.innerHTML = s.ranks.map(r => {
+        // Иконка ранга: PNG, либо стилизованная заглушка того же размера,
+        // чтобы вёрстка всех школ выглядела одинаково.
+        const iconHTML = r.icon
+          ? r.icon
+          : `<span class="rank-icon-fallback" aria-hidden="true">${r.level}</span>`;
+        return `
         <div class="rank-card">
           <div class="rank-title-row">
-            ${r.icon || ""}
+            ${iconHTML}
             <div class="rank-head">Ранг ${r.level} · ${r.type}</div>
           </div>
           <div class="rank-name cinzel">${r.name}</div>
           <p class="rank-desc">${r.desc}</p>
-        </div>`).join("");
+        </div>`;
+      }).join("");
+
+      // Если PNG не загрузился — подменяем на заглушку (без «битой» иконки)
+      ranksEl.querySelectorAll(".rank-icon").forEach(img => {
+        img.addEventListener("error", () => {
+          const card = img.closest(".rank-card");
+          const head = card && card.querySelector(".rank-head");
+          const level = head ? (head.textContent.match(/\d+/) || ["?"])[0] : "?";
+          const span = document.createElement("span");
+          span.className = "rank-icon-fallback";
+          span.setAttribute("aria-hidden", "true");
+          span.textContent = level;
+          img.replaceWith(span);
+        }, { once: true });
+      });
     }
   }
 </script>

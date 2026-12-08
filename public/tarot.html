@@ -222,6 +222,22 @@
     color: var(--rust-hi); border: 1px solid #6b3a22; background: #2a1811;
   }
   .modal-bonus { margin: 0; font-size: 14px; color: var(--bone); line-height: 1.6; }
+  /* ===== БЕЙДЖИ СТАТУСОВ В ОПИСАНИИ КАРТЫ ===== */
+  .modal-bonus .status-tag {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .modal-bonus .status-tag.status-bleeding  { color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  .modal-bonus .status-tag.status-burn      { color: #ff8c5a; border: 1px solid #7a3a1c; background: #2a1a11; }
+  .modal-bonus .status-tag.status-madness   { color: #c084fc; border: 1px solid #5b2a7a; background: #241430; }
+  .modal-bonus .status-tag.status-knockdown { color: #d08a5c; border: 1px solid #6e3a1e; background: #2a1811; }
+  .modal-bonus .status-tag.status-stun      { color: #f3d98a; border: 1px solid #6b5327; background: #241d10; }
+  .modal-bonus .status-tag.status-injury    { color: #ddd3c2; border: 1px solid #5c564c; background: #211f1b; }
+  .modal-bonus .status-tag.status-fear      { color: #d07a45; border: 1px solid #6e3f22; background: #2a1c11; }
+  .modal-bonus .status-tag.status-confusion { color: #a8a096; border: 1px solid #4f4a43; background: #1f1d1a; }
+  .modal-bonus .status-tag:hover { filter: brightness(1.25); }
   .modal-status {
     margin-top: 14px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
     color: var(--ash);
@@ -418,7 +434,7 @@
       $("modal-name").textContent = card.name;
       $("modal-en").textContent = card.en;
       $("modal-type").textContent = card.type;
-      $("modal-bonus").textContent = card.bonus;
+      $("modal-bonus").innerHTML = card.bonus;
       const st = $("modal-status");
       st.textContent = card.available ? "Карта открыта · доступна при вытягивании" : "Карта ещё не открыта";
       st.classList.toggle("open-card", card.available);

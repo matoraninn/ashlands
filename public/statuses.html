@@ -154,6 +154,24 @@
   .status-card.state { --accent: var(--violet-hi); }
   /* [Ожог] — оранжевый акцент; правило идёт после .debuff, чтобы перебить его по порядку */
   .status-card#status-burn { --accent: #ff6b35; }
+  /* [Оглушение] — золотистый: звёзды/головокружение */
+  .status-card#status-stun { --accent: #c9a04a; }
+  /* [Нокдаун] — ржавый: падение */
+  .status-card#status-knockdown { --accent: #a5532c; }
+  /* [Травма] — костяной: перелом */
+  .status-card#status-injury { --accent: #ddd3c2; }
+  /* [Страх] — бледно-ржавый: крик/паника */
+  .status-card#status-fear { --accent: #d07a45; }
+  /* [Смятение] — пепельно-серый: помехи/статика */
+  .status-card#status-confusion { --accent: #8d857a; }
+  /* [Яд] — зелёный: токсины */
+  .status-card#status-poison { --accent: #22c55e; }
+  /* [Токсин] — жёлтый: химическая опасность */
+  .status-card#status-toxin { --accent: #fbbf24; }
+  /* [Раж] — бирюзовый: бафф, кровавая ухмылка */
+  .status-card#status-rage { --accent: #2dd4bf; }
+  /* [Экстаз] — багровый: всплеск силы */
+  .status-card#status-ecstasy { --accent: #b91c1c; }
 
   .status-card-head { display: flex; align-items: center; gap: 12px; }
   .status-icon {
@@ -262,6 +280,80 @@
   }
   .statuses-note::before { content: "✎ "; color: var(--gold); font-style: normal; }
 
+  /* ===== ПОДРАЗДЕЛЫ КАТАЛОГА ===== */
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .cat-tab {
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 9px 16px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--ash); transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+  }
+  .cat-tab:hover { color: var(--bone); border-color: var(--rust); }
+  .cat-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent, var(--gold)); }
+  .cat-tab[aria-selected="true"] {
+    color: var(--bone); border-color: var(--accent, var(--rust));
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent, var(--rust)) 25%, transparent);
+  }
+  .cat-tab .cnt {
+    display: inline-block; margin-left: 8px; padding: 1px 6px;
+    font-size: 10px; letter-spacing: .06em;
+    color: var(--accent, var(--gold));
+    border: 1px solid color-mix(in srgb, var(--accent, var(--gold)) 45%, var(--line));
+    background: #171411;
+  }
+  .cat-tab.tab-debuff { --accent: var(--danger); }
+  .cat-tab.tab-buff   { --accent: var(--gold); }
+  .cat-tab.tab-state  { --accent: var(--violet-hi); }
+
+  /* ===== ПАГИНАЦИЯ ===== */
+  .cat-pager {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed #4a443c;
+  }
+  .cat-pager button {
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; min-width: 34px; padding: 7px 10px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--ash);
+    cursor: pointer; transition: color .18s, border-color .18s, background .18s;
+  }
+  .cat-pager button:hover:not(:disabled) { color: var(--bone); border-color: var(--rust); }
+  .cat-pager button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+  .cat-pager button[aria-current="page"] {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+  }
+  .cat-pager button:disabled { opacity: .35; cursor: not-allowed; }
+  .cat-pager .pager-info {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ash); margin: 0 6px;
+  }
+  .cat-empty {
+    grid-column: 1 / -1; padding: 28px 16px; text-align: center;
+    color: var(--ash); font-style: italic; font-size: 13.5px;
+    border: 1px dashed #4a443c;
+  }
+  .cat-empty::before { content: "✎ "; color: var(--gold); font-style: normal; }
+
+  /* Подсветка карточки, к которой пришли по якорю (#status-xxx) */
+  .status-card.anchor-flash {
+    animation: anchorFlash 2.4s ease;
+  }
+  /* отступ при прокрутке к карточке, чтобы её не срезала верхняя кромка окна */
+  .status-card { scroll-margin-top: 20px; }
+  @keyframes anchorFlash {
+    0%, 100% { box-shadow: none; }
+    12%, 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 28px color-mix(in srgb, var(--accent) 45%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status-card.anchor-flash { animation: none; box-shadow: 0 0 0 2px var(--accent); }
+  }
+
+  @media (max-width: 520px) {
+    .cat-tab { flex: 1 1 100%; text-align: center; }
+  }
+
   .seal {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
@@ -331,7 +423,28 @@
   <!-- ===== КАТАЛОГ ===== -->
   <section class="panel" aria-labelledby="h-catalog">
     <h2 id="h-catalog">Каталог</h2>
-    <div class="statuses-grid">
+
+    <div class="cat-tabs" role="tablist" aria-label="Категории статусов">
+      <button class="cat-tab tab-debuff" role="tab" id="tab-debuff" data-type="debuff"
+              aria-controls="statuses-grid" aria-selected="true">
+        🔴 Дебаффы <span class="cnt" id="cnt-debuff">0</span>
+      </button>
+      <button class="cat-tab tab-buff" role="tab" id="tab-buff" data-type="buff"
+              aria-controls="statuses-grid" aria-selected="false">
+        🟢 Баффы <span class="cnt" id="cnt-buff">0</span>
+      </button>
+      <button class="cat-tab tab-state" role="tab" id="tab-state" data-type="state"
+              aria-controls="statuses-grid" aria-selected="false">
+        ⚪ Состояния <span class="cnt" id="cnt-state">0</span>
+      </button>
+    </div>
+
+    <div class="statuses-grid" id="statuses-grid" role="tabpanel" aria-live="polite"></div>
+    <nav class="cat-pager" id="cat-pager" aria-label="Страницы каталога"></nav>
+  </section>
+
+  <!-- Источник карточек: JS раскладывает их по вкладкам и страницам -->
+  <template id="status-source">
 
       <!-- КРОВОТЕЧЕНИЕ -->
       <article class="status-card debuff" id="status-bleeding" aria-labelledby="h-bleeding">
@@ -370,6 +483,10 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Автоматическое затухание: по 1 стаку в начале хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -411,6 +528,10 @@
             <dt>Снятие</dt>
             <dd>Автоматическое затухание: по 1 стаку в конце хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
           </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
         </dl>
       </article>
 
@@ -446,16 +567,579 @@
             <dt>Снятие</dt>
             <dd>Автоматическое: по 1 стаку в конце хода цели.</dd>
           </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Карта Таро «Иерофант» (V).</dd>
+          </div>
         </dl>
       </article>
-    </div>
-    <p class="statuses-note">Каталог пополняется по мере утверждения статусов. Остальные эффекты (баффы, состояния, прочие дебаффы) появятся здесь после финального согласования формулировок.</p>
-  </section>
+
+      <!-- НОКДАУН -->
+      <article class="status-card debuff" id="status-knockdown" aria-labelledby="h-knockdown">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="20" cy="16" r="7" fill="currentColor" fill-opacity="0.18" />
+              <path d="M22 24 C18 30, 14 38, 12 46" fill="none" />
+              <path d="M22 24 C28 28, 34 30, 40 30" fill="none" />
+              <path d="M12 46 L6 54 M12 46 L18 54" stroke-opacity="0.6" />
+              <path d="M40 30 L46 38 M40 30 L48 32" stroke-opacity="0.6" />
+              <path d="M52 14 L52 40" />
+              <path d="M44 33 L52 42 L60 33" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-knockdown">[Нокдаун]</div>
+            <div class="status-en">Knockdown</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>VATS-удар по ногам (порог = Выносливость цели).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Цель лежит на земле. Подъём требует 2 AP.<br />
+              Пока цель лежит — атакующие получают +2 к броскам по ней.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Подъём за 2 AP; анатомическая черта «Второе дыхание».</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ОГЛУШЕНИЕ -->
+      <article class="status-card debuff" id="status-stun" aria-labelledby="h-stun">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="38" r="12" fill="currentColor" fill-opacity="0.18" />
+              <path d="M24 36 C24 40, 28 42, 32 42 C36 42, 40 40, 40 36" stroke-opacity="0.6" />
+              <path d="M32 6 L34.6 12.4 L41.5 13 L36.3 17.5 L37.9 24.2 L32 20.7 L26.1 24.2 L27.7 17.5 L22.5 13 L29.4 12.4 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M50 20 L51.6 23.8 L55.7 24.2 L52.6 26.9 L53.6 30.9 L50 28.8 L46.4 30.9 L47.4 26.9 L44.3 24.2 L48.4 23.8 Z" stroke-opacity="0.6" />
+              <path d="M14 20 L15.6 23.8 L19.7 24.2 L16.6 26.9 L17.6 30.9 L14 28.8 L10.4 30.9 L11.4 26.9 L8.3 24.2 L12.4 23.8 Z" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-stun">[Оглушение]</div>
+            <div class="status-en">Stun</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Способности школ (например, Storm Mastery).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">1 стак = полный пропуск хода целью. Максимум 3 стака.<br />
+              В конце своего хода цель теряет 1 стак.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Естественное спадание; анатомическая черта «Второе дыхание».</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ТРАВМА -->
+      <article class="status-card debuff" id="status-injury" aria-labelledby="h-injury">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 46 L46 18 C49 15, 54 16, 55 20 C56 23, 54 25, 52 26 C53 28, 53 31, 50 32 C47 33, 45 31, 44 29 L16 57 C13 60, 8 59, 7 55 C6 52, 8 50, 10 49 C9 47, 9 44, 12 43 C15 42, 17 44, 18 46 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M32 32 L27 27 L25 33 L20 31" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-injury">[Травма]</div>
+            <div class="status-en">Injury</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>VATS-удар по рукам (порог = Выносливость цели).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">−4 к броскам атаки на 1 раунд.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Естественное спадание в конце раунда.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- СТРАХ -->
+      <article class="status-card debuff" id="status-fear" aria-labelledby="h-fear">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 20 C22 14, 42 14, 42 20 C44 30, 44 40, 42 46 C42 54, 22 54, 22 46 C20 40, 20 30, 22 20 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M27 30 L31 30 M33 30 L37 30" stroke-opacity="0.6" />
+              <ellipse cx="32" cy="42" rx="6" ry="7" fill="currentColor" fill-opacity="0.4" />
+              <path d="M10 28 C7 32, 7 38, 10 42" stroke-opacity="0.6" />
+              <path d="M54 28 C57 32, 57 38, 54 42" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-fear">[Страх]</div>
+            <div class="status-en">Fear</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Страх.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">1 стак (не стакается). В свой ход цель обязана потратить все AP на перемещение по прямой прочь от источника страха.<br />
+              Не может атаковать, применять способности школ, совершать реакции. Если упёрлась в край карты или препятствие — останавливается.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>При получении любого урона (от врага или союзника, минимум 1 после брони) — снимается 1 стак. Если стаков не осталось — страх полностью снят.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Карта Таро «Иерофант» (V).</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- СМЯТЕНИЕ -->
+      <article class="status-card debuff" id="status-confusion" aria-labelledby="h-confusion">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="16" width="44" height="32" rx="3" fill="currentColor" fill-opacity="0.18" />
+              <path d="M10 24 H54 M10 32 H54 M10 40 H54" stroke-opacity="0.35" />
+              <path d="M18 16 V48 M30 16 V48 M42 16 V48" stroke-opacity="0.35" />
+              <path d="M16 22 L24 30 L20 38 L28 44" />
+              <path d="M36 20 L44 26 L38 32 L46 42" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-confusion">[Смятение]</div>
+            <div class="status-en">Confusion</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Смятение.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">1 стак (не стакается). Цель не может перемещаться. В свой ход игрок ОБЯЗАН потратить 2 AP на одну базовую атаку и бросить d6 для определения цели:</p>
+              <p class="status-effect">• 1–2: атакует ближайшего врага.<br />• 3–4: атакует ближайшего союзника.<br />• 5–6: бьёт в пустоту (атака автоматически промахивается, 2 AP тратятся впустую).</p>
+              <p class="status-effect">Если ближайших целей несколько — игрок выбирает между ними. Оставшиеся AP сгорают.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>В конце хода цели (авто-спад).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Карта Таро «Иерофант» (V).</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ЯД -->
+      <article class="status-card debuff" id="status-poison" aria-labelledby="h-poison">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 10 C32 10, 22 24, 22 34 C22 42, 26 48, 32 48 C38 48, 42 42, 42 34 C42 24, 32 10, 32 10 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M26 32 C26 28, 38 28, 38 32 C38 35, 35 36, 32 36 C29 36, 26 35, 26 32 Z" fill="currentColor" fill-opacity="0.4" />
+              <path d="M29 33 L31 33 M33 33 L35 33" stroke-opacity="0.75" />
+              <path d="M14 20 C11 25, 11 30, 14 34" stroke-opacity="0.6" />
+              <path d="M50 20 C53 25, 53 30, 50 34" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-poison">[Яд]</div>
+            <div class="status-en">Poison</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Яд. Планируется: школа Venom, ядовитое оружие, ловушки.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Стаки до 3. В конце хода цель получает чистый урон = количеству стаков Яда, но только если цель совершила хотя бы одно действие в этот ход (перемещение, атака, способность).<br />
+              Если цель пропустила весь ход (0 действий) — яд не наносит урон. Стаки спадают −1 в конце хода.</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Стаки спадают автоматически (−1 в конце хода). Полное снятие: антидот или конец боя.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Школа Carnivore, Ранг 1 «Вечный голод» — полный иммунитет к <a class="status-tag status-poison" href="statuses.html#status-poison">[Яду]</a>.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ТОКСИН -->
+      <article class="status-card debuff" id="status-toxin" aria-labelledby="h-toxin">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 10 L56 52 C57 54, 56 56, 53 56 L11 56 C8 56, 7 54, 8 52 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M32 26 L32 40" />
+              <circle cx="32" cy="47" r="1.6" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-toxin">[Токсин]</div>
+            <div class="status-en">Toxin</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Источник</dt>
+            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Токсин. Планируется: школа Venom, газовые ловушки, ауры боссов.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">1 стак (не стакается). Цель получает −2 ко всем броскам d20 (атака, спасброски, проверки характеристик, VATS).<br />
+              Не влияет на урон, только на броски.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Не спадает автоматически. Снимается: антидот или конец боя.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- РАЖ -->
+      <article class="status-card buff" id="status-rage" aria-labelledby="h-rage">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 18 C10 18, 18 14, 32 14 C46 14, 54 18, 54 18 C54 30, 46 44, 32 50 C18 44, 10 30, 10 18 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M18 22 C22 34, 26 40, 27 46" />
+              <path d="M27 46 L31 30 L35 46" stroke-opacity="0.85" />
+              <path d="M46 22 C42 34, 38 40, 37 46" />
+              <path d="M37 46 L33 30 L29 46" stroke-opacity="0.85" />
+              <path d="M18 22 C24 26, 40 26, 46 22" stroke-opacity="0.6" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-rage">[Раж]</div>
+            <div class="status-en">Rage</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Накладывается</dt>
+            <dd>Школа Carnivore (Ранг 1, 2, 3) — пассивка «Вечный голод».</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Стаки (макс 3) накапливаются при убийстве любого существа на соседнем гексе. Каждый стак даёт +1 к урону от любых источников.<br />
+              Длительность бонуса равна количеству стаков (в раундах). В начале хода спадает 1 стак.</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снимается</dt>
+            <dd>Естественное спадание (1 стак в начале хода).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ЭКСТАЗ -->
+      <article class="status-card buff" id="status-ecstasy" aria-labelledby="h-ecstasy">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8 L38 20 L51 16 L46 29 L58 34 L46 39 L51 52 L38 48 L32 60 L26 48 L13 52 L18 39 L6 34 L18 29 L13 16 L26 20 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M24 30 C24 24, 40 24, 40 30 C40 38, 36 44, 32 44 C28 44, 24 38, 24 30 Z" fill="currentColor" fill-opacity="0.4" />
+              <path d="M27 32 L30 32 M34 32 L37 32" stroke-opacity="0.8" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-ecstasy">[Экстаз]</div>
+            <div class="status-en">Ecstasy</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Накладывается</dt>
+            <dd>Школа Carnivore, Ранг 3 «Казнь» (при убийстве цели).</dd>
+          </div>
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Длительность 3 хода. Пока активен: +3 к урону от всех атак и игнорирование P.DR (физической брони) у всех атак персонажа.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снимается</dt>
+            <dd>По истечении 3 ходов.</dd>
+          </div>
+          <div class="status-row">
+            <dt>Иммунитет</dt>
+            <dd>Иммунитетов нет.</dd>
+          </div>
+        </dl>
+      </article>
+  </template>
+
+  <p class="statuses-note">Каталог пополняется по мере утверждения статусов. Остальные эффекты (баффы, состояния, прочие дебаффы) появятся здесь после финального согласования формулировок.</p>
 
   <footer class="seal">
     <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
     <span>JESTER STUDIO</span>
   </footer>
 </main>
+
+<script>
+(() => {
+  "use strict";
+
+  const PER_PAGE = 6;
+  const TYPES = ["debuff", "buff", "state"];
+  const LABELS = { debuff: "Дебаффы", buff: "Баффы", state: "Состояния" };
+  const EMPTY = {
+    debuff: "Дебаффов пока нет.",
+    buff: "Баффов пока нет.",
+    state: "Состояний пока нет — раздел появится после утверждения формулировок.",
+  };
+
+  const grid = document.getElementById("statuses-grid");
+  const pager = document.getElementById("cat-pager");
+  const source = document.getElementById("status-source");
+
+  // 1. Собираем карточки из шаблона и раскладываем по типу
+  const buckets = { debuff: [], buff: [], state: [] };
+  [...source.content.querySelectorAll("article.status-card")].forEach(card => {
+    const type = TYPES.find(t => card.classList.contains(t)) || "debuff";
+    buckets[type].push(card);
+  });
+
+  // 2. Счётчики во вкладках
+  TYPES.forEach(t => {
+    const el = document.getElementById("cnt-" + t);
+    if (el) el.textContent = buckets[t].length;
+  });
+
+  const totalPages = t => Math.max(1, Math.ceil(buckets[t].length / PER_PAGE));
+
+  let activeType = "debuff";
+  let activePage = 1;
+
+  function renderTabs() {
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      const on = btn.dataset.type === activeType;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  function renderGrid() {
+    const list = buckets[activeType];
+    const start = (activePage - 1) * PER_PAGE;
+    const slice = list.slice(start, start + PER_PAGE);
+
+    grid.innerHTML = "";
+    if (!slice.length) {
+      const p = document.createElement("p");
+      p.className = "cat-empty";
+      p.textContent = EMPTY[activeType];
+      grid.appendChild(p);
+      return;
+    }
+    // клонируем, чтобы оригиналы в шаблоне оставались нетронутыми
+    slice.forEach(card => grid.appendChild(card.cloneNode(true)));
+  }
+
+  function renderPager() {
+    const pages = totalPages(activeType);
+    pager.innerHTML = "";
+
+    const mk = (label, page, opts = {}) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      if (opts.aria) b.setAttribute("aria-label", opts.aria);
+      if (opts.disabled) b.disabled = true;
+      if (opts.current) b.setAttribute("aria-current", "page");
+      if (!opts.disabled && !opts.current) b.addEventListener("click", () => go(activeType, page));
+      return b;
+    };
+
+    if (pages <= 1) {
+      const info = document.createElement("span");
+      info.className = "pager-info";
+      info.textContent = `${LABELS[activeType]} · ${buckets[activeType].length} шт.`;
+      pager.appendChild(info);
+      return;
+    }
+
+    pager.appendChild(mk("‹", activePage - 1, { aria: "Предыдущая страница", disabled: activePage === 1 }));
+    for (let i = 1; i <= pages; i++) {
+      pager.appendChild(mk(String(i), i, { aria: `Страница ${i}`, current: i === activePage }));
+    }
+    pager.appendChild(mk("›", activePage + 1, { aria: "Следующая страница", disabled: activePage === pages }));
+
+    const info = document.createElement("span");
+    info.className = "pager-info";
+    info.textContent = `${LABELS[activeType]} · стр. ${activePage} из ${pages}`;
+    pager.appendChild(info);
+  }
+
+  function render() {
+    renderTabs();
+    renderGrid();
+    renderPager();
+  }
+
+  function syncURL() {
+    const u = new URL(location.href);
+    u.searchParams.set("type", activeType);
+    if (totalPages(activeType) > 1) u.searchParams.set("page", String(activePage));
+    else u.searchParams.delete("page");
+    // якорь сохраняем — иначе переход по #status-xxx стирается из адреса
+    history.replaceState(null, "", u.pathname + u.search + location.hash);
+  }
+
+  function go(type, page) {
+    activeType = TYPES.includes(type) ? type : "debuff";
+    activePage = Math.min(Math.max(1, page || 1), totalPages(activeType));
+    render();
+    syncURL();
+  }
+
+  // 3. Обработчики вкладок
+  document.querySelectorAll(".cat-tab").forEach(btn => {
+    btn.addEventListener("click", () => go(btn.dataset.type, 1));
+  });
+
+  // 4. Стрелки влево/вправо по вкладкам (доступность)
+  document.querySelector(".cat-tabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = TYPES.indexOf(activeType);
+    const next = e.key === "ArrowRight" ? (i + 1) % TYPES.length : (i - 1 + TYPES.length) % TYPES.length;
+    go(TYPES[next], 1);
+    document.getElementById("tab-" + TYPES[next]).focus();
+  });
+
+  // 5. Стартовое состояние из URL (?type=buff&page=2)
+  const params = new URLSearchParams(location.search);
+  const urlType = params.get("type");
+  const urlPage = parseInt(params.get("page") || "1", 10) || 1;
+
+  // 6. Якорь #status-xxx: открываем нужную вкладку/страницу и прокручиваем к карточке
+  function findCard(id) {
+    for (const t of TYPES) {
+      const idx = buckets[t].findIndex(c => c.id === id);
+      if (idx !== -1) return { type: t, index: idx };
+    }
+    return null;
+  }
+
+  function focusAnchor(id, opts = {}) {
+    if (!id) return false;
+    const hit = findCard(id);
+    if (!hit) return false;
+
+    const page = Math.floor(hit.index / PER_PAGE) + 1;
+    // если изменилась вкладка/страница — перерисовываем
+    if (hit.type !== activeType || page !== activePage) {
+      go(hit.type, page);
+    }
+
+    const el = document.getElementById(id);
+    if (!el) return true; // карточка есть, но по какой-то причине не отрисована
+
+    // прокрутка с учётом липкой шапки
+    el.scrollIntoView({ behavior: opts.instant ? "auto" : "smooth", block: "start" });
+
+    if (opts.flash !== false) {
+      el.classList.remove("anchor-flash");
+      void el.offsetWidth; // перезапуск анимации
+      el.classList.add("anchor-flash");
+      setTimeout(() => el.classList.remove("anchor-flash"), 2600);
+    }
+    return true;
+  }
+
+  const hadHash = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (!focusAnchor(hadHash, { instant: true })) {
+    go(TYPES.includes(urlType) ? urlType : "debuff", urlPage);
+  }
+
+  // 7. Переход по якорю уже на открытой странице
+  window.addEventListener("hashchange", () => {
+    focusAnchor(decodeURIComponent(location.hash.replace(/^#/, "")), { flash: true });
+  });
+})();
+</script>
 </body>
 </html>

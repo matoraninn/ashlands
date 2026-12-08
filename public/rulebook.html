@@ -372,6 +372,39 @@
   .wbtn { font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; color: #f3e8d8; border: 1px solid var(--rust); background: linear-gradient(180deg, #8f4524, #6a3118); box-shadow: 0 2px 0 #3a1a0c; }
   .wbtn.base { color: var(--bone); border-color: var(--line); background: linear-gradient(180deg, #2f2a25, #221e1a); box-shadow: 0 2px 0 #0e0d0b; }
   .status-tag { display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 700; color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  /* ===== ЦВЕТА СТАТУСОВ (синхронизированы с statuses.html) =====
+     Цвет задаётся через --status-c, чтобы текст и рамка бейджа были одного цвета. */
+  .status-tag.status-bleeding  { --status-c: #c4473a; }
+  .status-tag.status-burn      { --status-c: #ff6b35; }
+  .status-tag.status-madness   { --status-c: #a855f7; }
+  .status-tag.status-knockdown { --status-c: #a5532c; }
+  .status-tag.status-stun      { --status-c: #c9a04a; }
+  .status-tag.status-injury    { --status-c: #ddd3c2; }
+  .status-tag.status-fear      { --status-c: #d07a45; }
+  .status-tag.status-confusion { --status-c: #8d857a; }
+  .status-tag.status-poison    { --status-c: #22c55e; }
+  .status-tag.status-toxin     { --status-c: #fbbf24; }
+  .status-tag.status-rage      { --status-c: #2dd4bf; }
+  .status-tag.status-ecstasy   { --status-c: #b91c1c; }
+
+  /* Общий вид бейджа для всех статусов (кроме «кровотечения» — у него свой блок ниже) */
+  .status-tag[class*="status-"] {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: var(--status-c, #e8655a);
+    border: 1px solid var(--status-c, #6b2a22);
+    background: #2a1411;
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag[class*="status-"]:hover,
+  .status-tag[class*="status-"]:focus-visible {
+    color: var(--status-c, #ff9d92);
+    border-color: var(--status-c, #a3402f);
+    background: #3d1b16;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--status-c, #c4473a) 55%, transparent);
+    outline: none;
+  }
   /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА [Кровотечение] ===== */
   .status-tag.status-bleeding {
     display: inline-block; padding: 1px 5px; border-radius: 3px;
@@ -705,7 +738,7 @@
             <div class="trait">
               <div class="trait-label">Анатомическая черта</div>
               <div class="trait-name">Жажда крови</div>
-              <p class="trait-text">+1 AP в свой ход, если на поле боя есть хотя бы один враг со статусом <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>. Способность за 2 AP: укус упавшего/схваченного врага восстанавливает 1d6 HP.</p>
+              <p class="trait-text">+1 AP в свой ход, если на поле боя есть хотя бы один враг со статусом <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>. Способность за 2 AP: укус упавшего/схваченного врага восстанавливает 1d6 HP.</p>
             </div>
           </article>
           <article class="rb-card">
@@ -930,7 +963,7 @@
           <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
           <ul class="weapon-moves">
             <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Сила</strong> физического урона.</span></li>
-            <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню, накладывает <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a>.</span></li>
+            <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню, накладывает <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>.</span></li>
           </ul>
         </article>
 
@@ -966,7 +999,7 @@
         <p>Каждая школа связана с двумя характеристиками S.P.E.C.I.A.L. Ранг стата, указанный как <strong>Ранг [X]</strong>, подставляется в формулы способностей.</p>
         <div class="callout example">
           <div class="callout-label">Пример</div>
-          <p>Blood Mastery привязана к <span class="stat-key">E</span> + <span class="stat-key">C</span>. «Алая связь» накладывает стаки <a class="status-tag status-bleeding" href="#status-bleeding">[Кровотечение]</a> в количестве = Ранг <span class="stat-key">C</span> (макс. 3 на цель).</p>
+          <p>Blood Mastery привязана к <span class="stat-key">E</span> + <span class="stat-key">C</span>. «Алая связь» накладывает стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = Ранг <span class="stat-key">C</span> (макс. 3 на цель).</p>
         </div>
 
         <h3 id="schools-ranks">Ранги мастерства <a class="anchor" href="#schools-ranks" aria-label="Ссылка на раздел">§</a></h3>
