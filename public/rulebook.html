@@ -234,6 +234,10 @@
   }
   .callout-label svg { width: 14px; height: 14px; flex: 0 0 auto; }
   .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .callout ol { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; color: var(--ash); }
+  .callout ol li { margin-bottom: 5px; }
+  .callout ol li:last-child { margin-bottom: 0; }
+  .callout ol strong { color: var(--bone); }
   .callout.blood {
     border-color: #5c2a1a; border-left-color: var(--danger);
     background: linear-gradient(90deg, rgba(196,71,58,.10), #171411 60%);
@@ -617,6 +621,7 @@
             <ol class="toc-sub">
               <li><a href="#combat-ap">Правило действий: 1–2–3 AP</a></li>
               <li><a href="#combat-reactions">Система реакций</a></li>
+              <li><a href="#combat-hit">Попадание и Уклонение</a></li>
               <li><a href="#combat-armor">Броня и защита</a></li>
               <li><a href="#combat-grip">Хват оружия</a></li>
               <li><a href="#combat-weapons">Приёмы оружия</a></li>
@@ -908,6 +913,40 @@
             <div class="rank-top"><span class="badge ap">3 AP</span><span class="rank-cost">Сложное</span></div>
             <p>Прицельный выстрел или точечный силовой удар по зонам тела (система V.A.T.S.), ультимативные приёмы (Ранг 3).</p>
           </article>
+        </div>
+
+        <h3 id="combat-hit">Попадание в ближнем и дальнем бою <a class="anchor" href="#combat-hit" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Любая атака — это проверка попадания. Сравниваем бросок с <strong>Уклонением</strong> цели, которое считается как <span class="rb-formula"><span class="op">8 +</span><span class="stat-key">A</span></span> (Ловкость).</p>
+        <div class="formula" aria-label="Бросок d20 плюс характеристика оружия больше или равно уклонению цели, а уклонение равно восемь плюс Ловкость">
+          <span>d20</span><span class="op">+</span><span>Характеристика оружия</span><span class="op">≥</span><span>Уклонение цели</span><span class="op">=</span><span class="res">8 + <span class="stat-key">A</span></span>
+        </div>
+        <div class="callout rule">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Формула попадания</div>
+          <p>Атакующий бросает <strong>d20 + характеристика оружия</strong> (Сила — для ближнего боя, Ловкость — для дальнего, Интеллект — для магии). Если результат <strong>больше или равен</strong> Уклонению цели (<strong>8 + <span class="stat-key">A</span></strong>) — атака попала и наносит урон. Если меньше — промах, урон не наносится.</p>
+          <p>Натуральная <strong>20</strong> — всегда попадание и критический успех. Натуральная <strong>1</strong> — всегда промах.</p>
+        </div>
+        <div class="callout example">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Пример</div>
+          <p>У тебя <span class="stat-key">S</span> = 6, у цели <span class="stat-key">A</span> = 5, значит её Уклонение = <strong>8 + 5 = 13</strong>. Бросаешь d20, выпало 9 → <strong>9 + 6 = 15</strong>. Так как 15 ≥ 13 — <strong>попал</strong>.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="rb-table">
+            <caption>Штрафы к броску попадания в VATS</caption>
+            <thead><tr><th>Зона</th><th class="num">Ранг <span class="stat-key">P</span> 1</th><th class="num">Ранг <span class="stat-key">P</span> 2</th><th class="num">Ранг <span class="stat-key">P</span> 3</th></tr></thead>
+            <tbody>
+              <tr><td class="key">Конечности</td><td class="num mod-neg">−4</td><td class="num mod-neg">−2</td><td class="num">0</td></tr>
+              <tr><td class="key">Голова</td><td class="num mod-neg">−6</td><td class="num mod-neg">−4</td><td class="num mod-neg">−2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Порядок расчёта атаки</div>
+          <ol>
+            <li>Бросок <strong>d20</strong> + характеристика оружия.</li>
+            <li>Вычет штрафа VATS, если бьёшь по зоне (см. таблицу выше).</li>
+            <li>Сравнение с Уклонением цели (<strong>8 + <span class="stat-key">A</span></strong>).</li>
+            <li>При попадании — бросок урона, затем вычет <span class="badge base">P.DR</span> или <span class="badge base">M.DR</span> и <span class="badge base">True DR</span>.</li>
+          </ol>
         </div>
 
         <h3 id="combat-reactions">Система реакций: оборона в чужой ход <a class="anchor" href="#combat-reactions" aria-label="Ссылка на раздел">§</a></h3>
