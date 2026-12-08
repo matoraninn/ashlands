@@ -77,4 +77,15 @@ const SCHOOL_EMBLEMS = {
       <path d="M32 9 L32 19 M32 45 L32 55 M9 32 L19 32 M45 32 L55 32"/>
       <path d="M17 17 L23 23 M47 17 L41 23 M17 47 L23 41 M47 47 L41 41" stroke-opacity="0.55"/>
     </svg>`,
+  carnage: `
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 22 C16 12, 26 8, 32 8 C38 8, 48 12, 52 22 C54 28, 53 36, 48 42 C44 47, 38 50, 32 50 C26 50, 20 47, 16 42 C11 36, 10 28, 12 22 Z"
+            fill="currentColor" fill-opacity="0.18"/>
+      <path d="M14 28 C22 24, 42 24, 50 28" stroke-opacity="0.85"/>
+      <path d="M18 28 L21 37 L24 28 M28 27 L30 38 L33 27 M36 27 L38 38 L41 27 M45 28 L47 36 L49 28"
+            stroke-opacity="0.9"/>
+      <path d="M20 20 L24 24 M32 16 L32 22 M44 20 L40 24" stroke-opacity="0.55"/>
+      <path d="M22 46 L26 42 M32 49 L32 44 M42 46 L38 42" stroke-opacity="0.55"/>
+    </svg>`,
 };

@@ -82,6 +82,36 @@ const SCHOOLS_DATA = [
       }
     ]
   },
+  {
+    id: 'carnage',
+    name: 'Carnage Mastery',
+    en: 'MELEE · BURST · BLEED',
+    stats: ['S', 'A'],
+    color: '#B82538',
+    emblem: 'carnage',
+    status: 'ready',
+    quote: 'Кровь — единственный язык, который понимают все.',
+    ranks: [
+      {
+        level: 1,
+        type: 'Пассивно',
+        name: 'Кровавый азарт',
+        desc: 'Каждый раз, когда ты наносишь урон по цели с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a>, восстанавливаешь <span class="formula">Ранг [A]</span> HP. В начале боя накладываешь на себя 1 стак <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a> — ярость требует жертвы.'
+      },
+      {
+        level: 2,
+        type: '2 AP, 1/раунд',
+        name: 'Мясорубка',
+        desc: 'Две атаки оружием ближнего боя подряд (<span class="formula">урон оружия + Ранг [S]</span> каждая). Каждое попадание накладывает 1 стак <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a>. Против цели с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> обе атаки получают <span class="formula">+1d6</span> урона.'
+      },
+      {
+        level: 3,
+        type: '3 AP, 1/бой',
+        name: 'Кровавая бойня',
+        desc: 'Удар по всем врагам в радиусе 1 гекса: <span class="formula">урон оружия + Ранг [S] + стаки [Кровотечения] × 2</span>. Все задетые получают 2 стака <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a>. Ты восстанавливаешь HP = половине нанесённого урона (округление вниз).'
+      }
+    ]
+  },
   /* ===== ЗАГОТОВКИ (муляжи): карточки видны, внутренние страницы — «В разработке» ===== */
   {
     id: 'venom',
