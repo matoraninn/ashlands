@@ -743,6 +743,168 @@ input[type="number"]:focus-visible {
   .bag-purse input::-webkit-inner-spin-button, .bag-purse input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .export-note { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
   .png-text { white-space: pre-wrap; word-break: break-word; }
+
+  /* ===================== ДОСТУП К АНКЕТАМ ===================== */
+  .gate { display: grid; place-items: center; min-height: 62vh; padding: 20px 0; }
+  .gate-card {
+    width: 100%; max-width: 420px; text-align: center;
+    background: linear-gradient(180deg, #1f1c19, #16140f);
+    border: 1px solid var(--line); padding: 34px 28px 28px;
+    position: relative;
+    box-shadow: 0 18px 44px rgba(0,0,0,.55), inset 0 0 40px rgba(0,0,0,.4);
+  }
+  .gate-card::before, .gate-card::after {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border: 2px solid var(--rust);
+  }
+  .gate-card::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
+  .gate-card::after { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
+  .gate-sigil {
+    width: 54px; height: 54px; margin: 0 auto 14px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rust); border-radius: 50%;
+    color: var(--rust-hi); background: #141210;
+    box-shadow: 0 0 20px rgba(165,83,44,.35), inset 0 0 18px rgba(0,0,0,.7);
+  }
+  .gate-sigil svg { width: 28px; height: 28px; }
+  .gate-title {
+    font-family: "Cinzel", serif; font-weight: 900; font-size: 17px;
+    letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px;
+  }
+  .gate-sub { margin: 0 0 20px; font-size: 12.5px; color: var(--ash); line-height: 1.6; }
+  .gate-input {
+    width: 100%; text-align: center;
+    font-family: "Orbitron", "Cinzel", monospace; font-size: 20px; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase;
+    padding: 13px 12px; margin-bottom: 10px;
+    background: #141210; color: var(--bone);
+    border: 1px solid var(--line); outline: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .gate-input::placeholder { color: #57504a; letter-spacing: .12em; font-size: 15px; }
+  .gate-input:focus { border-color: var(--rust); box-shadow: 0 0 0 2px rgba(165,83,44,.25); }
+  .gate-btn {
+    width: 100%; cursor: pointer;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: 13px 16px; color: #1a1614;
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+    border: 1px solid var(--gold);
+    transition: filter .18s, transform .12s;
+  }
+  .gate-btn:hover { filter: brightness(1.08); }
+  .gate-btn:active { transform: translateY(1px); }
+  .gate-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .gate-error { margin: 12px 0 0; font-size: 12.5px; color: #e8655a; min-height: 18px; }
+  .gate-hint { margin: 16px 0 0; font-size: 11px; color: #6b635b; line-height: 1.6; }
+  .gate-hint code { font-family: "Orbitron", monospace; color: var(--rust-hi); letter-spacing: .1em; }
+
+  /* шапка сессии */
+  .session-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 0 0 16px; padding: 10px 14px;
+    background: #171411; border: 1px solid var(--line);
+  }
+  .session-role {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid;
+  }
+  .session-role.player { color: var(--bone); border-color: var(--rust); background: rgba(165,83,44,.16); }
+  .session-role.gm { color: #f3d98a; border-color: var(--gold); background: rgba(201,160,74,.16); }
+  .session-name { font-family: "Cinzel", serif; font-size: 12px; letter-spacing: .08em; color: var(--ash); }
+  .session-name b { color: var(--bone); font-weight: 700; }
+  .session-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .session-btn {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    padding: 7px 12px; color: var(--ash);
+    background: var(--panel-2); border: 1px solid var(--line);
+    transition: color .18s, border-color .18s;
+  }
+  .session-btn:hover { color: var(--bone); border-color: var(--rust); }
+  .session-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+
+  /* заблокированные поля (управляет Мастер) */
+  .locked-field input, .locked-field select, .locked-field textarea,
+  .locked-field .ctrl button { opacity: .55; cursor: not-allowed !important; }
+  .locked-badge {
+    display: inline-block; margin-left: 6px;
+    font-family: "Cinzel", serif; font-size: 8.5px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,160,74,.45);
+    background: rgba(201,160,74,.1); padding: 1px 5px;
+    vertical-align: middle; white-space: nowrap;
+  }
+
+  /* панель Мастера */
+  .gm-panel { display: none; }
+  .gm-panel.open { display: block; }
+  .gm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .gm-create {
+    font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    padding: 10px 16px; color: #1a1614;
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+    border: 1px solid var(--gold); transition: filter .18s;
+  }
+  .gm-create:hover { filter: brightness(1.08); }
+  .gm-create:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .gm-count { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); margin-left: auto; }
+  .gm-list { display: grid; gap: 10px; }
+  .gm-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 12px 14px; background: var(--panel-2);
+    border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  }
+  .gm-row-main { flex: 1 1 200px; min-width: 0; }
+  .gm-row-name {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 13.5px;
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .gm-row-meta { font-size: 11px; color: var(--ash); margin-top: 3px; }
+  .gm-row-code {
+    font-family: "Orbitron", monospace; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; color: var(--gold);
+    padding: 4px 9px; border: 1px dashed rgba(201,160,74,.5);
+    background: rgba(201,160,74,.07); white-space: nowrap;
+  }
+  .gm-row-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .gm-row-actions button {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+    padding: 7px 11px; color: var(--ash);
+    background: #1a1714; border: 1px solid var(--line);
+    transition: color .18s, border-color .18s;
+  }
+  .gm-row-actions button:hover { color: var(--bone); border-color: var(--rust); }
+  .gm-row-actions button.danger:hover { color: #e8655a; border-color: #6b2a22; }
+  .gm-empty { padding: 30px 16px; text-align: center; font-style: italic; color: var(--ash); font-size: 13px; border: 1px dashed var(--line); }
+
+  /* инвентарь в режиме ГМ */
+  .bag-remove {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    cursor: pointer; padding: 0 8px; color: #b06a5c;
+    background: transparent; border: 1px solid #4a2a22; border-left: 0;
+    transition: color .18s, background .18s;
+  }
+  .bag-remove:hover { color: #e8655a; background: rgba(196,71,58,.14); }
+  .bag-add {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+    margin-top: 10px; padding: 8px 14px; color: var(--gold);
+    background: rgba(201,160,74,.08); border: 1px dashed rgba(201,160,74,.5);
+    transition: background .18s;
+  }
+  .bag-add:hover { background: rgba(201,160,74,.16); }
+  .gm-only { display: none; }
+  body.is-gm .gm-only { display: revert; }
+
+  @media (max-width: 520px) {
+    .gate-card { padding: 26px 18px 22px; }
+    .gate-input { font-size: 17px; letter-spacing: .16em; }
+    .gm-row-code { order: 3; }
+  }
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -767,6 +929,50 @@ input[type="number"]:focus-visible {
       </div>
       </div>
   </header>
+
+  <!-- ===== ЭКРАН ВХОДА ПО КОДУ ДОСТУПА ===== -->
+  <div class="gate" id="gate">
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <div class="gate-sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          <circle cx="12" cy="15.5" r="1.6"/>
+        </svg>
+      </div>
+      <h2 class="gate-title">Код доступа</h2>
+      <p class="gate-sub">Введите код, выданный Мастером игры, чтобы открыть свою анкету.</p>
+      <label for="gate-code" class="sr-only">Код доступа</label>
+      <input class="gate-input" id="gate-code" type="text" placeholder="ASH-0000"
+             maxlength="12" spellcheck="false" autocapitalize="characters" required />
+      <button class="gate-btn" type="submit">Войти</button>
+      <p class="gate-error" id="gate-error" role="alert"></p>
+      <p class="gate-hint">Код имеет вид <code>ASH-4821</code>. Утратили код — обратитесь к Мастеру.</p>
+    </form>
+  </div>
+
+  <!-- ===== ПАНЕЛЬ МАСТЕРА ===== -->
+  <section class="panel gm-panel" id="gm-panel" aria-labelledby="h-gm">
+    <h2 id="h-gm">Панель Мастера</h2>
+    <div class="gm-toolbar">
+      <button type="button" class="gm-create" id="gm-create">+ Создать персонажа</button>
+      <span class="gm-count" id="gm-count" aria-live="polite"></span>
+    </div>
+    <div class="gm-list" id="gm-list"></div>
+  </section>
+
+  <!-- ===== ШАПКА СЕССИИ ===== -->
+  <div class="session-bar" id="session-bar" hidden>
+    <span class="session-role" id="session-role">Игрок</span>
+    <span class="session-name" id="session-name"></span>
+    <div class="session-actions">
+      <button type="button" class="session-btn" id="btn-view-link">Ссылка для просмотра</button>
+      <button type="button" class="session-btn" id="btn-logout">Выйти / сменить код</button>
+    </div>
+  </div>
+
+  <!-- ===== АНКЕТА (скрыта до входа) ===== -->
+  <div id="sheet-body" hidden>
 
   <div class="sheet-tabs" role="tablist" aria-label="Страницы анкеты">
     <button class="sheet-tab" type="button" role="tab" id="tab-1" aria-controls="page-1" aria-selected="true"><span class="tab-num">I</span>Характеристики</button>
@@ -1042,6 +1248,7 @@ input[type="number"]:focus-visible {
     <textarea id="out" readonly></textarea>
     <p class="export-note">В чарлист и карточку попадают обе страницы: характеристики, ориджин и снаряжение.</p>
   </section>
+  </div><!-- /#sheet-body -->
   <footer class="seal">
     <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
     <span>JESTER STUDIO</span>
@@ -1669,6 +1876,36 @@ $("v-level").textContent = 1;
   });
 
   render();
+
+  /* ===== Мосты для модулей доступа (characters-*.js) =====
+     Дают доступ к внутреннему состоянию анкеты, не дублируя логику. */
+  window.__getStats = () => Object.assign({}, state);
+  window.__setStats = (obj) => {
+    if (!obj) return;
+    STATS.forEach(s => {
+      const v = parseInt(obj[s.k], 10);
+      if (!isNaN(v)) state[s.k] = Math.max(MIN, Math.min(SCALE, v));
+    });
+    clampStats();
+    render();
+  };
+  window.__getLevel = () => level;
+  window.__setLevel = (v) => {
+    const n = parseInt(v, 10);
+    if (isNaN(n)) return;
+    level = Math.max(1, Math.min(7, n));
+    $("v-level").textContent = level;
+    render();
+  };
+  window.__syncBonus = () => { syncBonusOptions(); clampStats(); };
+  window.__renderCard = () => { renderCard(); };
+  window.__render = () => { render(); };
+  window.__setPortrait = (url) => { setPortrait(url); };
 </script>
+<script src="characters-store.js"></script>
+<script src="characters-auth.js"></script>
+<script src="characters-access.js"></script>
+<script src="characters-session.js"></script>
+<script>window.CharactersSession.init();</script>
 </body>
 </html>
