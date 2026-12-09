@@ -657,6 +657,9 @@ input[type="number"]:focus-visible {
   color: var(--school, var(--rust-hi));
 }
 .school-icon[hidden] { display: none; }
+/* жёсткие размеры для иконок школ (страховка от растягивания) */
+#school-icon, #school-b-icon { width: 24px; height: 24px; }
+#school-icon img, #school-b-icon img { width: 24px; height: 24px; object-fit: contain; display: block; }
 /* компактная иконка школы в селекте — 24x24, вписана без искажений */
 .school-icon-badge {
   width: 24px;
@@ -1265,12 +1268,13 @@ input[type="number"]:focus-visible {
           </label>
         </div>
         <label class="field">
-  <span class="field-label">Школа</span>
+  <span class="field-label">Школа А</span>
   <div class="school-row">
     <span id="school-icon" class="school-icon" aria-hidden="true"></span>
     <select id="school"></select>
   </div>
   <span class="desc" id="school-desc"></span>
+  <span class="desc" id="school-a-bonus-hint">Бонус стата откроется на 2 уровне</span>
 </label>
         <label class="field" id="field-school-b">
           <span class="field-label">Школа Б</span>
@@ -1984,6 +1988,10 @@ const TIERS = [
 
     renderPendingBonus();
 
+    /* Подсказка «Бонус стата откроется на 2 уровне» — только на 1 уровне */
+    const bonusHint = $("school-a-bonus-hint");
+    if (bonusHint) bonusHint.hidden = level >= 2;
+
     const bonus = raceBonus();
     STATS.forEach(s => {
       const base = state[s.k], v = finalVal(s.k), cap = MAX, t = tierIdx(v), hasBonus = s.k === bonus;
@@ -2129,6 +2137,9 @@ const TIERS = [
 
   /** Статы, из которых игрок выбирает бонус за конкретный уровень. */
   function getLevelBonusStats(newLevel) {
+    // 1 уровень — бонуса стата нет, только пул и раса
+    if (newLevel <= 1) return [];
+
     const schoolA = $("school").value;
     const schoolB = $("school-b").value;
     const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA : [];

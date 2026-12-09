@@ -47,6 +47,7 @@
 
   function unlockForGm() {
     document.body.classList.add("is-gm");
+    document.querySelectorAll(".locked-badge").forEach(b => b.remove());
 
     GM_ONLY.forEach(id => {
       const el = $(id);
@@ -54,7 +55,16 @@
       el.disabled = false;
       el.closest(".field-level")?.classList.remove("locked-field");
     });
-    document.querySelectorAll(".locked-badge").forEach(b => b.remove());
+
+    // Мастер может менять любые статы — снимаем блокировку кнопок ±
+    document.querySelectorAll(".stat button[data-d]").forEach(b => { b.disabled = false; });
+    document.querySelectorAll(".stat").forEach(s => s.classList.remove("locked-field"));
+
+    // Школы тоже разблокированы
+    ["school", "school-b"].forEach(id => {
+      const el = $(id);
+      if (el) el.disabled = false;
+    });
 
     $("purse").disabled = false;
     document.querySelectorAll("#bag input").forEach(i => { i.disabled = false; });
