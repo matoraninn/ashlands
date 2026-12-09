@@ -70,6 +70,7 @@
       race: $("race").value,
       race_bonus: $("race-bonus").value,
       school: $("school").value,
+      school_b: $("school-b") ? $("school-b").value : "",
       tarot: $("tarot-select").value === "" ? null : $("tarot-select").value,
       origin: { story: $("o-story").value, look: $("o-look").value, goal: $("o-goal").value },
       notes: [$("o-story").value, $("o-look").value, $("o-goal").value].join("\n"),
@@ -80,6 +81,7 @@
         purse: $("purse").value,
       },
       inventory: bag,
+      pending_bonuses: (typeof global.__getPendingBonuses === "function") ? global.__getPendingBonuses() : [],
       portrait_url: ($("portrait-img").src && !$("portrait-img").hidden) ? $("portrait-img").src : null,
     };
   }
@@ -95,8 +97,14 @@
     if (typeof global.__syncBonus === "function") global.__syncBonus();
     $("race-bonus").value = rec.race_bonus || "";
     $("school").value = rec.school || "";
+    if ($("school-b")) $("school-b").value = rec.school_b || "";
     $("tarot-select").value = rec.tarot == null ? "" : rec.tarot;
     if (typeof global.__renderCard === "function") global.__renderCard();
+
+    // Нераспределённые бонусы за уровень — игрок увидит баннер и выберет стат
+    if (typeof global.__setPendingBonuses === "function") {
+      global.__setPendingBonuses(rec.pending_bonuses);
+    }
 
     const o = rec.origin || {};
     $("o-story").value = o.story || "";

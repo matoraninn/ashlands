@@ -744,7 +744,53 @@ input[type="number"]:focus-visible {
   .export-note { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
   .png-text { white-space: pre-wrap; word-break: break-word; }
 
-  /* ===================== ДОСТУП К АНКЕТАМ ===================== */
+  /* ===================== НЕРАСПРЕДЕЛЁННЫЙ БОНУС УРОВНЯ ===================== */
+  .pending-banner {
+    background: linear-gradient(90deg, #2a1f14, #1a1410);
+    border: 1px solid var(--gold);
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    box-shadow: 0 0 22px rgba(201,160,74,.18);
+  }
+  .pending-text {
+    color: var(--bone);
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .pending-text span { color: var(--gold); font-family: "Orbitron", monospace; }
+  .stat-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat-options button {
+    padding: 8px 16px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--bone);
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .18s, border-color .18s, background .18s;
+  }
+  .stat-options button:hover:not(:disabled) {
+    border-color: var(--rust-hi);
+    color: var(--rust-hi);
+    background: #221e1a;
+  }
+  .stat-options button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .stat-options button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ===================== ШКОЛА Б ===================== */
+  .locked-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--gold);
+    font-style: italic;
+  }
+  #school-b:disabled { opacity: .5; cursor: not-allowed; }
+
+
   /* Компактная панель входа: одна строка над песочницей */
   .gate { margin: 0 0 16px; }
   .gate-card {
@@ -1154,6 +1200,11 @@ input[type="number"]:focus-visible {
   </div>
 
   <div class="tab-page" id="page-1" role="tabpanel" aria-labelledby="tab-1">
+  <!-- ===== НЕРАСПРЕДЕЛЁННЫЙ БОНУС ЗА УРОВЕНЬ ===== -->
+  <div id="pending-bonus-banner" class="pending-banner" hidden>
+    <div class="pending-text">У вас есть нераспределённый бонус за уровень <span id="pending-level-num"></span>. Выберите характеристику:</div>
+    <div id="pending-options" class="stat-options"></div>
+  </div>
   <section class="panel" aria-labelledby="h-id">
     <h2 id="h-id">Личность</h2>
     <div class="identity-split">
@@ -1217,6 +1268,14 @@ input[type="number"]:focus-visible {
   </div>
   <span class="desc" id="school-desc"></span>
 </label>
+        <div class="field" id="field-school-b">
+          <label class="field-label" for="school-b">Школа Б (с 3 уровня)</label>
+          <select id="school-b">
+            <option value="">— не выбрана —</option>
+          </select>
+          <div class="desc" id="school-b-desc"></div>
+          <div class="locked-hint" id="school-b-lock" hidden>Откроется на 3 уровне</div>
+        </div>
       </div>
     </div>
     <div class="race-card">
@@ -1573,6 +1632,7 @@ const TIERS = [
   $("race").innerHTML = `<option value="">— не выбрана —</option>` + RACES.map((r, i) => `<option value="${i}">${r.name}</option>`).join("");
   syncBonusOptions();
   $("school").innerHTML = `<option value="">— не выбрана —</option>` + SCHOOLS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join("");
+  $("school-b").innerHTML = `<option value="">— не выбрана —</option>` + SCHOOLS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join("");
   $("tarot-select").innerHTML =
     `<option value="">— карта ещё не вытянута —</option>` +
     TAROT.map((t, i) => `<option value="${i}">${t.numeral}. ${t.name}</option>`).join("");
@@ -1838,12 +1898,83 @@ const TIERS = [
     ].join("\n");
   }
 
+  /** Игрок не может менять школы — только Мастер и песочница. */
+  function isPlayerLocked() {
+    return document.body.classList.contains("sheet-mode") &&
+           !document.body.classList.contains("is-gm");
+  }
+
+  /* ===== Нераспределённый бонус за уровень: баннер и применение ===== */
+  function renderPendingBonus() {
+    const bonuses = (typeof window.__getPendingBonuses === "function") ? window.__getPendingBonuses() : [];
+    const banner = $("pending-bonus-banner");
+    if (!banner) return;
+
+    if (!bonuses || bonuses.length === 0) {
+      banner.hidden = true;
+      return;
+    }
+
+    const current = bonuses[0];
+    banner.hidden = false;
+    $("pending-level-num").textContent = current.level;
+
+    const optionsBox = $("pending-options");
+    optionsBox.innerHTML = current.options.map(k => {
+      const stat = STATS.find(s => s.k === k);
+      if (!stat) return "";
+      const isMaxed = finalVal(k) >= SCALE;
+      return `<button type="button" data-stat="${k}"${isMaxed ? " disabled" : ""}>` +
+        `${stat.name} (${stat.k})${isMaxed ? " (МАКС)" : ""}</button>`;
+    }).join("");
+
+    optionsBox.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => applyPendingBonus(btn.dataset.stat));
+    });
+  }
+
+  function applyPendingBonus(statKey) {
+    const bonuses = (typeof window.__getPendingBonuses === "function") ? window.__getPendingBonuses() : [];
+    if (!bonuses || bonuses.length === 0) return;
+
+    const current = bonuses[0];
+    if (!current.options.includes(statKey)) return;
+    if (state[statKey] >= SCALE) return;   // защита от переполнения
+
+    state[statKey] += 1;
+    current.chosen = statKey;
+    bonuses.shift();                        // бонус распределён — убираем из очереди
+
+    render();
+
+    if (typeof CharactersAccess !== "undefined" && CharactersAccess.scheduleAutosave) {
+      CharactersAccess.scheduleAutosave();
+    }
+    if (typeof CharactersAuth !== "undefined" && CharactersAuth.toast) {
+      CharactersAuth.toast(`Стат ${statKey} повышен!`);
+    }
+  }
+
   function render() {
     const left = POOL - spent();
     $("pool").textContent = left;
     $("total").textContent = `Сумма статов: ${finalSum()} / ${TOTAL} · 7 база + ${spent()} пул + 1 раса (бесплатно) · вручную до ${MAX}`;
     $("pool-count").classList.toggle("empty", left === 0);
     $("bar").style.width = (left / POOL * 100) + "%";
+
+    /* Школа Б: закрыта до 3 уровня, у игрока всегда только чтение */
+    const schoolBSelect = $("school-b");
+    const schoolBLock = $("school-b-lock");
+    const schoolBField = $("field-school-b");
+    if (schoolBSelect) {
+      const locked = level < 3 && schoolBSelect.value === "";
+      schoolBSelect.disabled = locked || isPlayerLocked();
+      if (schoolBLock) schoolBLock.hidden = !locked;
+      if (schoolBField) schoolBField.classList.toggle("locked-field", schoolBSelect.disabled);
+    }
+
+    renderPendingBonus();
+
     const bonus = raceBonus();
     STATS.forEach(s => {
       const base = state[s.k], v = finalVal(s.k), cap = MAX, t = tierIdx(v), hasBonus = s.k === bonus;
@@ -1962,12 +2093,63 @@ const TIERS = [
   }
   $("school").addEventListener("change", updateSchoolIcon);
   updateSchoolIcon();
+
+  /* ===== Школа Б (открывается с 3 уровня) ===== */
+  $("school-b").addEventListener("change", () => {
+    const idx = $("school-b").value;
+    $("school-b-desc").textContent = idx === "" ? "" : SCHOOLS[idx][1];
+    render();
+  });
+
+  /** Статы, из которых игрок выбирает бонус за конкретный уровень. */
+  function getLevelBonusStats(newLevel) {
+    const schoolA = $("school").value;
+    const schoolB = $("school-b").value;
+    const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA : [];
+
+    if (newLevel === 2 || newLevel === 4) {
+      if (schoolA !== "") {
+        const school = data[parseInt(schoolA, 10)];
+        return school && Array.isArray(school.stats) ? school.stats.slice() : [];
+      }
+    } else if (newLevel === 3 || newLevel === 5 || newLevel === 6) {
+      if (schoolB !== "") {
+        const school = data[parseInt(schoolB, 10)];
+        return school && Array.isArray(school.stats) ? school.stats.slice() : [];
+      }
+    }
+    return [];
+  }
   let level = 1;
 $("lvl-dec").addEventListener("click", () => {
   if (level > 1) { level--; $("v-level").textContent = level; render(); }
 });
+/* ===== Повышение уровня (Вариант В): Мастер апает, Игрок выбирает стат ===== */
 $("lvl-inc").addEventListener("click", () => {
-  if (level < 7) { level++; $("v-level").textContent = level; render(); }
+  if (level >= 7) return;
+  const newLevel = level + 1;
+  const options = getLevelBonusStats(newLevel);
+
+  level = newLevel;
+  $("v-level").textContent = level;
+
+  // Бонус уходит в очередь «нераспределённых».
+  // Если школа ещё не выбрана — игрок сможет вложить в любой стат.
+  const pending = {
+    level: newLevel,
+    options: options.length > 0 ? options : STATS.map(s => s.k),
+    chosen: null,
+  };
+  window.__addPendingBonus(pending);
+
+  render();
+
+  if (typeof CharactersAccess !== "undefined" && CharactersAccess.scheduleAutosave) {
+    CharactersAccess.scheduleAutosave();
+  }
+  if (typeof CharactersAuth !== "undefined" && CharactersAuth.toast) {
+    CharactersAuth.toast(`Уровень повышен до ${newLevel}! Игрок должен выбрать бонус стата.`);
+  }
 });
   $("race").addEventListener("change", () => { syncBonusOptions(); clampStats(); render(); });
   $("race-bonus").addEventListener("change", () => { clampStats(); render(); });
@@ -2080,6 +2262,12 @@ $("v-level").textContent = 1;
   });
 
   render();
+
+  /* ===== Очередь нераспределённых бонусов за уровень (Вариант В) ===== */
+  let pendingBonuses = [];
+  window.__getPendingBonuses = () => pendingBonuses;
+  window.__addPendingBonus = (b) => { pendingBonuses.push(b); };
+  window.__setPendingBonuses = (arr) => { pendingBonuses = Array.isArray(arr) ? arr : []; };
 
   /* ===== Мосты для модулей доступа (characters-*.js) =====
      Дают доступ к внутреннему состоянию анкеты, не дублируя логику. */

@@ -92,6 +92,7 @@
         stats_special: { S: 1, P: 1, E: 1, C: 1, I: 1, A: 1, L: 1 },
         masteries: [],
         inventory: [],
+        pending_bonuses: [], // [{ level, options: [..], chosen: null }] — нераспределённые бонусы за уровень
         notes: "",
         portrait_url: null,
         race: "",
