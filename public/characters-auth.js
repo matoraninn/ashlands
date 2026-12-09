@@ -69,7 +69,9 @@
       stats_special: stats,
       race: $("race").value,
       race_bonus: $("race-bonus").value,
-      school: $("school").value,
+      schoolA: $("schoolA") ? $("schoolA").value : "",
+      schoolB: $("schoolB") ? $("schoolB").value : "",
+      school: $("schoolA") ? $("schoolA").value : "",   // обратная совместимость
       tarot: $("tarot-select").value === "" ? null : $("tarot-select").value,
       origin: { story: $("o-story").value, look: $("o-look").value, goal: $("o-goal").value },
       notes: [$("o-story").value, $("o-look").value, $("o-goal").value].join("\n"),
@@ -94,7 +96,8 @@
     $("race").value = rec.race || "";
     if (typeof global.__syncBonus === "function") global.__syncBonus();
     $("race-bonus").value = rec.race_bonus || "";
-    $("school").value = rec.school || "";
+    if ($("schoolA")) $("schoolA").value = rec.schoolA != null ? rec.schoolA : (rec.school || "");
+    if ($("schoolB")) $("schoolB").value = rec.schoolB || "";
     $("tarot-select").value = rec.tarot == null ? "" : rec.tarot;
     if (typeof global.__renderCard === "function") global.__renderCard();
 
