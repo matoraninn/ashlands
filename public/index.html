@@ -749,7 +749,7 @@ input[type="number"]:focus-visible {
   .gate { margin: 0 0 16px; }
   .gate-card {
     position: relative;
-    margin-top: 75px;              /* опускаем ниже заголовка «ХРОНИКИ ПЕПЕЛЬНЫХ ЗЕМЕЛЬ» */
+    margin-top: 105px;             /* место под маскота (top -112px) + зазор до заголовка */
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
@@ -758,7 +758,7 @@ input[type="number"]:focus-visible {
   /* Маскот: внутри карточки, сидит руками на верхней рамке над полем ввода */
   .gate-mascot {
     position: absolute;
-    top: -82px;
+    top: -112px;
     right: 170px;
     width: 110px;
     height: auto;
@@ -1113,8 +1113,6 @@ input[type="number"]:focus-visible {
     <span class="sandbox-tag">Песочница</span>
     <span class="sandbox-text">Пробный билд: настраивайте статы и школы свободно. <b>В базу ничего не попадает</b> — только у вас в браузере.</span>
     <div class="sandbox-actions">
-      <button type="button" class="sandbox-btn primary" id="btn-copy-build">Скопировать сводку</button>
-      <button type="button" class="sandbox-btn ghost" id="btn-sandbox-png">Скачать PNG</button>
       <button type="button" class="sandbox-btn ghost" id="btn-sandbox-reset">Сбросить</button>
     </div>
   </div>
@@ -1416,6 +1414,7 @@ input[type="number"]:focus-visible {
   <section class="panel" aria-labelledby="h-export">
     <h2 id="h-export">Летопись</h2>
     <div class="actions">
+      <button class="btn" id="copy-summary" type="button">Скопировать сводку билда</button>
       <button class="btn" id="copy" type="button">Скопировать чарлист для Discord</button>
       <button class="btn" id="png" type="button">Скачать карточку (PNG)</button>
       <button class="btn ghost" id="reset" type="button">Сбросить</button>

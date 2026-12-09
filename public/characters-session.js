@@ -220,18 +220,19 @@
       return lines.join("\n");
     }
 
-    $("btn-copy-build").addEventListener("click", async () => {
-      const text = buildSummary();
-      const ok = await Auth.copyText(text);
-      $("code-result").classList.add("show");
-      $("code-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      Auth.toast(ok ? "Сводка скопирована — отправьте Мастеру" : "Не удалось скопировать");
-    });
-
-    $("btn-sandbox-png").addEventListener("click", () => {
-      const pngBtn = $("png");
-      if (pngBtn) pngBtn.click();
-    });
+    // Кнопка «Скопировать сводку билда» живёт в нижней панели действий анкеты
+    const copySummaryBtn = $("copy-summary");
+    if (copySummaryBtn) {
+      copySummaryBtn.addEventListener("click", async () => {
+        const text = buildSummary();
+        const ok = await Auth.copyText(text);
+        if (ok) {
+          $("code-result").classList.add("show");
+          $("code-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        Auth.toast(ok ? "Сводка скопирована — отправьте Мастеру" : "Не удалось скопировать");
+      });
+    }
 
     $("btn-sandbox-reset").addEventListener("click", () => {
       $("reset").click();
