@@ -652,7 +652,24 @@ input[type="number"]:focus-visible {
   width: 28px;
   height: 28px;
   flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  color: var(--school, var(--rust-hi));
 }
+.school-icon[hidden] { display: none; }
+/* компактная иконка школы в селекте — 24x24, вписана без искажений */
+.school-icon-badge {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: block;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #141414;
+  border: 1px solid color-mix(in srgb, var(--school, #a5532c) 55%, var(--line));
+  box-sizing: border-box;
+}
+.school-icon-badge svg { width: 24px; height: 24px; display: block; }
 .school-row select {
   flex: 1;
 }
@@ -801,12 +818,12 @@ input[type="number"]:focus-visible {
     border: 1px solid var(--line); padding: 12px 14px;
     box-shadow: 0 8px 22px rgba(0,0,0,.4);
   }
-  /* Маскот: внутри карточки, сидит руками на верхней рамке над полем ввода */
+  /* Маскот: сидит на верхней рамке СПРАВА, не задевая поле ввода кода */
   .gate-mascot {
     position: absolute;
     top: -54px;
-    right: 170px;
-    width: 86px;
+    right: 14px;
+    width: 78px;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -1087,8 +1104,10 @@ input[type="number"]:focus-visible {
   .gm-mode #btn-close-sheet { display: inline-block; }
 
   @media (max-width: 620px) {
-    .gate-card { margin-top: 62px; padding: 10px 12px; }
-    .gate-mascot { top: -48px; right: 8px; width: 74px; }
+    /* На узких экранах поле ввода занимает всю ширину — маскот убираем,
+       иначе он перекрывает текст кода. Без маскота отступ сверху не нужен. */
+    .gate-mascot { display: none; }
+    .gate-card { margin-top: 0; padding: 10px 12px; }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; margin-left: 0; }
     .gate-input { width: 100% !important; min-width: 0 !important; flex: 1 1 auto; }
@@ -1248,34 +1267,22 @@ input[type="number"]:focus-visible {
         <label class="field">
   <span class="field-label">Школа</span>
   <div class="school-row">
-    <svg id="school-icon" class="school-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="bloodGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="blur"/>
-      <feFlood flood-color="#c4473a" flood-opacity="0.7"/>
-      <feComposite in2="blur" operator="in"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <path d="M32 8 C32 8, 18 28, 18 40 C18 48, 24 54, 32 54 C40 54, 46 48, 46 40 C46 28, 32 8, 32 8 Z" 
-        fill="#c4473a" filter="url(#bloodGlow)" stroke="#8b1a1a" stroke-width="1.5"/>
-  <ellipse cx="26" cy="38" rx="3" ry="5" fill="#e8655a" opacity="0.5"/>
-</svg>
+    <span id="school-icon" class="school-icon" aria-hidden="true"></span>
     <select id="school"></select>
   </div>
   <span class="desc" id="school-desc"></span>
 </label>
-        <div class="field" id="field-school-b">
-          <label class="field-label" for="school-b">Школа Б (с 3 уровня)</label>
-          <select id="school-b">
-            <option value="">— не выбрана —</option>
-          </select>
-          <div class="desc" id="school-b-desc"></div>
-          <div class="locked-hint" id="school-b-lock" hidden>Откроется на 3 уровне</div>
-        </div>
+        <label class="field" id="field-school-b">
+          <span class="field-label">Школа Б</span>
+          <div class="school-row">
+            <span id="school-b-icon" class="school-icon" aria-hidden="true"></span>
+            <select id="school-b">
+              <option value="">— не выбрана —</option>
+            </select>
+          </div>
+          <span class="desc" id="school-b-desc"></span>
+          <span class="desc locked-hint" id="school-b-lock" hidden>Откроется на 3 уровне</span>
+        </label>
       </div>
     </div>
     <div class="race-card">
@@ -1489,6 +1496,7 @@ input[type="number"]:focus-visible {
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="schools-data.js"></script>
+<script src="schools-emblems.js"></script>
 <script src="tarot-data.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
@@ -1617,7 +1625,8 @@ const TIERS = [
   const bonusOf = k => raceBonus() && k === raceBonus() ? RACE_BONUS : 0;
   const finalVal = k => state[k] + bonusOf(k);
   const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
-  /* Школы берём из общего schools-data.js: [название, описание, картинка] */
+  /* Школы берём из общего schools-data.js: [название, описание, иконка]
+     Иконка: эмблема (SVG, компактная) -> thumb (маленький арт) -> art */
   const SCHOOLS = (typeof SCHOOLS_DATA !== "undefined" ? SCHOOLS_DATA : []).map(s => [
     s.name,
     s.quote || "",
@@ -2065,34 +2074,51 @@ const TIERS = [
   if (location.hash === "#page-2") showTab($("tab-2"));
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
-  function updateSchoolIcon() {
-    const icon = $("school-icon");
-    const idx = $("school").value;
-    if (!icon) return;
-    if (idx === "") { icon.style.display = "none"; return; }
-
-    const school = SCHOOLS[idx];
-    if (!school) { icon.style.display = "none"; return; }
-
-    const iconSrc = school[2];
-    if (iconSrc && (iconSrc.startsWith("data:image") || iconSrc.startsWith("./img/") || iconSrc.startsWith("img/"))) {
-      // #school-icon — это <svg>; подменяем на <img> с миниатюрой школы
-      if (icon.tagName.toLowerCase() !== "img") {
-        const img = document.createElement("img");
-        img.id = "school-icon";
-        img.className = "school-icon";
-        img.alt = school[0];
-        icon.replaceWith(img);
-      }
-      const el = $("school-icon");
-      el.src = iconSrc;
-      el.style.display = "block";
-    } else {
-      icon.style.display = "none";
+  /* Иконка школы в селекте: компактная эмблема (SVG) или маленький thumb.
+     Большой арт (art) сюда не попадает — он нечитаем в 24px. */
+  function schoolIconMarkup(data, size) {
+    if (!data) return "";
+    // 1. Эмблема — инлайновый SVG, идеально масштабируется
+    if (data.emblem && typeof SCHOOL_EMBLEMS !== "undefined" && SCHOOL_EMBLEMS[data.emblem]) {
+      const svg = SCHOOL_EMBLEMS[data.emblem]
+        .replace(/viewBox="0 0 64 64"/, `viewBox="0 0 64 64" width="${size}" height="${size}"`);
+      return `<span class="school-icon-badge" style="--school:${data.color || "#a5532c"}">${svg}</span>`;
     }
+    // 2. Thumb — маленькая версия арта
+    if (data.thumb) {
+      return `<img class="school-icon-badge" src="${data.thumb}" alt="" width="${size}" height="${size}" />`;
+    }
+    return "";
+  }
+
+  function updateSchoolIcon() {
+    const holder = $("school-icon");
+    if (!holder) return;
+    const idx = $("school").value;
+    const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA[parseInt(idx, 10)] : null;
+
+    if (idx === "" || !data) { holder.innerHTML = ""; holder.hidden = true; return; }
+
+    holder.innerHTML = schoolIconMarkup(data, 24);
+    holder.hidden = false;
   }
   $("school").addEventListener("change", updateSchoolIcon);
   updateSchoolIcon();
+
+  /* Иконка школы Б — та же логика */
+  function updateSchoolIconB() {
+    const holder = $("school-b-icon");
+    if (!holder) return;
+    const idx = $("school-b").value;
+    const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA[parseInt(idx, 10)] : null;
+
+    if (idx === "" || !data) { holder.innerHTML = ""; holder.hidden = true; return; }
+
+    holder.innerHTML = schoolIconMarkup(data, 24);
+    holder.hidden = false;
+  }
+  $("school-b").addEventListener("change", updateSchoolIconB);
+  updateSchoolIconB();
 
   /* ===== Школа Б (открывается с 3 уровня) ===== */
   $("school-b").addEventListener("change", () => {
