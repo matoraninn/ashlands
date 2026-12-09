@@ -21,3 +21,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# бэкапы сжатых картинок (создаёт compress-assets.py)
+*.orig.png
