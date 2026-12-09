@@ -914,6 +914,16 @@ input[type="number"]:focus-visible {
   }
   .gm-create:hover { filter: brightness(1.08); }
   .gm-create:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .gm-cleanup {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    padding: 10px 14px; color: #b06a5c;
+    background: rgba(196,71,58,.08); border: 1px solid #4a2a22;
+    transition: color .18s, background .18s, border-color .18s;
+  }
+  .gm-cleanup:hover { color: #e8655a; background: rgba(196,71,58,.18); border-color: #6b2a22; }
+  .gm-cleanup:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+  .gm-cleanup:disabled { opacity: .4; cursor: not-allowed; }
   .gm-count { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); margin-left: auto; }
   .gm-list { display: grid; gap: 10px; }
   .gm-row {
@@ -1018,12 +1028,6 @@ input[type="number"]:focus-visible {
     font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
     letter-spacing: .14em; text-transform: uppercase; color: #7fe3d6;
   }
-  .code-result-value {
-    font-family: "Orbitron", monospace; font-size: 18px; font-weight: 800;
-    letter-spacing: .16em; color: #2dd4bf;
-    padding: 6px 14px; border: 1px dashed rgba(45,212,191,.5);
-    background: rgba(45,212,191,.08);
-  }
   .code-result-note { font-size: 12px; color: var(--ash); flex: 1 1 180px; }
   .code-result-note b { color: var(--bone); }
 
@@ -1101,19 +1105,18 @@ input[type="number"]:focus-visible {
   <!-- ===== ПЛАШКА ПЕСОЧНИЦЫ (режим без кода) ===== -->
   <div id="sandbox-bar">
     <span class="sandbox-tag">Песочница</span>
-    <span class="sandbox-text">Пробный билд: крутите статы и школы свободно. <b>Ничего не сохраняется</b>, пока вы не зафиксируете билд.</span>
+    <span class="sandbox-text">Пробный билд: настраивайте статы и школы свободно. <b>В базу ничего не попадает</b> — только у вас в браузере.</span>
     <div class="sandbox-actions">
-      <button type="button" class="sandbox-btn primary" id="btn-lock-build">Утвердить билд</button>
+      <button type="button" class="sandbox-btn primary" id="btn-copy-build">Скопировать сводку</button>
+      <button type="button" class="sandbox-btn ghost" id="btn-sandbox-png">Скачать PNG</button>
       <button type="button" class="sandbox-btn ghost" id="btn-sandbox-reset">Сбросить</button>
     </div>
   </div>
 
-  <!-- ===== РЕЗУЛЬТАТ ФИКСАЦИИ ===== -->
+  <!-- ===== ПОДСКАЗКА ПОСЛЕ КОПИРОВАНИЯ ===== -->
   <div class="code-result" id="code-result" role="status" aria-live="polite">
-    <span class="code-result-label">Билд зафиксирован</span>
-    <span class="code-result-value" id="code-result-value"></span>
-    <span class="code-result-note">Сохраните код и <b>отправьте Мастеру</b> — он выдаст доступ к анкете.</span>
-    <button type="button" class="sandbox-btn ghost" id="btn-copy-code">Скопировать</button>
+    <span class="code-result-label">Сводка скопирована</span>
+    <span class="code-result-note">Отправьте её <b>Мастеру в чат</b> — он создаст персонажа и выдаст код доступа.</span>
   </div>
 
   <!-- ===== ПАНЕЛЬ МАСТЕРА ===== -->
@@ -1121,6 +1124,7 @@ input[type="number"]:focus-visible {
     <h2 id="h-gm">Панель Мастера</h2>
     <div class="gm-toolbar">
       <button type="button" class="gm-create" id="gm-create">+ Создать персонажа</button>
+      <button type="button" class="gm-cleanup" id="gm-cleanup" title="Удалить записи без имени">Удалить все безымянные</button>
       <span class="gm-count" id="gm-count" aria-live="polite"></span>
     </div>
     <div class="gm-list" id="gm-list"></div>

@@ -176,43 +176,84 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    /* ---------- песочница: фиксация билда ---------- */
+    /* ---------- песочница: только локальные действия, без записи в базу ---------- */
 
-    $("btn-lock-build").addEventListener("click", async () => {
-      const data = Auth.readSheet();
-      const name = (data.name || "").trim();
-      const rec = await Store.create({
-        name: name || "Безымянный билд",
-        level: 1,
-        stats_special: data.stats_special || {},
-        race: data.race || "",
-        race_bonus: data.race_bonus || "",
-        school: data.school || "",
-        tarot: data.tarot,
-        origin: data.origin || { story: "", look: "", goal: "" },
-        notes: data.notes || "",
-        inventory: [],
-        gear: { right: "", left: "", armor: "", purse: "" },
-        portrait_url: null,
-      });
-      $("code-result-value").textContent = rec.access_code;
+    /** Текстовая сводка билда для отправки Мастеру в чат. */
+    function buildSummary() {
+      const d = Auth.readSheet();
+      const S = d.stats_special || {};
+      const statLine = ["S", "P", "E", "C", "I", "A", "L"]
+        .map(k => k + " " + (S[k] != null ? S[k] : "—")).join(" · ");
+
+      const raceSel = $("race");
+      const raceName = raceSel && raceSel.value !== ""
+        ? (raceSel.options[raceSel.selectedIndex] || {}).text || ""
+        : "";
+      const schoolSel = $("school");
+      const schoolName = schoolSel && schoolSel.value !== ""
+        ? (schoolSel.options[schoolSel.selectedIndex] || {}).text || ""
+        : "";
+
+      const lines = [
+        "Билд — Хроники Пепельных Земель",
+        "Имя: " + ((d.name || "").trim() || "(не указано)"),
+        "S.P.E.C.I.A.L.: " + statLine,
+        "Сумма: " + Object.values(S).reduce((a, b) => a + (parseInt(b, 10) || 0), 0),
+      ];
+      if (raceName) lines.push("Раса: " + raceName);
+      if (schoolName) lines.push("Школа: " + schoolName);
+      if (d.tarot != null && d.tarot !== "") {
+        const cards = global.TAROT_CARDS || [];
+        const c = cards[Number(d.tarot)];
+        if (c) lines.push("Аркан: " + c.numeral + " · " + c.name);
+      }
+      const o = d.origin || {};
+      if ((o.story || "").trim()) lines.push("История: " + o.story.trim());
+      if ((o.look || "").trim()) lines.push("Внешность: " + o.look.trim());
+      if ((o.goal || "").trim()) lines.push("Цель: " + o.goal.trim());
+      return lines.join("\n");
+    }
+
+    $("btn-copy-build").addEventListener("click", async () => {
+      const text = buildSummary();
+      const ok = await Auth.copyText(text);
       $("code-result").classList.add("show");
-      $("code-result").scrollIntoView({ behavior: "smooth", block: "center" });
-      Auth.toast("Билд зафиксирован: " + rec.access_code);
+      $("code-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      Auth.toast(ok ? "Сводка скопирована — отправьте Мастеру" : "Не удалось скопировать");
     });
 
-    $("btn-copy-code").addEventListener("click", async () => {
-      const code = $("code-result-value").textContent;
-      if (!code) return;
-      const ok = await Auth.copyText(code);
-      Auth.toast(ok ? "Код скопирован" : code);
+    $("btn-sandbox-png").addEventListener("click", () => {
+      const pngBtn = $("png");
+      if (pngBtn) pngBtn.click();
     });
 
     $("btn-sandbox-reset").addEventListener("click", () => {
       $("reset").click();
       $("code-result").classList.remove("show");
-      $("code-result-value").textContent = "";
       Auth.toast("Песочница сброшена");
+    });
+
+    /* ---------- Мастер: массовая очистка безымянных ---------- */
+
+    $("gm-cleanup").addEventListener("click", async () => {
+      const all = await Store.list();
+      // безымянные = пустое имя или служебные заглушки
+      const isNameless = c => {
+        const n = (c.name || "").trim().toLowerCase();
+        return n === "" || n === "новый персонаж" || n === "безымянный билд" || n === "без имени";
+      };
+      const doomed = all.filter(isNameless);
+
+      if (!doomed.length) {
+        Auth.toast("Безымянных записей нет");
+        return;
+      }
+      if (!confirm("Удалить " + doomed.length + " безымянных записей?\n\n" +
+        "Действие необратимо. Именованные персонажи останутся.")) return;
+
+      for (const c of doomed) await Store.remove(c.id);
+      await renderGmList();
+      Auth.toast("Удалено: " + doomed.length);
     });
 
     $("gm-list").addEventListener("click", async e => {
