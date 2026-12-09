@@ -55,6 +55,7 @@ const SCHOOLS_DATA = [
     en: 'MELEE · FINISHER · MOBILE',
     stats: ['E', 'A'],
     color: '#8B4513',
+    art: './img/schools/carnivore-full.png',
     thumb: './img/schools/carnivore-thumb.png',
     status: 'ready',
     quote: 'Мясо не портится в желудке того, кто знает, где оно живое.',
