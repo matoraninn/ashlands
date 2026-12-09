@@ -183,56 +183,7 @@
     });
 
     /* ---------- песочница: только локальные действия, без записи в базу ---------- */
-
-    /** Текстовая сводка билда для отправки Мастеру в чат. */
-    function buildSummary() {
-      const d = Auth.readSheet();
-      const S = d.stats_special || {};
-      const statLine = ["S", "P", "E", "C", "I", "A", "L"]
-        .map(k => k + " " + (S[k] != null ? S[k] : "—")).join(" · ");
-
-      const raceSel = $("race");
-      const raceName = raceSel && raceSel.value !== ""
-        ? (raceSel.options[raceSel.selectedIndex] || {}).text || ""
-        : "";
-      const schoolSel = $("school");
-      const schoolName = schoolSel && schoolSel.value !== ""
-        ? (schoolSel.options[schoolSel.selectedIndex] || {}).text || ""
-        : "";
-
-      const lines = [
-        "Билд — Хроники Пепельных Земель",
-        "Имя: " + ((d.name || "").trim() || "(не указано)"),
-        "S.P.E.C.I.A.L.: " + statLine,
-        "Сумма: " + Object.values(S).reduce((a, b) => a + (parseInt(b, 10) || 0), 0),
-      ];
-      if (raceName) lines.push("Раса: " + raceName);
-      if (schoolName) lines.push("Школа: " + schoolName);
-      if (d.tarot != null && d.tarot !== "") {
-        const cards = global.TAROT_CARDS || [];
-        const c = cards[Number(d.tarot)];
-        if (c) lines.push("Аркан: " + c.numeral + " · " + c.name);
-      }
-      const o = d.origin || {};
-      if ((o.story || "").trim()) lines.push("История: " + o.story.trim());
-      if ((o.look || "").trim()) lines.push("Внешность: " + o.look.trim());
-      if ((o.goal || "").trim()) lines.push("Цель: " + o.goal.trim());
-      return lines.join("\n");
-    }
-
-    // Кнопка «Скопировать сводку билда» живёт в нижней панели действий анкеты
-    const copySummaryBtn = $("copy-summary");
-    if (copySummaryBtn) {
-      copySummaryBtn.addEventListener("click", async () => {
-        const text = buildSummary();
-        const ok = await Auth.copyText(text);
-        if (ok) {
-          $("code-result").classList.add("show");
-          $("code-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-        Auth.toast(ok ? "Сводка скопирована — отправьте Мастеру" : "Не удалось скопировать");
-      });
-    }
+    /* Экспорт билда делает кнопка «Скопировать чарлист для Discord» в панели «Летопись». */
 
     $("btn-sandbox-reset").addEventListener("click", () => {
       $("reset").click();
