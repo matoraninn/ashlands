@@ -815,7 +815,7 @@ input[type="number"]:focus-visible {
   .gate { margin: 0 0 16px; }
   .gate-card {
     position: relative;
-    margin-top: 72px;              /* место под маскота (top -54px) + зазор до заголовка */
+    margin-top: 92px;              /* отступ от заголовка + место под маскота (top -54px) */
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
@@ -1110,7 +1110,7 @@ input[type="number"]:focus-visible {
     /* На узких экранах поле ввода занимает всю ширину — маскот убираем,
        иначе он перекрывает текст кода. Без маскота отступ сверху не нужен. */
     .gate-mascot { display: none; }
-    .gate-card { margin-top: 0; padding: 10px 12px; }
+    .gate-card { margin-top: 40px; padding: 10px 12px; }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; margin-left: 0; }
     .gate-input { width: 100% !important; min-width: 0 !important; flex: 1 1 auto; }
@@ -1274,7 +1274,7 @@ input[type="number"]:focus-visible {
     <select id="school"></select>
   </div>
   <span class="desc" id="school-desc"></span>
-  <span class="desc" id="school-a-bonus-hint">Бонус стата откроется на 2 уровне</span>
+  <span class="desc" id="school-a-bonus-hint">Выбор школы даёт +1 к одному из двух её статов (уровни 1, 2, 4)</span>
 </label>
         <label class="field" id="field-school-b">
           <span class="field-label">Школа Б</span>
@@ -1501,13 +1501,14 @@ input[type="number"]:focus-visible {
 <div class="toast" id="toast" role="status"></div>
 <script src="schools-data.js"></script>
 <script src="schools-emblems.js"></script>
+<script src="school-icons.js"></script>
 <script src="tarot-data.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <script>
   // Снимает HTML-разметку — для текстового экспорта в Discord
   const stripTags = s => String(s).replace(/<[^>]*>/g, "");
-  const POOL = 21, MIN = 1, MAX = 7, RACE_MAX = 8, SCALE = 10, RACE_BONUS = 1, TOTAL = 7 + POOL + RACE_BONUS;
+  const POOL = 21, MIN = 1, MAX = 10, RACE_MAX = 10, SCALE = 10, RACE_BONUS = 1, TOTAL = 7 + POOL + RACE_BONUS;
 const STATS = [
   { k: "S", name: "Сила", p: [
     "Р1: Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару/действию",
@@ -1662,9 +1663,7 @@ const TIERS = [
         <div class="stat-hint" data-passive aria-live="polite">${s.p[0]}</div>
         <div class="pips" aria-hidden="true">${Array.from({length: SCALE}, (_, i) => {
           const n = i + 1;
-          if (n <= MAX) return '<span class="pip"></span>';
-          if (n === RACE_MAX) return `<span class="pip race" title="8 — только с бонусом расы">${LOCK}</span>`;
-          return `<span class="pip locked" title="${n} — эндгейм, недоступно при создании">${LOCK}</span>`;
+          return `<span class="pip" title="${n} из ${MAX}"></span>`;
         }).join("")}</div>
       </div>
       <div class="ctrl">
@@ -1988,10 +1987,6 @@ const TIERS = [
 
     renderPendingBonus();
 
-    /* Подсказка «Бонус стата откроется на 2 уровне» — только на 1 уровне */
-    const bonusHint = $("school-a-bonus-hint");
-    if (bonusHint) bonusHint.hidden = level >= 2;
-
     const bonus = raceBonus();
     STATS.forEach(s => {
       const base = state[s.k], v = finalVal(s.k), cap = MAX, t = tierIdx(v), hasBonus = s.k === bonus;
@@ -2082,17 +2077,25 @@ const TIERS = [
   if (location.hash === "#page-2") showTab($("tab-2"));
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
-  /* Иконка школы в селекте: компактная эмблема (SVG) или маленький thumb.
-     Большой арт (art) сюда не попадает — он нечитаем в 24px. */
+  /* Иконка школы в селекте: маленькая SVG (24px), один цвет + один символ.
+     Приоритет: SCHOOL_ICONS[id] -> эмблема -> thumb. Большой art не используется. */
   function schoolIconMarkup(data, size) {
     if (!data) return "";
-    // 1. Эмблема — инлайновый SVG, идеально масштабируется
+
+    // 1. Компактная SVG-иконка из school-icons.js
+    if (typeof SCHOOL_ICONS !== "undefined" && data.id && SCHOOL_ICONS[data.id]) {
+      return `<img class="school-icon-badge" src="${SCHOOL_ICONS[data.id]}" ` +
+             `alt="" width="${size}" height="${size}" />`;
+    }
+
+    // 2. Эмблема — инлайновый SVG, тоже масштабируется
     if (data.emblem && typeof SCHOOL_EMBLEMS !== "undefined" && SCHOOL_EMBLEMS[data.emblem]) {
       const svg = SCHOOL_EMBLEMS[data.emblem]
         .replace(/viewBox="0 0 64 64"/, `viewBox="0 0 64 64" width="${size}" height="${size}"`);
       return `<span class="school-icon-badge" style="--school:${data.color || "#a5532c"}">${svg}</span>`;
     }
-    // 2. Thumb — маленькая версия арта
+
+    // 3. Thumb — маленькая версия арта
     if (data.thumb) {
       return `<img class="school-icon-badge" src="${data.thumb}" alt="" width="${size}" height="${size}" />`;
     }
@@ -2137,14 +2140,12 @@ const TIERS = [
 
   /** Статы, из которых игрок выбирает бонус за конкретный уровень. */
   function getLevelBonusStats(newLevel) {
-    // 1 уровень — бонуса стата нет, только пул и раса
-    if (newLevel <= 1) return [];
-
     const schoolA = $("school").value;
     const schoolB = $("school-b").value;
     const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA : [];
 
-    if (newLevel === 2 || newLevel === 4) {
+    // Уровни 1, 2 и 4 — бонус от Школы А (баланс 3+3 со Школой Б)
+    if (newLevel === 1 || newLevel === 2 || newLevel === 4) {
       if (schoolA !== "") {
         const school = data[parseInt(schoolA, 10)];
         return school && Array.isArray(school.stats) ? school.stats.slice() : [];
