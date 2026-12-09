@@ -746,13 +746,38 @@ input[type="number"]:focus-visible {
 
   /* ===================== ДОСТУП К АНКЕТАМ ===================== */
   /* Компактная панель входа: одна строка над песочницей */
-  .gate { margin: 0 0 16px; }
+  .gate { margin: 0 0 16px; padding-top: 96px; }
   .gate-card {
+    position: relative;
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
     box-shadow: 0 8px 22px rgba(0,0,0,.4);
   }
+  /* Маскот: сидит на верхней рамке, палец смотрит вниз на поле ввода.
+     Абсолютное позиционирование — высоту плашки не меняет. */
+  .gate-mascot {
+    position: absolute;
+    left: 148px;               /* над полем ввода кода */
+    bottom: calc(100% - 26px); /* опирается на верхнюю границу */
+    width: 150px; height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(168,85,247,.22));
+    z-index: 2;
+    transform-origin: 50% 100%;
+    animation: mascotBob 5s ease-in-out infinite;
+  }
+  @keyframes mascotBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gate-mascot { animation: none; }
+  }
+  /* если файла нет — не показываем «битую» картинку и не держим отступ */
+  .gate.no-mascot { padding-top: 0; }
+  .gate.no-mascot .gate-mascot { display: none; }
   .gate-head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
   .gate-sigil {
     width: 34px; height: 34px; flex: 0 0 auto;
@@ -1007,7 +1032,9 @@ input[type="number"]:focus-visible {
   .gm-mode #btn-close-sheet { display: inline-block; }
 
   @media (max-width: 620px) {
+    .gate { padding-top: 74px; }
     .gate-card { padding: 10px 12px; }
+    .gate-mascot { left: 8px; width: 118px; bottom: calc(100% - 20px); }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; }
     .sandbox-actions { margin-left: 0; width: 100%; }
@@ -1045,6 +1072,9 @@ input[type="number"]:focus-visible {
   <!-- ===== КОМПАКТНАЯ ПАНЕЛЬ ВХОДА ===== -->
   <div class="gate" id="gate">
     <form class="gate-card" id="gate-form" autocomplete="off">
+      <!-- маскот Jester Studio: опирается на верхнюю рамку, палец указывает на поле -->
+      <img class="gate-mascot" id="gate-mascot" src="./assets/jester-point.png"
+           alt="" aria-hidden="true" width="150" height="150" />
       <div class="gate-head">
         <div class="gate-sigil" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

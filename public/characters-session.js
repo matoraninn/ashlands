@@ -28,6 +28,7 @@
   function setMode(mode) {
     document.body.classList.remove("sandbox-mode", "sheet-mode", "gm-mode");
     document.body.classList.add(mode + "-mode");
+    // панель входа (вместе с маскотом) живёт только в песочнице
     $("gate").hidden = mode !== "sandbox";
   }
 
@@ -112,6 +113,15 @@
   /* ---------- инициализация ---------- */
 
   async function init() {
+    // Маскот: если файла нет — прячем картинку и убираем отступ сверху,
+    // чтобы плашка не «висела» с пустотой над ней.
+    const mascot = $("gate-mascot");
+    if (mascot) {
+      const dropMascot = () => $("gate").classList.add("no-mascot");
+      if (mascot.complete && mascot.naturalWidth === 0) dropMascot();
+      mascot.addEventListener("error", dropMascot);
+    }
+
     $("gate-form").addEventListener("submit", async e => {
       e.preventDefault();
       const code = Store.normalizeCode($("gate-code").value);
