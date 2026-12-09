@@ -745,20 +745,59 @@ input[type="number"]:focus-visible {
   .png-text { white-space: pre-wrap; word-break: break-word; }
 
   /* ===================== ДОСТУП К АНКЕТАМ ===================== */
-  .gate { display: grid; place-items: center; min-height: 62vh; padding: 20px 0; }
+  /* Компактная панель входа: одна строка над песочницей */
+  .gate { margin: 0 0 16px; }
   .gate-card {
-    width: 100%; max-width: 420px; text-align: center;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
-    border: 1px solid var(--line); padding: 34px 28px 28px;
-    position: relative;
-    box-shadow: 0 18px 44px rgba(0,0,0,.55), inset 0 0 40px rgba(0,0,0,.4);
+    border: 1px solid var(--line); padding: 12px 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.4);
   }
-  .gate-card::before, .gate-card::after {
-    content: ""; position: absolute; width: 14px; height: 14px;
-    border: 2px solid var(--rust);
+  .gate-head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .gate-sigil {
+    width: 34px; height: 34px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    border: 1px solid var(--rust); border-radius: 50%;
+    color: var(--rust-hi); background: #141210;
+    box-shadow: 0 0 12px rgba(165,83,44,.3), inset 0 0 12px rgba(0,0,0,.7);
   }
-  .gate-card::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
-  .gate-card::after { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
+  .gate-sigil svg { width: 18px; height: 18px; }
+  .gate-titles { line-height: 1.25; }
+  .gate-title {
+    font-family: "Cinzel", serif; font-weight: 900; font-size: 11.5px;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0;
+    color: var(--bone);
+  }
+  .gate-sub { margin: 0; font-size: 10.5px; color: var(--ash); }
+  .gate-field { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-width: 0; }
+  .gate-input {
+    flex: 1 1 auto; min-width: 0;
+    font-family: "Orbitron", "Cinzel", monospace; font-size: 14px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: 9px 12px;
+    background: #141210; color: var(--bone);
+    border: 1px solid var(--line); outline: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .gate-input::placeholder { color: #57504a; letter-spacing: .1em; font-size: 12px; }
+  .gate-input:focus { border-color: var(--rust); box-shadow: 0 0 0 2px rgba(165,83,44,.25); }
+  .gate-btn {
+    flex: 0 0 auto; cursor: pointer;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 10.5px;
+    letter-spacing: .14em; text-transform: uppercase;
+    padding: 10px 18px; color: #1a1614;
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+    border: 1px solid var(--gold);
+    transition: filter .18s, transform .12s;
+  }
+  .gate-btn:hover { filter: brightness(1.08); }
+  .gate-btn:active { transform: translateY(1px); }
+  .gate-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .gate-error {
+    flex: 1 1 100%; margin: 0; font-size: 11.5px; color: #e8655a; min-height: 0;
+  }
+  .gate-error:empty { display: none; }
+  .gate-hint { display: none; }
   .gate-sigil {
     width: 54px; height: 54px; margin: 0 auto 14px;
     display: grid; place-items: center;
@@ -900,9 +939,82 @@ input[type="number"]:focus-visible {
   .gm-only { display: none; }
   body.is-gm .gm-only { display: revert; }
 
+  /* ===================== РЕЖИМЫ ЭКРАНА ===================== */
+  /* По умолчанию виден только вход + песочница */
+  #sheet-body { display: none; }
+  #gm-panel { display: none; }
+  #sandbox-bar { display: none; }
+  .sandbox-mode #sandbox-bar { display: flex; }
+  .sandbox-mode #sheet-body  { display: block; }
+  .sheet-mode  #sheet-body { display: block; }
+  .gm-mode     #gm-panel { display: block; }
+
+  /* плашка режима «Песочница» */
+  #sandbox-bar {
+    align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 0 0 16px; padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(201,160,74,.12), #171411 60%);
+    border: 1px solid rgba(201,160,74,.35); border-left: 3px solid var(--gold);
+  }
+  .sandbox-tag {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: #f3d98a; border: 1px solid rgba(201,160,74,.5);
+    background: rgba(201,160,74,.14); padding: 4px 10px;
+  }
+  .sandbox-text { font-size: 12px; color: var(--ash); flex: 1 1 200px; min-width: 0; }
+  .sandbox-text b { color: var(--bone); }
+  .sandbox-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .sandbox-btn {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    padding: 8px 14px; transition: filter .18s, color .18s, border-color .18s;
+  }
+  .sandbox-btn.primary {
+    color: #1a1614; border: 1px solid var(--gold);
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+  }
+  .sandbox-btn.primary:hover { filter: brightness(1.08); }
+  .sandbox-btn.ghost {
+    color: var(--ash); border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .sandbox-btn.ghost:hover { color: var(--bone); border-color: var(--rust); }
+  .sandbox-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+
+  /* результат фиксации билда */
+  .code-result {
+    display: none; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin: 0 0 16px; padding: 14px 16px;
+    background: linear-gradient(90deg, rgba(45,212,191,.1), #171411 60%);
+    border: 1px solid rgba(45,212,191,.35); border-left: 3px solid #2dd4bf;
+  }
+  .code-result.show { display: flex; }
+  .code-result-label {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: #7fe3d6;
+  }
+  .code-result-value {
+    font-family: "Orbitron", monospace; font-size: 18px; font-weight: 800;
+    letter-spacing: .16em; color: #2dd4bf;
+    padding: 6px 14px; border: 1px dashed rgba(45,212,191,.5);
+    background: rgba(45,212,191,.08);
+  }
+  .code-result-note { font-size: 12px; color: var(--ash); flex: 1 1 180px; }
+  .code-result-note b { color: var(--bone); }
+
+  /* кнопка «Закрыть анкету» в режиме ГМ */
+  #btn-close-sheet { display: none; }
+  .gm-mode #btn-close-sheet { display: inline-block; }
+
+  @media (max-width: 620px) {
+    .gate-card { padding: 10px 12px; }
+    .gate-head { flex: 1 1 100%; }
+    .gate-field { flex: 1 1 100%; }
+    .sandbox-actions { margin-left: 0; width: 100%; }
+    .sandbox-btn { flex: 1 1 auto; text-align: center; }
+  }
+
   @media (max-width: 520px) {
-    .gate-card { padding: 26px 18px 22px; }
-    .gate-input { font-size: 17px; letter-spacing: .16em; }
     .gm-row-code { order: 3; }
   }
 </style>
@@ -930,25 +1042,48 @@ input[type="number"]:focus-visible {
       </div>
   </header>
 
-  <!-- ===== ЭКРАН ВХОДА ПО КОДУ ДОСТУПА ===== -->
+  <!-- ===== КОМПАКТНАЯ ПАНЕЛЬ ВХОДА ===== -->
   <div class="gate" id="gate">
     <form class="gate-card" id="gate-form" autocomplete="off">
-      <div class="gate-sigil" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="10" width="16" height="11" rx="2"/>
-          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-          <circle cx="12" cy="15.5" r="1.6"/>
-        </svg>
+      <div class="gate-head">
+        <div class="gate-sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            <circle cx="12" cy="15.5" r="1.6"/>
+          </svg>
+        </div>
+        <div class="gate-titles">
+          <h2 class="gate-title">Код доступа</h2>
+          <p class="gate-sub">Войдите, чтобы открыть свою анкету</p>
+        </div>
       </div>
-      <h2 class="gate-title">Код доступа</h2>
-      <p class="gate-sub">Введите код, выданный Мастером игры, чтобы открыть свою анкету.</p>
-      <label for="gate-code" class="sr-only">Код доступа</label>
-      <input class="gate-input" id="gate-code" type="text" placeholder="ASH-0000"
-             maxlength="12" spellcheck="false" autocapitalize="characters" required />
-      <button class="gate-btn" type="submit">Войти</button>
+      <div class="gate-field">
+        <label for="gate-code" class="sr-only">Код доступа</label>
+        <input class="gate-input" id="gate-code" type="text" placeholder="ASH-0000"
+               maxlength="12" spellcheck="false" autocapitalize="characters" required />
+        <button class="gate-btn" type="submit">Войти</button>
+      </div>
       <p class="gate-error" id="gate-error" role="alert"></p>
-      <p class="gate-hint">Код имеет вид <code>ASH-4821</code>. Утратили код — обратитесь к Мастеру.</p>
     </form>
+  </div>
+
+  <!-- ===== ПЛАШКА ПЕСОЧНИЦЫ (режим без кода) ===== -->
+  <div id="sandbox-bar">
+    <span class="sandbox-tag">Песочница</span>
+    <span class="sandbox-text">Пробный билд: крутите статы и школы свободно. <b>Ничего не сохраняется</b>, пока вы не зафиксируете билд.</span>
+    <div class="sandbox-actions">
+      <button type="button" class="sandbox-btn primary" id="btn-lock-build">Утвердить билд</button>
+      <button type="button" class="sandbox-btn ghost" id="btn-sandbox-reset">Сбросить</button>
+    </div>
+  </div>
+
+  <!-- ===== РЕЗУЛЬТАТ ФИКСАЦИИ ===== -->
+  <div class="code-result" id="code-result" role="status" aria-live="polite">
+    <span class="code-result-label">Билд зафиксирован</span>
+    <span class="code-result-value" id="code-result-value"></span>
+    <span class="code-result-note">Сохраните код и <b>отправьте Мастеру</b> — он выдаст доступ к анкете.</span>
+    <button type="button" class="sandbox-btn ghost" id="btn-copy-code">Скопировать</button>
   </div>
 
   <!-- ===== ПАНЕЛЬ МАСТЕРА ===== -->
@@ -966,13 +1101,14 @@ input[type="number"]:focus-visible {
     <span class="session-role" id="session-role">Игрок</span>
     <span class="session-name" id="session-name"></span>
     <div class="session-actions">
+      <button type="button" class="session-btn" id="btn-close-sheet">Закрыть анкету</button>
       <button type="button" class="session-btn" id="btn-view-link">Ссылка для просмотра</button>
       <button type="button" class="session-btn" id="btn-logout">Выйти / сменить код</button>
     </div>
   </div>
 
-  <!-- ===== АНКЕТА (скрыта до входа) ===== -->
-  <div id="sheet-body" hidden>
+  <!-- ===== АНКЕТА (показывается в режимах песочницы и игрока) ===== -->
+  <div id="sheet-body">
 
   <div class="sheet-tabs" role="tablist" aria-label="Страницы анкеты">
     <button class="sheet-tab" type="button" role="tab" id="tab-1" aria-controls="page-1" aria-selected="true"><span class="tab-num">I</span>Характеристики</button>

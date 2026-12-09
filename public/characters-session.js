@@ -23,10 +23,18 @@
     $("session-name").innerHTML = label;
   }
 
+  /* ---------- режимы экрана: sandbox | sheet | gm ---------- */
+
+  function setMode(mode) {
+    document.body.classList.remove("sandbox-mode", "sheet-mode", "gm-mode");
+    document.body.classList.add(mode + "-mode");
+    $("gate").hidden = mode !== "sandbox";
+  }
+
+  /** Игрок вошёл — анкета с его персонажем, вход скрыт. */
   function enterSheet(role, rec) {
-    $("gate").hidden = true;
-    $("sheet-body").hidden = false;
-    $("gm-panel").classList.toggle("open", role === "gm");
+    setMode("sheet");
+    $("session-bar").hidden = false;
 
     if (role === "gm") Access.unlockForGm();
     else Access.lockForPlayer();
@@ -38,15 +46,30 @@
         Auth.escapeHtml(rec.name || "Без имени"));
     } else {
       setCurrent(null);
-      showSessionBar("gm", "полный доступ");
-      renderGmList();
+      showSessionBar(role, "полный доступ");
     }
   }
 
+  /** Мастер вошёл — только панель списка, анкета закрыта. */
+  function enterGmPanel() {
+    setMode("gm");
+    $("session-bar").hidden = false;
+    setCurrent(null);
+    Access.unlockForGm();
+    showSessionBar("gm", "полный доступ");
+    renderGmList();
+  }
+
+  /** Закрыть анкету и вернуться к панели Мастера. */
+  function closeSheetToGm() {
+    setCurrent(null);
+    setMode("gm");
+    renderGmList();
+  }
+
+  /** Никто не вошёл — компактный вход + песочница. */
   function showGate() {
-    $("gate").hidden = false;
-    $("sheet-body").hidden = true;
-    $("gm-panel").classList.remove("open");
+    setMode("sandbox");
     $("session-bar").hidden = true;
     document.body.classList.remove("is-gm");
     setCurrent(null);
@@ -77,6 +100,15 @@
       </div>`).join("");
   }
 
+  /** Песочница: анкета доступна, но инвентарь и уровень не нужны — убираем ГМ-кнопки. */
+  function buildSandbox() {
+    document.querySelectorAll(".bag-remove, .bag-add").forEach(b => b.remove());
+    // уровень в песочнице фиксирован на 1
+    const lvl = $("v-level");
+    if (lvl) lvl.textContent = "1";
+    if (typeof window.__setLevel === "function") window.__setLevel(1);
+  }
+
   /* ---------- инициализация ---------- */
 
   async function init() {
@@ -91,7 +123,7 @@
       if (code === Auth.GM_SECRET_CODE.toUpperCase()) {
         session = { role: "gm" };
         Store.setSession(session);
-        enterSheet("gm", null);
+        enterGmPanel();
         return;
       }
 
@@ -124,10 +156,53 @@
 
     $("gm-create").addEventListener("click", async () => {
       const rec = await Store.create({ name: "Новый персонаж" });
-      await renderGmList();
       session = { role: "gm" };
       enterSheet("gm", rec);
       Auth.toast("Создан: " + rec.access_code);
+    });
+
+    $("btn-close-sheet").addEventListener("click", () => {
+      closeSheetToGm();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ---------- песочница: фиксация билда ---------- */
+
+    $("btn-lock-build").addEventListener("click", async () => {
+      const data = Auth.readSheet();
+      const name = (data.name || "").trim();
+      const rec = await Store.create({
+        name: name || "Безымянный билд",
+        level: 1,
+        stats_special: data.stats_special || {},
+        race: data.race || "",
+        race_bonus: data.race_bonus || "",
+        school: data.school || "",
+        tarot: data.tarot,
+        origin: data.origin || { story: "", look: "", goal: "" },
+        notes: data.notes || "",
+        inventory: [],
+        gear: { right: "", left: "", armor: "", purse: "" },
+        portrait_url: null,
+      });
+      $("code-result-value").textContent = rec.access_code;
+      $("code-result").classList.add("show");
+      $("code-result").scrollIntoView({ behavior: "smooth", block: "center" });
+      Auth.toast("Билд зафиксирован: " + rec.access_code);
+    });
+
+    $("btn-copy-code").addEventListener("click", async () => {
+      const code = $("code-result-value").textContent;
+      if (!code) return;
+      const ok = await Auth.copyText(code);
+      Auth.toast(ok ? "Код скопирован" : code);
+    });
+
+    $("btn-sandbox-reset").addEventListener("click", () => {
+      $("reset").click();
+      $("code-result").classList.remove("show");
+      $("code-result-value").textContent = "";
+      Auth.toast("Песочница сброшена");
     });
 
     $("gm-list").addEventListener("click", async e => {
@@ -159,15 +234,19 @@
     const saved = Store.getSession();
     if (saved && saved.role === "gm") {
       session = saved;
-      enterSheet("gm", null);
+      enterGmPanel();
     } else if (saved && saved.role === "player" && saved.characterId) {
       const rec = await Store.getById(saved.characterId);
       if (rec) { session = saved; enterSheet("player", rec); }
       else { Store.clearSession(); showGate(); }
     } else {
+      // режим без авторизации: компактный вход + песочница
       showGate();
+      Access.unlockForGm();          // песочница: всё редактируется
+      document.body.classList.remove("is-gm");
+      buildSandbox();
     }
   }
 
-  global.CharactersSession = { init, renderGmList, enterSheet, showGate };
+  global.CharactersSession = { init, renderGmList, enterSheet, enterGmPanel, closeSheetToGm, showGate };
 })(window);
