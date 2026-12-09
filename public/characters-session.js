@@ -15,8 +15,16 @@
 
   function setCurrent(id) { currentId = id; }
 
+  /** Показать/скрыть шапку сессии. Управляем напрямую стилем — надёжнее классов. */
+  function setSessionBarVisible(visible) {
+    const bar = $("session-bar");
+    if (!bar) return;
+    bar.hidden = !visible;
+    bar.style.display = visible ? "" : "none";
+  }
+
   function showSessionBar(role, label) {
-    $("session-bar").hidden = false;
+    setSessionBarVisible(true);
     const r = $("session-role");
     r.textContent = role === "gm" ? "Мастер" : "Игрок";
     r.className = "session-role " + (role === "gm" ? "gm" : "player");
@@ -35,7 +43,6 @@
   /** Игрок вошёл — анкета с его персонажем, вход скрыт. */
   function enterSheet(role, rec) {
     setMode("sheet");
-    $("session-bar").hidden = false;
 
     if (role === "gm") Access.unlockForGm();
     else Access.lockForPlayer();
@@ -54,7 +61,6 @@
   /** Мастер вошёл — только панель списка, анкета закрыта. */
   function enterGmPanel() {
     setMode("gm");
-    $("session-bar").hidden = false;
     setCurrent(null);
     Access.unlockForGm();
     showSessionBar("gm", "полный доступ");
@@ -71,7 +77,7 @@
   /** Никто не вошёл — компактный вход + песочница. */
   function showGate() {
     setMode("sandbox");
-    $("session-bar").hidden = true;
+    setSessionBarVisible(false);
     document.body.classList.remove("is-gm");
     setCurrent(null);
   }
