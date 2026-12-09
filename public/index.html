@@ -744,44 +744,7 @@ input[type="number"]:focus-visible {
   .export-note { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
   .png-text { white-space: pre-wrap; word-break: break-word; }
 
-  /* ===================== СЕТКА 7 УРОВНЕЙ ===================== */
-  .school-slots { display: grid; gap: 10px; grid-template-columns: 1fr; }
-  @media (min-width: 620px) { .school-slots { grid-template-columns: 1fr 1fr; } }
-  .school-slot { min-width: 0; position: relative; }
-  .school-slot[data-locked="true"] { opacity: .55; }
-  .school-slot[data-locked="true"] select { cursor: not-allowed; }
-  .slot-rank {
-    display: inline-block; margin-left: 6px;
-    font-family: "Cinzel", serif; font-size: 9px; font-weight: 700;
-    letter-spacing: .1em; text-transform: uppercase;
-    padding: 1px 7px; border: 1px solid var(--line);
-    color: var(--gold); background: rgba(201,160,74,.1);
-  }
-  .slot-rank.locked { color: var(--ash); background: transparent; border-color: #4a443c; }
-  .slot-lock {
-    display: none; margin-top: 6px;
-    font-size: 11px; color: var(--gold); font-style: italic;
-  }
-  .school-slot[data-locked="true"] .slot-lock { display: block; }
-  .slot-hint {
-    margin: 10px 0 0; padding: 10px 12px;
-    font-size: 12.5px; color: #f3d98a;
-    background: rgba(201,160,74,.1);
-    border: 1px solid rgba(201,160,74,.4); border-left: 3px solid var(--gold);
-  }
-  /* миникарта уровней */
-  .lvl-map { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
-  .lvl-step {
-    flex: 1 1 0; min-width: 34px; text-align: center;
-    font-family: "Cinzel", serif; font-size: 9px; font-weight: 700;
-    letter-spacing: .06em; padding: 5px 2px;
-    border: 1px solid var(--line); background: #1a1714; color: var(--ash);
-    transition: color .18s, border-color .18s, background .18s;
-  }
-  .lvl-step.on { color: #1a1614; border-color: var(--gold); background: linear-gradient(180deg, #e0bd6e, #c9a04a); }
-  .lvl-step b { display: block; font-size: 11px; }
-
-
+  /* ===================== ДОСТУП К АНКЕТАМ ===================== */
   /* Компактная панель входа: одна строка над песочницей */
   .gate { margin: 0 0 16px; }
   .gate-card {
@@ -1231,11 +1194,10 @@ input[type="number"]:focus-visible {
             <select id="race-bonus"></select>
           </label>
         </div>
-        <div class="school-slots">
-          <label class="field school-slot" data-slot="A">
-            <span class="field-label">Школа А <span class="slot-rank" id="rank-A">Ранг 1</span></span>
-            <div class="school-row">
-              <svg id="school-icon" class="school-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <label class="field">
+  <span class="field-label">Школа</span>
+  <div class="school-row">
+    <svg id="school-icon" class="school-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="bloodGlow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2" result="blur"/>
@@ -1251,21 +1213,10 @@ input[type="number"]:focus-visible {
         fill="#c4473a" filter="url(#bloodGlow)" stroke="#8b1a1a" stroke-width="1.5"/>
   <ellipse cx="26" cy="38" rx="3" ry="5" fill="#e8655a" opacity="0.5"/>
 </svg>
-              <select id="schoolA"></select>
-            </div>
-            <span class="desc" id="schoolA-desc"></span>
-          </label>
-
-          <label class="field school-slot" data-slot="B">
-            <span class="field-label">Школа Б <span class="slot-rank" id="rank-B">Закрыто</span></span>
-            <div class="school-row">
-              <select id="schoolB"></select>
-            </div>
-            <span class="desc" id="schoolB-desc"></span>
-            <span class="slot-lock" id="schoolB-lock">Откроется на 3 уровне</span>
-          </label>
-        </div>
-        <p class="slot-hint" id="apotheosis-hint" hidden></p>
+    <select id="school"></select>
+  </div>
+  <span class="desc" id="school-desc"></span>
+</label>
       </div>
     </div>
     <div class="race-card">
@@ -1486,42 +1437,6 @@ input[type="number"]:focus-visible {
   // Снимает HTML-разметку — для текстового экспорта в Discord
   const stripTags = s => String(s).replace(/<[^>]*>/g, "");
   const POOL = 21, MIN = 1, MAX = 7, RACE_MAX = 8, SCALE = 10, RACE_BONUS = 1, TOTAL = 7 + POOL + RACE_BONUS;
-
-  /* ===== СЕТКА 7 УРОВНЕЙ =====
-     Уровень -> бонусные очки от вех.
-     slot: "A" — только профильные статы Школы А,
-           "B" — только профильные статы Школы Б,
-           "any" — любой стат.
-     Ранг школы: A открывает Р1 на 1-м, Р2 на 2-м, Р3 на 4-м.
-                 B доступна с 3-го, Р2 с 5-го, Р3 с 6-го. */
-  const LVL_MAX = 7;
-  const MILESTONES = {
-    1: [],
-    2: [{ slot: "A", count: 1 }],
-    3: [{ slot: "B", count: 1 }],
-    4: [{ slot: "A", count: 1 }],
-    5: [{ slot: "B", count: 1 }],
-    6: [{ slot: "B", count: 1 }],
-    7: [{ slot: "any", count: 1 }],
-  };
-
-  /** Какие ранги доступны школе в слоте при данном уровне. */
-  function ranksForSlot(slot, lvl) {
-    if (slot === "A") {
-      if (lvl >= 4) return 3;
-      if (lvl >= 2) return 2;
-      return 1;
-    }
-    // слот B
-    if (lvl >= 6) return 3;
-    if (lvl >= 5) return 2;
-    if (lvl >= 3) return 1;
-    return 0; // слот закрыт
-  }
-
-  /** Открыт ли слот школы вообще. */
-  const slotUnlocked = slot => ranksForSlot(slot, getLevel()) > 0;
-
 const STATS = [
   { k: "S", name: "Сила", p: [
     "Р1: Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару/действию",
@@ -1628,53 +1543,10 @@ const TIERS = [
     $("race-bonus").innerHTML = `<option value="">— не выбран —</option>` + r.bonus.map(k => `<option value="${k}">+1 ${statName(k)} [${k}]</option>`).join("");
     if (r.bonus.includes(prev)) $("race-bonus").value = prev;
   }
-  const clampStats = () => {
-    // Снимаем устаревшие бонусные вложения при понижении уровня
-    STATS.forEach(s => {
-      const allowed = maxBaseFor(s.k);
-      if (state[s.k] > allowed) state[s.k] = allowed;
-    });
-  };
-  const capFor = k => maxBaseFor(k);
+  const clampStats = () => {};
+  const capFor = () => MAX;
   const bonusOf = k => raceBonus() && k === raceBonus() ? RACE_BONUS : 0;
   const finalVal = k => state[k] + bonusOf(k);
-
-  /* ---- профильные статы школ и бонусные очки от вех ---- */
-
-  /** Статы выбранной школы в слоте A/B (индексы в SCHOOLS_DATA). */
-  function schoolStats(slot) {
-    const sel = $(slot === "A" ? "schoolA" : "schoolB");
-    if (!sel || sel.value === "") return [];
-    const data = window.SCHOOLS_DATA || [];
-    const s = data[Number(sel.value)];
-    return s && Array.isArray(s.stats) ? s.stats.slice() : [];
-  }
-
-  /** Сколько бонусных очков вех положено суммарно на данный стат. */
-  function milestoneBonus(k) {
-    const lvl = getLevel();
-    const A = schoolStats("A"), B = schoolStats("B");
-    let n = 0;
-    for (let L = 2; L <= lvl; L++) {
-      for (const ms of (MILESTONES[L] || [])) {
-        if (ms.slot === "any") { n += ms.count; continue; }
-        const pool = ms.slot === "A" ? A : B;
-        if (pool.includes(k)) n += ms.count;
-      }
-    }
-    return n;
-  }
-
-  /** Сколько бонусных очков вех уже вложено в стат (хранится в milestoneState). */
-  function milestoneSpentIn(k) {
-    return milestoneState[k] || 0;
-  }
-
-  /** Максимум, который можно набрать базой (пул + вехи) без учёта расы. */
-  function maxBaseFor(k) {
-    return MAX + milestoneBonus(k);
-  }
-
   const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
   const SCHOOLS = [
   ["Blood Mastery", "Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='2' result='b'/%3E%3CfeFlood flood-color='%23c4473a' flood-opacity='0.7'/%3E%3CfeComposite in2='b' operator='in'/%3E%3CfeMerge%3E%3CfeMergeNode/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M32 8 C32 8, 18 28, 18 40 C18 48, 24 54, 32 54 C40 54, 46 48, 46 40 C46 28, 32 8, 32 8 Z' fill='%23c4473a' filter='url(%23g)' stroke='%238b1a1a' stroke-width='1.5'/%3E%3Cellipse cx='26' cy='38' rx='3' ry='5' fill='%23e8655a' opacity='0.5'/%3E%3C/svg%3E"],
@@ -1682,37 +1554,12 @@ const TIERS = [
   const state = Object.fromEntries(STATS.map(s => [s.k, MIN]));
   const $ = id => document.getElementById(id);
 
-  /* Резервный список школ, если schools-data.js не загрузился */
-  const SCHOOLS_DATA_FALLBACK = SCHOOLS.map(([n]) => ({ name: n, stats: [] }));
-  /* Вложения бонусных очков от вех: { "S": 2, ... } — сколько бонусных сверх базы */
-  const milestoneState = {};
-  /* Текущий уровень читаем из DOM — он объявлен через let ниже */
-  function getLevel() {
-    const el = $("v-level");
-    return el ? (parseInt(el.textContent, 10) || 1) : 1;
-  }
-
   function fillSelect(el, list) {
     el.innerHTML = list.map(([n], i) => `<option value="${i}">${n}</option>`).join("");
   }
   $("race").innerHTML = `<option value="">— не выбрана —</option>` + RACES.map((r, i) => `<option value="${i}">${r.name}</option>`).join("");
   syncBonusOptions();
-
-  /* --- Два слота школ: заполняем из SCHOOLS_DATA --- */
-  const SCHOOL_LIST = (window.SCHOOLS_DATA && window.SCHOOLS_DATA.length)
-    ? window.SCHOOLS_DATA
-    : SCHOOLS_DATA_FALLBACK;
-
-  function fillSchoolSelect(el, excludeValue) {
-    if (!el) return;
-    el.innerHTML = `<option value="">— не выбрана —</option>` +
-      SCHOOL_LIST.map((s, i) => {
-        const disabled = excludeValue !== undefined && String(i) === String(excludeValue);
-        return `<option value="${i}"${disabled ? " disabled" : ""}>${s.name}</option>`;
-      }).join("");
-  }
-  fillSchoolSelect($("schoolA"));
-  fillSchoolSelect($("schoolB"));
+  $("school").innerHTML = `<option value="">— не выбрана —</option>` + SCHOOLS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join("");
   $("tarot-select").innerHTML =
     `<option value="">— карта ещё не вытянута —</option>` +
     TAROT.map((t, i) => `<option value="${i}">${t.numeral}. ${t.name}</option>`).join("");
@@ -1730,8 +1577,8 @@ const TIERS = [
         <div class="pips" aria-hidden="true">${Array.from({length: SCALE}, (_, i) => {
           const n = i + 1;
           if (n <= MAX) return '<span class="pip"></span>';
-          if (n === RACE_MAX) return `<span class="pip race" title="8 — с бонусом расы или вехи">${LOCK}</span>`;
-          return `<span class="pip locked" title="${n} — только с бонусами вех">${LOCK}</span>`;
+          if (n === RACE_MAX) return `<span class="pip race" title="8 — только с бонусом расы">${LOCK}</span>`;
+          return `<span class="pip locked" title="${n} — эндгейм, недоступно при создании">${LOCK}</span>`;
         }).join("")}</div>
       </div>
       <div class="ctrl">
@@ -1744,114 +1591,16 @@ const TIERS = [
   const spent = () => STATS.reduce((a, s) => a + (state[s.k] - MIN), 0);
   const finalSum = () => STATS.reduce((a, s) => a + finalVal(s.k), 0);
 
-  /** Сколько бонусных очков вех ещё не вложено в статы. */
-  function milestoneLeft() {
-    const lvl = getLevel();
-    let total = 0;
-    for (let L = 2; L <= lvl; L++) {
-      for (const ms of (MILESTONES[L] || [])) total += ms.count;
-    }
-    let used = 0;
-    for (const k in milestoneState) used += milestoneState[k];
-    return total - used;
-  }
-
-  /** Свободные очки пула (без учёта вех). */
-  const poolLeft = () => POOL - spent();
-
-  /** Можно ли поднять стат: сначала тратим пул, затем вехи. */
-  function canRaise(k) {
-    const base = state[k];
-    if (base >= maxBaseFor(k)) return false;         // упёрлись в потолок
-    if (poolLeft() > 0) return true;                 // есть пул
-    return milestoneLeft() > 0;                      // или есть бонусные
-  }
-
   $("stats").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
     const k = b.dataset.k, d = +b.dataset.d;
-
-    if (d > 0) {
-      if (!canRaise(k)) return;
-      state[k] += 1;
-      // если пул исчерпан — списываем бонусное очко вехи
-      if (poolLeft() <= 0) {
-        milestoneState[k] = (milestoneState[k] || 0) + 1;
-      }
-    } else {
-      if (state[k] <= MIN) return;
-      state[k] -= 1;
-      // возвращаем бонусное очко, если это вложение вехи
-      if (milestoneState[k] > 0) {
-        milestoneState[k] -= 1;
-        if (milestoneState[k] === 0) delete milestoneState[k];
-      }
-    }
+    const next = state[k] + d;
+    if (next < MIN || next > capFor(k)) return;
+    if (d > 0 && spent() >= POOL) return;
+    state[k] = next;
     render();
   });
-
-  /** Обновляет доступность слотов школ и их ранги по текущему уровню. */
-  function syncSchoolSlots() {
-    const lvl = getLevel();
-    const isGm = document.body.classList.contains("is-gm");
-
-    ["A", "B"].forEach(slot => {
-      const wrap = document.querySelector('.school-slot[data-slot="' + slot + '"]');
-      const sel = $("school" + slot);
-      const badge = $("rank-" + slot);
-      if (!wrap || !sel) return;
-
-      const ranks = ranksForSlot(slot, lvl);
-      const open = ranks > 0 || isGm;
-
-      wrap.dataset.locked = open ? "false" : "true";
-      sel.disabled = !open;
-
-      if (badge) {
-        if (!open) {
-          badge.textContent = "Закрыто";
-          badge.className = "slot-rank locked";
-        } else {
-          badge.textContent = isGm && ranks === 0 ? "Мастер" : "Ранг " + ranks;
-          badge.className = "slot-rank";
-        }
-      }
-
-      // Снимаем выбор из закрытого слота
-      if (!open && sel.value !== "") {
-        sel.value = "";
-        updateSchoolDesc(slot);
-      }
-    });
-
-    // Нельзя взять одну и ту же школу в оба слота
-    const a = $("schoolA").value, b = $("schoolB").value;
-    fillSchoolSelect($("schoolA"), b);
-    fillSchoolSelect($("schoolB"), a);
-    $("schoolA").value = a;
-    $("schoolB").value = b;
-
-    // Подсказка про Апофеоз
-    const hint = $("apotheosis-hint");
-    if (hint) {
-      if (lvl >= LVL_MAX) {
-        hint.hidden = false;
-        hint.innerHTML = '<b>Апофеоз</b> — на 7 уровне открывается кастомная ультимативная способность. Опишите её Мастеру.';
-      } else {
-        hint.hidden = true;
-      }
-    }
-  }
-
-  /** Описание выбранной школы под селектом слота. */
-  function updateSchoolDesc(slot) {
-    const sel = $("school" + slot);
-    const out = $("school" + slot + "-desc");
-    if (!sel || !out) return;
-    const item = sel.value === "" ? null : SCHOOL_LIST[Number(sel.value)];
-    out.textContent = item ? (item.en ? item.en + " · " : "") + (item.quote || "") : "";
-  }
 
   function modSlots() {
     const v = finalVal("I");
@@ -2035,9 +1784,7 @@ const TIERS = [
     const name = $("name").value.trim() || "Безымянный странник";
     const level = $("v-level").textContent || 1;
     const r = curRace();
-    const schoolName = $("schoolA").value === ""
-      ? "Без школы"
-      : (SCHOOL_LIST[Number($("schoolA").value)] || {}).name || "Без школы";
+    const schoolName = $("school").value === "" ? "Без школы" : SCHOOLS[$("school").value][0];
     const school = schoolName;
     const hp = finalVal("E") * 3 + finalVal("S");
     const dodge = dodgeBase() + finalVal("A");
@@ -2080,17 +1827,13 @@ const TIERS = [
 
   function render() {
     const left = POOL - spent();
-    const mL = milestoneLeft();
-    $("pool").textContent = left + (mL > 0 ? " +" + mL : "");
-    const lvl = getLevel();
-    $("total").textContent = `Сумма статов: ${finalSum()} / ${TOTAL} · 7 база + ${spent()} пул + 1 раса · уровень ${lvl}/${LVL_MAX}`;
-    $("pool-count").classList.toggle("empty", left === 0 && mL === 0);
-    $("bar").style.width = (Math.max(0, left) / POOL * 100) + "%";
-
-    syncSchoolSlots();
+    $("pool").textContent = left;
+    $("total").textContent = `Сумма статов: ${finalSum()} / ${TOTAL} · 7 база + ${spent()} пул + 1 раса (бесплатно) · вручную до ${MAX}`;
+    $("pool-count").classList.toggle("empty", left === 0);
+    $("bar").style.width = (left / POOL * 100) + "%";
     const bonus = raceBonus();
     STATS.forEach(s => {
-      const base = state[s.k], v = finalVal(s.k), cap = maxBaseFor(s.k), t = tierIdx(v), hasBonus = s.k === bonus;
+      const base = state[s.k], v = finalVal(s.k), cap = MAX, t = tierIdx(v), hasBonus = s.k === bonus;
       $("v-" + s.k).innerHTML = hasBonus ? `${v}<small>${base}+1</small>` : `${v}`;
       const row = $("v-" + s.k).closest(".stat");
       row.dataset.tier = TIERS[t].id;
@@ -2105,7 +1848,7 @@ const TIERS = [
         if (p.classList.contains("race")) p.classList.toggle("open", hasBonus);
       });
       row.querySelector('[data-d="-1"]').disabled = base <= MIN;
-      row.querySelector('[data-d="1"]').disabled = base >= cap || (left <= 0 && mL <= 0);
+      row.querySelector('[data-d="1"]').disabled = base >= cap || left <= 0;
       $("v-" + s.k).setAttribute("aria-label", `${s.name}: ${v}${hasBonus ? ` (${base} + 1 бонус расы)` : ""}, ступень ${TIERS[t].label}`);
     });
     $("hp").textContent = finalVal("E") * 3 + finalVal("S");
@@ -2144,6 +1887,7 @@ const TIERS = [
     $("trait-name").textContent = `«${r.trait[0]}»`;
     $("trait-text").innerHTML = r.trait[1];
       }
+    $("school-desc").textContent = $("school").value === "" ? "" : SCHOOLS[$("school").value][1];
     $("bag-count").textContent = `Занято ${bagItems().length} / ${BAG_SIZE}`;
     document.querySelectorAll("[data-count]").forEach(el => {
       const ta = $(el.dataset.count);
@@ -2178,31 +1922,23 @@ const TIERS = [
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
   function updateSchoolIcon() {
-    const a = $("schoolA").value, b = $("schoolB").value;
-    const any = a !== "" || b !== "";
-    $("school-icon").style.display = any ? "block" : "none";
-    // Иконка всегда одна (Blood Mastery), менять не надо
+  const idx = $("school").value;
+  if (idx === "") {
+    $("school-icon").style.display = "none";
+    return;
   }
-
-  ["A", "B"].forEach(slot => {
-    const sel = $("school" + slot);
-    if (sel) sel.addEventListener("change", () => {
-      updateSchoolDesc(slot);
-      updateSchoolIcon();
-      // после смены школы пересчитываем потолки и бонусы
-      clampStats();
-      render();
-    });
-  });
-  updateSchoolIcon();
-
+  $("school-icon").style.display = "block";
+  // Иконка всегда одна (Blood Mastery), менять не надо
+}
+$("school").addEventListener("change", updateSchoolIcon);
+updateSchoolIcon();
   let level = 1;
-  $("lvl-dec").addEventListener("click", () => {
-    if (level > 1) { level--; $("v-level").textContent = level; clampStats(); render(); }
-  });
-  $("lvl-inc").addEventListener("click", () => {
-    if (level < LVL_MAX) { level++; $("v-level").textContent = level; render(); }
-  });
+$("lvl-dec").addEventListener("click", () => {
+  if (level > 1) { level--; $("v-level").textContent = level; render(); }
+});
+$("lvl-inc").addEventListener("click", () => {
+  if (level < 7) { level++; $("v-level").textContent = level; render(); }
+});
   $("race").addEventListener("change", () => { syncBonusOptions(); clampStats(); render(); });
   $("race-bonus").addEventListener("change", () => { clampStats(); render(); });
   let portraitUrl = null;
