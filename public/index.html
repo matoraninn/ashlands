@@ -95,7 +95,7 @@ input[type="number"]:focus-visible {
   .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
 
   h1, h2, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
-  header { text-align: center; margin-bottom: 20px; }
+  header { text-align: center; margin-bottom: 8px; }
   h1 {
     margin: 0;
     font-size: clamp(22px, 5vw, 32px);
@@ -795,7 +795,7 @@ input[type="number"]:focus-visible {
   .gate { margin: 0 0 16px; }
   .gate-card {
     position: relative;
-    margin-top: 105px;             /* место под маскота (top -112px) + зазор до заголовка */
+    margin-top: 72px;              /* место под маскота (top -54px) + зазор до заголовка */
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
@@ -804,9 +804,9 @@ input[type="number"]:focus-visible {
   /* Маскот: внутри карточки, сидит руками на верхней рамке над полем ввода */
   .gate-mascot {
     position: absolute;
-    top: -112px;
+    top: -54px;
     right: 170px;
-    width: 110px;
+    width: 86px;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -1087,8 +1087,8 @@ input[type="number"]:focus-visible {
   .gm-mode #btn-close-sheet { display: inline-block; }
 
   @media (max-width: 620px) {
-    .gate-card { margin-top: 70px; padding: 10px 12px; }
-    .gate-mascot { top: -70px; right: 8px; width: 92px; }
+    .gate-card { margin-top: 62px; padding: 10px 12px; }
+    .gate-mascot { top: -48px; right: 8px; width: 74px; }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; margin-left: 0; }
     .gate-input { width: 100% !important; min-width: 0 !important; flex: 1 1 auto; }
