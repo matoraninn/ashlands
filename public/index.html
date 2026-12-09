@@ -815,18 +815,18 @@ input[type="number"]:focus-visible {
   .gate { margin: 0 0 16px; }
   .gate-card {
     position: relative;
-    margin-top: 92px;              /* отступ от заголовка + место под маскота (top -54px) */
+    margin-top: 70px;              /* место под маскота + зазор до заголовка */
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
     box-shadow: 0 8px 22px rgba(0,0,0,.4);
   }
-  /* Маскот: сидит на верхней рамке СПРАВА, не задевая поле ввода кода */
+  /* Маскот: сидит на верхней рамке НАД ПОЛЕМ ВВОДА, не задевая текст кода */
   .gate-mascot {
     position: absolute;
-    top: -54px;
-    right: 14px;
-    width: 78px;
+    top: -62px;
+    right: 128px;                 /* над полем ASH-0000, левее кнопки «Войти» */
+    width: 76px;
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -1110,7 +1110,7 @@ input[type="number"]:focus-visible {
     /* На узких экранах поле ввода занимает всю ширину — маскот убираем,
        иначе он перекрывает текст кода. Без маскота отступ сверху не нужен. */
     .gate-mascot { display: none; }
-    .gate-card { margin-top: 40px; padding: 10px 12px; }
+    .gate-card { margin-top: 16px; padding: 10px 12px; }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; margin-left: 0; }
     .gate-input { width: 100% !important; min-width: 0 !important; flex: 1 1 auto; }
