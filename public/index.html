@@ -1543,15 +1543,28 @@ const TIERS = [
     $("race-bonus").innerHTML = `<option value="">— не выбран —</option>` + r.bonus.map(k => `<option value="${k}">+1 ${statName(k)} [${k}]</option>`).join("");
     if (r.bonus.includes(prev)) $("race-bonus").value = prev;
   }
-  const clampStats = () => {};
-  const capFor = () => MAX;
+  /* Потолок стата: бонус расы позволяет поднять один стат до RACE_MAX */
+  function capFor(k) {
+    const bonus = raceBonus();
+    return (bonus && k === bonus) ? RACE_MAX : MAX;
+  }
+  /* Срезаем статы, если после смены расы/бонуса они вышли за потолок */
+  function clampStats() {
+    STATS.forEach(s => {
+      const cap = capFor(s.k);
+      if (state[s.k] > cap) state[s.k] = cap;
+    });
+  }
   const bonusOf = k => raceBonus() && k === raceBonus() ? RACE_BONUS : 0;
   const finalVal = k => state[k] + bonusOf(k);
   const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
-  const SCHOOLS = [
-  ["Blood Mastery", "Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cfilter id='g' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='2' result='b'/%3E%3CfeFlood flood-color='%23c4473a' flood-opacity='0.7'/%3E%3CfeComposite in2='b' operator='in'/%3E%3CfeMerge%3E%3CfeMergeNode/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M32 8 C32 8, 18 28, 18 40 C18 48, 24 54, 32 54 C40 54, 46 48, 46 40 C46 28, 32 8, 32 8 Z' fill='%23c4473a' filter='url(%23g)' stroke='%238b1a1a' stroke-width='1.5'/%3E%3Cellipse cx='26' cy='38' rx='3' ry='5' fill='%23e8655a' opacity='0.5'/%3E%3C/svg%3E"],
-];
-  const state = Object.fromEntries(STATS.map(s => [s.k, MIN]));
+  /* Школы берём из общего schools-data.js: [название, описание, картинка] */
+  const SCHOOLS = (typeof SCHOOLS_DATA !== "undefined" ? SCHOOLS_DATA : []).map(s => [
+    s.name,
+    s.quote || "",
+    s.thumb || s.art || ""
+  ]);
+  const state = Object.fromEntries(STATS.map((s, i) => [s.k, MIN]));
   const $ = id => document.getElementById(id);
 
   function fillSelect(el, list) {
@@ -1922,16 +1935,33 @@ const TIERS = [
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
   function updateSchoolIcon() {
-  const idx = $("school").value;
-  if (idx === "") {
-    $("school-icon").style.display = "none";
-    return;
+    const icon = $("school-icon");
+    const idx = $("school").value;
+    if (!icon) return;
+    if (idx === "") { icon.style.display = "none"; return; }
+
+    const school = SCHOOLS[idx];
+    if (!school) { icon.style.display = "none"; return; }
+
+    const iconSrc = school[2];
+    if (iconSrc && (iconSrc.startsWith("data:image") || iconSrc.startsWith("./img/") || iconSrc.startsWith("img/"))) {
+      // #school-icon — это <svg>; подменяем на <img> с миниатюрой школы
+      if (icon.tagName.toLowerCase() !== "img") {
+        const img = document.createElement("img");
+        img.id = "school-icon";
+        img.className = "school-icon";
+        img.alt = school[0];
+        icon.replaceWith(img);
+      }
+      const el = $("school-icon");
+      el.src = iconSrc;
+      el.style.display = "block";
+    } else {
+      icon.style.display = "none";
+    }
   }
-  $("school-icon").style.display = "block";
-  // Иконка всегда одна (Blood Mastery), менять не надо
-}
-$("school").addEventListener("change", updateSchoolIcon);
-updateSchoolIcon();
+  $("school").addEventListener("change", updateSchoolIcon);
+  updateSchoolIcon();
   let level = 1;
 $("lvl-dec").addEventListener("click", () => {
   if (level > 1) { level--; $("v-level").textContent = level; render(); }

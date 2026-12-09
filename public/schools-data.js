@@ -96,20 +96,23 @@ const SCHOOLS_DATA = [
       {
         level: 1,
         type: 'Пассивно',
-        name: 'Кровавый азарт',
-        desc: 'Каждый раз, когда ты наносишь урон по цели с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a>, восстанавливаешь <span class="formula">Ранг [A]</span> HP. В начале боя накладываешь на себя 1 стак <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a> — ярость требует жертвы.'
+        name: 'Мясорубка',
+        icon: '<img src="./img/schools/icons/carnage-r1.png" alt="Мясорубка" class="rank-icon" />',
+        desc: 'Твои атаки ближнего боя бьют конусом (цель + 2 соседних гекса). Основная цель получает полный урон Базовой Атаки. Два соседних врага получают 50% от урона по основной цели (округление вниз) + <span class="formula">Ранг [A]</span>. Пассивка НЕ срабатывает на реакции и специальные приёмы — только на Базовую Атаку.'
       },
       {
         level: 2,
         type: '2 AP, 1/раунд',
-        name: 'Мясорубка',
-        desc: 'Две атаки оружием ближнего боя подряд (<span class="formula">урон оружия + Ранг [S]</span> каждая). Каждое попадание накладывает 1 стак <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a>. Против цели с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> обе атаки получают <span class="formula">+1d6</span> урона.'
+        name: 'Вихрь',
+        icon: '<img src="./img/schools/icons/carnage-r2.png" alt="Вихрь" class="rank-icon" />',
+        desc: 'Атака по всем врагам на соседних гексах (до 6 целей). Урон: <span class="formula">урон оружия + Ранг [S]</span>. Пассивка «Мясорубка» НЕ срабатывает на эту атаку.'
       },
       {
         level: 3,
         type: '3 AP, 1/бой',
         name: 'Кровавая бойня',
-        desc: 'Удар по всем врагам в радиусе 1 гекса: <span class="formula">урон оружия + Ранг [S] + стаки [Кровотечения] × 2</span>. Все задетые получают 2 стака <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечения]</a>. Ты восстанавливаешь HP = половине нанесённого урона (округление вниз).'
+        icon: '<img src="./img/schools/icons/carnage-r3.png" alt="Кровавая бойня" class="rank-icon" />',
+        desc: '<span class="formula">Урон оружия + Ранг [S]</span>, применённый <span class="formula">Ранг [A]</span> раз к одной цели или распределённый между несколькими врагами в радиусе 2 гексов.'
       }
     ]
   },
