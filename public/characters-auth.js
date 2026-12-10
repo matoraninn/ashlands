@@ -83,6 +83,7 @@
       inventory: bag,
       pending_bonuses: (typeof global.__getPendingBonuses === "function") ? global.__getPendingBonuses() : [],
       portrait_url: ($("portrait-img").src && !$("portrait-img").hidden) ? $("portrait-img").src : null,
+      confirmed: (typeof global.__getConfirmed === "function") ? global.__getConfirmed() : false,
     };
   }
 
@@ -99,7 +100,11 @@
     $("school").value = rec.school || "";
     if ($("school-b")) $("school-b").value = rec.school_b || "";
     $("tarot-select").value = rec.tarot == null ? "" : rec.tarot;
+    if (typeof global.__setSign === "function") global.__setSign(rec.tarot == null ? null : +rec.tarot);
     if (typeof global.__renderCard === "function") global.__renderCard();
+
+    // Флаг «анкета подтверждена» — восстанавливаем из записи
+    if (typeof global.__setConfirmed === "function") global.__setConfirmed(!!rec.confirmed);
 
     // Нераспределённые бонусы за уровень — игрок увидит баннер и выберет стат
     if (typeof global.__setPendingBonuses === "function") {

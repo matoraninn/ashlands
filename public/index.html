@@ -95,7 +95,7 @@ input[type="number"]:focus-visible {
   .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
 
   h1, h2, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
-  header { text-align: center; margin-bottom: 8px; }
+  header { text-align: center; margin-bottom: 20px; }
   h1 {
     margin: 0;
     font-size: clamp(22px, 5vw, 32px);
@@ -115,7 +115,6 @@ input[type="number"]:focus-visible {
     background: #7e22ce; transform: translate(-50%, -50%) rotate(45deg);
     box-shadow: 0 0 6px rgba(168,85,247,.7);
   }
-  .pip.bonus.on { background: linear-gradient(180deg, #c084fc, #7e22ce); box-shadow: 0 0 6px rgba(168,85,247,.6); outline: none; }
   .ctrl output small { display: block; font-family: "Geist Mono", monospace; font-size: 10px; font-weight: 400; color: #a78bfa; line-height: 1; }
   .head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .head-title { flex: 1; min-width: 0; text-align: left; }
@@ -201,12 +200,36 @@ input[type="number"]:focus-visible {
   .trait-name { font-size: 17px; font-weight: 700; color: #f3d98a; margin: 2px 0 6px; text-shadow: 0 0 8px rgba(201,160,74,.35); }
   .trait-text { margin: 0; font-size: 14px; color: var(--bone); }
   /* ===== ЕДИНЫЙ БЕЙДЖ СТАТУСА ===== */
-  .status-tag.status-bleeding {
+  /* Цвета статусов — в тон подложки (синхронизировано со statuses.html) */
+  .status-tag.status-bleeding  { --status-c: #c4473a; }
+  .status-tag.status-burn      { --status-c: #ff6b35; }
+  .status-tag.status-madness   { --status-c: #a855f7; }
+  .status-tag.status-knockdown { --status-c: #a5532c; }
+  .status-tag.status-stun      { --status-c: #c9a04a; }
+  .status-tag.status-injury    { --status-c: #ddd3c2; }
+  .status-tag.status-fear      { --status-c: #7b6cd9; }
+  .status-tag.status-confusion { --status-c: #8d857a; }
+  .status-tag.status-poison    { --status-c: #22c55e; }
+  .status-tag.status-toxin     { --status-c: #fbbf24; }
+  .status-tag.status-rage      { --status-c: #2dd4bf; }
+  .status-tag.status-ecstasy   { --status-c: #b91c1c; }
+  /* Общий вид: подложка и рамка в тон статуса */
+  .status-tag[class*="status-"] {
     display: inline-block; padding: 1px 5px; border-radius: 3px;
     font-size: 12px; font-weight: 700; line-height: 1.45;
-    color: #e8655a; border: 1px solid #6b2a22; background: #2a1411;
+    color: var(--status-c, #e8655a);
+    border: 1px solid color-mix(in srgb, var(--status-c, #c4473a) 40%, transparent);
+    background: color-mix(in srgb, var(--status-c, #c4473a) 15%, transparent);
     text-decoration: none; cursor: pointer;
     transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag[class*="status-"]:hover,
+  .status-tag[class*="status-"]:focus-visible {
+    color: var(--status-c, #ff9d92);
+    border-color: var(--status-c, #a3402f);
+    background: color-mix(in srgb, var(--status-c, #c4473a) 26%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--status-c, #c4473a) 55%, transparent);
+    outline: none;
   }
   .status-tag.status-bleeding:hover,
   .status-tag.status-bleeding:focus-visible {
@@ -329,6 +352,16 @@ input[type="number"]:focus-visible {
   .pip:nth-child(8) { margin-right: 4px; }
   .pip.on { background: var(--rust); }
   .stat[data-tier="master"] .pip.on { background: linear-gradient(180deg, #e2b85a, #9c7428); }
+  .stat[data-tier="legend"] .pip.on { background: linear-gradient(180deg, #ff9a5a, #b8431a); }
+  /* Точка, «закрытая» бонусом расы/школы — фиолетовая. Идёт ПОСЛЕ правил
+     Мастера/Легенды и с той же специфичностью, иначе золото перебивает её. */
+  .pip.bonus.on,
+  .stat[data-tier="master"] .pip.bonus.on,
+  .stat[data-tier="legend"] .pip.bonus.on {
+    background: linear-gradient(180deg, #c084fc, #7e22ce);
+    box-shadow: 0 0 6px rgba(168,85,247,.6);
+    outline: none;
+  }
   .pip.race { background: #2b2722; outline: 1px dashed #6b5d48; outline-offset: -1px; }
   .pip.race.open { outline-color: var(--rust-hi); }
   .pip.race.on { outline: none; background: linear-gradient(180deg, #e2b85a, #9c7428); }
@@ -649,30 +682,35 @@ input[type="number"]:focus-visible {
   gap: 10px;
 }
 .school-icon {
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   display: grid;
   place-items: center;
   color: var(--school, var(--rust-hi));
 }
 .school-icon[hidden] { display: none; }
 /* жёсткие размеры для иконок школ (страховка от растягивания) */
-#school-icon, #school-b-icon { width: 24px; height: 24px; }
-#school-icon img, #school-b-icon img { width: 24px; height: 24px; object-fit: contain; display: block; }
-/* компактная иконка школы в селекте — 24x24, вписана без искажений */
+#school-icon, #school-b-icon { width: 40px; height: 40px; flex: 0 0 40px; }
+#school-icon img, #school-b-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* иконка школы в селекте — крупная, чтобы символ читался */
 .school-icon-badge {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
   display: block;
   object-fit: contain;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #141414;
   border: 1px solid color-mix(in srgb, var(--school, #a5532c) 55%, var(--line));
   box-sizing: border-box;
+  padding: 4px;                  /* отступ, чтобы штрих не лип к рамке */
 }
-.school-icon-badge svg { width: 24px; height: 24px; display: block; }
+.school-icon-badge svg { width: 100%; height: 100%; display: block; }
+/* Очень тёмные палитры школ (Blood #8b0000, Carnage #7a1f1f) на тёмном бейдже
+   почти не видны: контраст ~1.8:1. Осветляем только саму картинку, данные
+   школы (--school, фон карточки, бейджи) остаются исходными. */
+.school-icon-badge.tone-dark { filter: brightness(1.85) saturate(1.15); }
 .school-row select {
   flex: 1;
 }
@@ -762,6 +800,32 @@ input[type="number"]:focus-visible {
   .bag-cell input[type="number"]::-webkit-inner-spin-button, .bag-cell input[type="number"]::-webkit-outer-spin-button,
   .bag-purse input::-webkit-inner-spin-button, .bag-purse input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .export-note { margin: 10px 0 0; font-size: 12px; color: var(--ash); }
+
+  /* ===== ЗОНА ПОДТВЕРЖДЕНИЯ АНКЕТЫ (режим игрока / Мастера) ===== */
+  .confirm-zone { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .confirm-zone:empty { display: none; }
+  .confirm-zone button {
+    width: 100%; padding: 14px; cursor: pointer;
+    font-family: "Cinzel", serif; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; border: 1px solid;
+  }
+  .confirm-zone button:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+  .btn-confirm {
+    color: #1a1614; border-color: var(--gold);
+    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
+  }
+  .btn-confirm:hover { filter: brightness(1.08); }
+  .btn-confirm:active { transform: translateY(1px); }
+  .btn-confirm:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+  .btn-secondary {
+    color: var(--ash); border-color: var(--line); background: var(--panel-2);
+  }
+  .btn-secondary:hover { color: var(--bone); border-color: var(--rust); }
+  .confirm-note {
+    margin: 0; padding: 12px; text-align: center;
+    color: var(--gold); font-size: 12.5px;
+    border: 1px solid var(--gold); background: rgba(201,160,74,.1);
+  }
   .png-text { white-space: pre-wrap; word-break: break-word; }
 
   /* ===================== НЕРАСПРЕДЕЛЁННЫЙ БОНУС УРОВНЯ ===================== */
@@ -811,30 +875,39 @@ input[type="number"]:focus-visible {
   #school-b:disabled { opacity: .5; cursor: not-allowed; }
 
 
-  /* Компактная панель входа: одна строка над песочницей */
-  .gate { margin: 0 0 16px; }
+  /* Компактная панель входа: одна строка над песочницей.
+     position: relative — чтобы маскот позиционировался от самой панели,
+     а не от .sheet (иначе уезжает наверх и «съедает» отступ от заголовка). */
+  .gate { margin: 0 0 16px; position: relative; }
   .gate-card {
     position: relative;
-    margin-top: 70px;              /* место под маскота + зазор до заголовка */
+    /* место под маскота: он крупный и стоит над полем ввода, не задевая заголовок */
+    margin-top: 78px;
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     background: linear-gradient(180deg, #1f1c19, #16140f);
     border: 1px solid var(--line); padding: 12px 14px;
     box-shadow: 0 8px 22px rgba(0,0,0,.4);
   }
-  /* Маскот: сидит на верхней рамке НАД ПОЛЕМ ВВОДА, не задевая текст кода */
+  /* Маскот (как на референсе): крупная фигура «перелезает» через верхнюю рамку
+     карточки — голова и плечи над рамкой, руки лежат на ней. Привязан по
+     горизонтали к центру поля ASH-0000 (смещение считает JS в --mascot-shift).
+     В PNG много прозрачных полей: видимая часть — строки 231…572 из 800,
+     поэтому бокс выше видимой фигуры (видимая ≈ 0.43 высоты бокса). */
   .gate-mascot {
     position: absolute;
-    top: -62px;
-    right: 128px;                 /* над полем ASH-0000, левее кнопки «Войти» */
-    width: 76px;
-    height: auto;
+    right: var(--mascot-shift, 250px);
+    bottom: calc(100% - 95px);    /* руки лежат на рамке карточки */
+    transform: translateX(50%);
+    height: 330px;                /* видимая фигура ≈ 141px, ширина ≈ 175px */
+    width: auto;
     pointer-events: none;
     user-select: none;
     filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(168,85,247,.22));
     z-index: 10;
   }
-  /* файла нет — не показываем «битую» картинку */
+  /* файла нет — не показываем «битую» картинку и лишний отступ сверху */
   .gate.no-mascot .gate-mascot { display: none; }
+  .gate.no-mascot .gate-card { margin-top: 0; }
   .gate-head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
   .gate-sigil {
     width: 34px; height: 34px; flex: 0 0 auto;
@@ -844,13 +917,17 @@ input[type="number"]:focus-visible {
     box-shadow: 0 0 12px rgba(165,83,44,.3), inset 0 0 12px rgba(0,0,0,.7);
   }
   .gate-sigil svg { width: 18px; height: 18px; }
+  /* width: max-content на детях — h2/p по умолчанию растягиваются на всю ширину
+     флекс-элемента, из-за чего max-content у .gate-titles получается «закольцованным»,
+     .gate-head раздувается и карточка вылезает за .sheet на широких экранах */
   .gate-titles { line-height: 1.25; }
   .gate-title {
     font-family: "Cinzel", serif; font-weight: 900; font-size: 11.5px;
     letter-spacing: .14em; text-transform: uppercase; margin: 0;
     color: var(--bone);
+    width: max-content; max-width: 100%;
   }
-  .gate-sub { margin: 0; font-size: 10.5px; color: var(--ash); }
+  .gate-sub { margin: 0; font-size: 10.5px; color: var(--ash); width: max-content; max-width: 100%; }
   /* правая группа: input + кнопка «Войти» */
   .gate-field {
     display: flex; align-items: center; gap: 12px; flex-shrink: 0;
@@ -892,45 +969,6 @@ input[type="number"]:focus-visible {
   }
   .gate-error:empty { display: none; }
   .gate-hint { display: none; }
-  .gate-sigil {
-    width: 54px; height: 54px; margin: 0 auto 14px;
-    display: grid; place-items: center;
-    border: 1px solid var(--rust); border-radius: 50%;
-    color: var(--rust-hi); background: #141210;
-    box-shadow: 0 0 20px rgba(165,83,44,.35), inset 0 0 18px rgba(0,0,0,.7);
-  }
-  .gate-sigil svg { width: 28px; height: 28px; }
-  .gate-title {
-    font-family: "Cinzel", serif; font-weight: 900; font-size: 17px;
-    letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px;
-  }
-  .gate-sub { margin: 0 0 20px; font-size: 12.5px; color: var(--ash); line-height: 1.6; }
-  .gate-input {
-    width: 100%; text-align: center;
-    font-family: "Orbitron", "Cinzel", monospace; font-size: 20px; font-weight: 700;
-    letter-spacing: .22em; text-transform: uppercase;
-    padding: 13px 12px; margin-bottom: 10px;
-    background: #141210; color: var(--bone);
-    border: 1px solid var(--line); outline: none;
-    transition: border-color .18s, box-shadow .18s;
-  }
-  .gate-input::placeholder { color: #57504a; letter-spacing: .12em; font-size: 15px; }
-  .gate-input:focus { border-color: var(--rust); box-shadow: 0 0 0 2px rgba(165,83,44,.25); }
-  .gate-btn {
-    width: 100%; cursor: pointer;
-    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
-    letter-spacing: .18em; text-transform: uppercase;
-    padding: 13px 16px; color: #1a1614;
-    background: linear-gradient(180deg, #e0bd6e, #c9a04a);
-    border: 1px solid var(--gold);
-    transition: filter .18s, transform .12s;
-  }
-  .gate-btn:hover { filter: brightness(1.08); }
-  .gate-btn:active { transform: translateY(1px); }
-  .gate-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
-  .gate-error { margin: 12px 0 0; font-size: 12.5px; color: #e8655a; min-height: 18px; }
-  .gate-hint { margin: 16px 0 0; font-size: 11px; color: #6b635b; line-height: 1.6; }
-  .gate-hint code { font-family: "Orbitron", monospace; color: var(--rust-hi); letter-spacing: .1em; }
 
   /* шапка сессии */
   .session-bar {
@@ -1106,11 +1144,19 @@ input[type="number"]:focus-visible {
   #btn-close-sheet { display: none; }
   .gm-mode #btn-close-sheet { display: inline-block; }
 
+  /* Узкая карточка: поле ввода ушло на вторую строку, маскот над ним попал бы
+     на текст «Код доступа». Уменьшаем его и держим у правого края карточки,
+     справа от текста (горизонталь в этом режиме задаёт JS — positionMascot). */
+  @media (max-width: 774px) {
+    .gate-mascot { height: 190px; bottom: calc(100% - 58px); }
+    .gate-card { margin-top: 62px; }
+  }
+
   @media (max-width: 620px) {
     /* На узких экранах поле ввода занимает всю ширину — маскот убираем,
        иначе он перекрывает текст кода. Без маскота отступ сверху не нужен. */
     .gate-mascot { display: none; }
-    .gate-card { margin-top: 16px; padding: 10px 12px; }
+    .gate-card { margin-top: 0; padding: 10px 12px; }
     .gate-head { flex: 1 1 100%; }
     .gate-field { flex: 1 1 100%; margin-left: 0; }
     .gate-input { width: 100% !important; min-width: 0 !important; flex: 1 1 auto; }
@@ -1150,7 +1196,8 @@ input[type="number"]:focus-visible {
   <!-- ===== КОМПАКТНАЯ ПАНЕЛЬ ВХОДА ===== -->
   <div class="gate" id="gate">
     <form class="gate-card" id="gate-form" autocomplete="off">
-      <!-- маскот Jester Studio: внутри карточки, опирается на верхнюю рамку -->
+      <!-- маскот Jester Studio: «перелезает» через верхнюю рамку карточки
+           (позиционируется от #gate, отступ карточки от заголовка не меняет) -->
       <img class="gate-mascot" id="gate-mascot" src="./assets/jester-point.png"
            alt="" aria-hidden="true" width="110" height="110" />
       <div class="gate-head">
@@ -1274,8 +1321,12 @@ input[type="number"]:focus-visible {
     <select id="school"></select>
   </div>
   <span class="desc" id="school-desc"></span>
-  <span class="desc" id="school-a-bonus-hint">Выбор школы даёт +1 к одному из двух её статов (уровни 1, 2, 4)</span>
 </label>
+        <label class="field" id="field-school-bonus">
+          <span class="field-label">Бонус Школы А · +1 бесплатно</span>
+          <select id="school-bonus"></select>
+          <span class="desc" id="school-a-bonus-hint">+1 к одному из двух статов выбранной школы (бесплатно, не из пула)</span>
+        </label>
         <label class="field" id="field-school-b">
           <span class="field-label">Школа Б</span>
           <div class="school-row">
@@ -1308,14 +1359,14 @@ input[type="number"]:focus-visible {
   <section class="panel" aria-labelledby="h-stats">
     <h2 id="h-stats">S.P.E.C.I.A.L.</h2>
     <div class="pool">
-      <div class="pool-count" id="pool-count" aria-live="polite">Осталось очков: <span id="pool">21</span> / 21</div>
-      <div class="derived-formula" id="total" aria-live="polite">Сумма статов: 8 / 29</div>
+      <div class="pool-count" id="pool-count" aria-live="polite">Осталось очков: <span id="pool">22</span> / 22</div>
+      <div class="derived-formula" id="total" aria-live="polite">Сумма статов: 7 / 31</div>
       <div class="bar" aria-hidden="true"><div id="bar" style="width:100%"></div></div>
     </div>
     <div class="scale-legend" aria-hidden="true">
-      <span><i style="background:#34302a"></i>1–7 доступно</span>
-      <span><i style="background:linear-gradient(180deg,#c084fc,#7e22ce)"></i>+1 бонус расы (не из пула)</span>
-      <span><i style="background:#2b2722;outline:1px dashed #6b5d48;outline-offset:-1px"></i>8 — только через бонус расы</span>
+      <span><i style="background:#34302a"></i>1–6 из пула · 7–8 с бонусами расы/школы · 9–10 — эндгейм (со 2 уровня)</span>
+      <span><i style="background:linear-gradient(180deg,#c084fc,#7e22ce)"></i>+1 бонус расы / школы (не из пула)</span>
+      <span><i style="background:#2b2722;outline:1px dashed #6b5d48;outline-offset:-1px"></i>8 — кап на 1 уровне</span>
       <span><i style="background:repeating-linear-gradient(135deg,#2a1712 0 3px,#1d1411 3px 6px);outline:1px solid #5c2a1a;outline-offset:-1px"></i>9–10 — эндгейм</span>
     </div>
     <div class="stats" id="stats"></div>
@@ -1356,7 +1407,7 @@ input[type="number"]:focus-visible {
     <div class="derived-sub">Защита и пороги</div>
     <div class="derived">
       <div class="derived-card dr-card">
-        <div class="field-label"><span class="tip" tabindex="0" data-tip="Поглощает физический урон (мечи, пули, когти). Диапазон 0–5">Броня (P.DR)</span></div>
+        <div class="field-label"><span class="tip" tabindex="0" data-tip="Поглощает физический урон (мечи, пули, когти). Диапазон 0–15">Броня (P.DR)</span></div>
         <div class="derived-val dr" id="armor" aria-live="polite">0</div>
         <div class="dr-ctrl">
           <button type="button" data-dr="armor" data-d="-1" aria-label="Уменьшить броню">−</button>
@@ -1365,7 +1416,7 @@ input[type="number"]:focus-visible {
         <div class="derived-formula">под надетый доспех · 0–5</div>
       </div>
       <div class="derived-card dr-card">
-        <div class="field-label"><span class="tip" tabindex="0" data-tip="Поглощает магию, стихии и реликтовый урон. Диапазон 0–5">Сопротивление (M.DR)</span></div>
+        <div class="field-label"><span class="tip" tabindex="0" data-tip="Поглощает магию, стихии и реликтовый урон. Диапазон 0–15">Сопротивление (M.DR)</span></div>
         <div class="derived-val dr" id="mdr" aria-live="polite">0</div>
         <div class="dr-ctrl">
           <button type="button" data-dr="mdr" data-d="-1" aria-label="Уменьшить сопротивление">−</button>
@@ -1407,17 +1458,19 @@ input[type="number"]:focus-visible {
         </div>
       </div>
       <div class="tarot-controls">
-        <button class="btn tarot-draw" id="draw" type="button">
+        <button class="btn tarot-draw" id="draw-tarot" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <path d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01"/>
           </svg>
-          Тянуть карту судьбы
+          <span id="draw-tarot-label">Тянуть карту судьбы</span>
         </button>
-        <label class="field">
-          <span class="field-label">Выбрать вручную (для тестов)</span>
-          <select id="tarot-select"></select>
-        </label>
+        <div id="tarot-manual-container">
+          <label class="field">
+            <span class="field-label">Выбрать вручную (для тестов)</span>
+            <select id="tarot-select"></select>
+          </label>
+        </div>
         <p class="tarot-note">Знак выбирается один раз и не меняется. Знак «VII. Колесница» добавляет +1 гекс к Скорости.</p>
         <a class="tarot-gallery-link" href="./tarot.html">Посмотреть все карты →</a>
       </div>
@@ -1491,6 +1544,7 @@ input[type="number"]:focus-visible {
     <label for="out" class="sr-only">Текст чарлиста для Discord</label>
     <textarea id="out" readonly></textarea>
     <p class="export-note">В чарлист и карточку попадают обе страницы: характеристики, ориджин и снаряжение.</p>
+    <div id="confirm-zone" class="confirm-zone"></div>
   </section>
   </div><!-- /#sheet-body -->
   <footer class="seal">
@@ -1508,7 +1562,13 @@ input[type="number"]:focus-visible {
 <script>
   // Снимает HTML-разметку — для текстового экспорта в Discord
   const stripTags = s => String(s).replace(/<[^>]*>/g, "");
-  const POOL = 21, MIN = 1, MAX = 10, RACE_MAX = 10, SCALE = 10, RACE_BONUS = 1, TOTAL = 7 + POOL + RACE_BONUS;
+  /* Баланс: 7 база (по 1 в каждый стат) + 22 пула + 1 раса + 1 школа = 31.
+     MAX — предел шкалы (эндгейм).
+     CAP_LVL1 — кап СВОБОДНЫХ очков на 1 уровне (сколько можно вложить из пула).
+     FINAL_CAP_LVL1 — кап ИТОГОВОГО значения на 1 уровне (с бонусами расы/школы). */
+  const POOL = 22, MIN = 1, MAX = 10, RACE_MAX = 10, SCALE = 10, RACE_BONUS = 1,
+        SCHOOL_BONUS = 1, CAP_LVL1 = 7, FINAL_CAP_LVL1 = 8,
+        TOTAL = 7 + POOL + RACE_BONUS + SCHOOL_BONUS;
 const STATS = [
   { k: "S", name: "Сила", p: [
     "Р1: Легкая броня и баклер. 1H в одной руке, 1.5H в двух. Превышение класса: -1 AP к пулу или +1 AP к удару/действию",
@@ -1615,19 +1675,64 @@ const TIERS = [
     $("race-bonus").innerHTML = `<option value="">— не выбран —</option>` + r.bonus.map(k => `<option value="${k}">+1 ${statName(k)} [${k}]</option>`).join("");
     if (r.bonus.includes(prev)) $("race-bonus").value = prev;
   }
-  /* Потолок стата: бонус расы позволяет поднять один стат до RACE_MAX */
+  /* Потолок СВОБОДНЫХ очков (то, что вложено из пула, т.е. state).
+     На 1 уровне — 7: выше можно поднять только бонусом расы/школы (+1).
+     Со 2 уровня — 10 (Ранг 3 Легенда). */
   function capFor(k) {
-    const bonus = raceBonus();
-    return (bonus && k === bonus) ? RACE_MAX : MAX;
+    // На 1 уровне жесткий кап для свободных очков
+    if (level === 1) return CAP_LVL1;
+    // Со 2 уровня и далее максимум 10 (Ранг 3 Легенда)
+    return MAX;
   }
-  /* Срезаем статы, если после смены расы/бонуса они вышли за потолок */
+  /* Потолок ИТОГОВОГО значения (state + бонусы расы/школы).
+     На 1 уровне = 7 (пул) + 1 (бонус) = 8, но не больше 8 даже при двух бонусах. */
+  function finalCapFor(k) {
+    return level === 1 ? FINAL_CAP_LVL1 : MAX;
+  }
+  /* Срезаем свободные очки, если после смены расы/школы/бонуса стат вышел за кап.
+     state — это только очки из пула, поэтому сверяем его с capFor (7 на 1 уровне).
+     Бонусы живут отдельно (bonusOf) и в state не входят. */
   function clampStats() {
     STATS.forEach(s => {
       const cap = capFor(s.k);
       if (state[s.k] > cap) state[s.k] = cap;
     });
   }
-  const bonusOf = k => raceBonus() && k === raceBonus() ? RACE_BONUS : 0;
+  /* ---- Бонус Школы А: +1 к одному из двух статов школы (бесплатно) ---- */
+  const curSchool = () => {
+    const idx = $("school").value;
+    if (idx === "") return null;
+    const data = (typeof SCHOOLS_DATA !== "undefined") ? SCHOOLS_DATA[parseInt(idx, 10)] : null;
+    return data && Array.isArray(data.stats) ? data : null;
+  };
+  /** Статы школы А, которым можно дать бесплатный +1 (ровно два по правилам). */
+  const schoolBonusOptions = () => {
+    const s = curSchool();
+    return s ? s.stats.slice(0, 2) : [];
+  };
+  const schoolBonus = () => {
+    const el = $("school-bonus");
+    const k = el ? el.value : "";
+    return schoolBonusOptions().includes(k) ? k : "";
+  };
+  const schoolBonusOf = k => schoolBonus() && k === schoolBonus() ? SCHOOL_BONUS : 0;
+
+  /* Бонусы расы и школы не стакаются в один стат.
+     Возвращает false и показывает уведомление, если стат занят бонусом расы. */
+  function validateSchoolBonus(statKey) {
+    if (!statKey) return true;                  // «— не выбран —» всегда допустим
+    if (raceBonus() && raceBonus() === statKey) {
+      const msg = `Нельзя вложить бонус школы в ${statName(statKey)} — ` +
+                  `туда уже вложен бонус расы. Выберите другой стат.`;
+      // В анкете есть свой toast; alert — запасной вариант вне страницы
+      if (typeof toast === "function") toast(msg);
+      else alert(msg);
+      return false;
+    }
+    return true;
+  }
+
+  const bonusOf = k => (raceBonus() && k === raceBonus() ? RACE_BONUS : 0) + schoolBonusOf(k);
   const finalVal = k => state[k] + bonusOf(k);
   const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
   /* Школы берём из общего schools-data.js: [название, описание, иконка]
@@ -1647,6 +1752,28 @@ const TIERS = [
   syncBonusOptions();
   $("school").innerHTML = `<option value="">— не выбрана —</option>` + SCHOOLS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join("");
   $("school-b").innerHTML = `<option value="">— не выбрана —</option>` + SCHOOLS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join("");
+
+  /* Опции бонуса Школы А: только два стата выбранной школы, КРОМЕ того,
+     куда уже вложен бонус расы — бонусы не стакаются в один стат. */
+  function syncSchoolBonusOptions() {
+    const el = $("school-bonus");
+    if (!el) return;
+    const opts = schoolBonusOptions();
+    const prev = el.value;
+    if (!opts.length) {
+      el.innerHTML = `<option value="">— сначала выберите школу —</option>`;
+      el.disabled = true;
+      return;
+    }
+    el.disabled = false;
+    const raceStat = raceBonus();
+    // Убираем стат, занятый бонусом расы
+    const available = opts.filter(k => k !== raceStat);
+    el.innerHTML = `<option value="">— не выбран —</option>` +
+      available.map(k => `<option value="${k}">+1 ${statName(k)} [${k}]</option>`).join("");
+    el.value = available.includes(prev) ? prev : "";
+  }
+  syncSchoolBonusOptions();
   $("tarot-select").innerHTML =
     `<option value="">— карта ещё не вытянута —</option>` +
     TAROT.map((t, i) => `<option value="${i}">${t.numeral}. ${t.name}</option>`).join("");
@@ -1681,7 +1808,11 @@ const TIERS = [
     if (!b) return;
     const k = b.dataset.k, d = +b.dataset.d;
     const next = state[k] + d;
-    if (next < MIN || next > capFor(k)) return;
+    if (next < MIN) return;
+    // 1) Из пула нельзя вложить больше capFor (7 на 1 уровне).
+    if (next > capFor(k)) return;
+    // 2) Итог с бонусами расы/школы не должен превысить finalCapFor (8 на 1 уровне).
+    if (next + bonusOf(k) > finalCapFor(k)) return;
     if (d > 0 && spent() >= POOL) return;
     state[k] = next;
     render();
@@ -1699,7 +1830,7 @@ const TIERS = [
 
   const MOON = 18;
   const EMPEROR = 4;
-  const DR_MAX = 5;
+  const DR_MAX = 15;
 
   function dodgeBase() {
     return sign === MOON ? 9 : 8;
@@ -1707,6 +1838,8 @@ const TIERS = [
 
   let sign = null;
   let drawing = false;
+  /* Анкета зафиксирована игроком (или Мастером). В песочнице всегда false. */
+  let confirmed = false;
   let armor = 0;
   let mdr = 0;
 
@@ -1782,10 +1915,12 @@ const TIERS = [
     card.classList.add("flipped");
   }
 
-  $("draw").addEventListener("click", () => {
+  $("draw-tarot").addEventListener("click", () => {
     if (drawing) return;
+    // В режиме игрока карта вытягивается один раз и фиксируется
+    if (isPlayerMode() && sign !== null) return;
     drawing = true;
-    $("draw").disabled = true;
+    $("draw-tarot").disabled = true;
     const card = $("tarot-card");
     const ticker = $("tarot-ticker");
     card.classList.remove("flipped");
@@ -1798,14 +1933,18 @@ const TIERS = [
       $("tarot-select").value = String(sign);
       ticker.textContent = "\u00A0";
       renderCard();
-      render();
       drawing = false;
-      $("draw").disabled = false;
+      render();
+      if (typeof CharactersAccess !== "undefined" && CharactersAccess.scheduleAutosave) {
+        CharactersAccess.scheduleAutosave();
+      }
     }, 1050);
   });
 
   $("tarot-select").addEventListener("change", () => {
     if (drawing) return;
+    // Ручной выбор — только песочница и Мастер
+    if (isPlayerMode()) { $("tarot-select").value = sign === null ? "" : String(sign); return; }
     sign = $("tarot-select").value === "" ? null : +$("tarot-select").value;
     renderCard();
     render();
@@ -1903,7 +2042,7 @@ const TIERS = [
       `Защита    Броня ${armor} | Сопротивление ${mdr} | Стойкость ${trueDR()} | Порог VATS ${vatsThreshold()}${sign === EMPEROR ? " (E+3 · Император)" : ""}`,
       `Слоты     ${"●".repeat(modSlots())}${"○".repeat(3 - modSlots())}  ${modSlots()}/3 модификаций (по I)`,
       `Очки      ${spent()}/${POOL}`,
-      `Сумма     ${finalSum()}/${TOTAL}  (7 база + ${spent()} пул + 1 раса)`,
+      `Сумма     ${finalSum()}/${TOTAL}  (7 база + ${spent()} пул + 1 раса + 1 школа)`,
       "```",
       ...buildOrigin(),
       ...buildGear(),
@@ -1935,7 +2074,8 @@ const TIERS = [
     optionsBox.innerHTML = current.options.map(k => {
       const stat = STATS.find(s => s.k === k);
       if (!stat) return "";
-      const isMaxed = finalVal(k) >= SCALE;
+      // Недоступно, если итог (state + бонусы) уже упёрся в кап итогового значения
+      const isMaxed = finalVal(k) >= finalCapFor(k);
       return `<button type="button" data-stat="${k}"${isMaxed ? " disabled" : ""}>` +
         `${stat.name} (${stat.k})${isMaxed ? " (МАКС)" : ""}</button>`;
     }).join("");
@@ -1951,7 +2091,9 @@ const TIERS = [
 
     const current = bonuses[0];
     if (!current.options.includes(statKey)) return;
-    if (state[statKey] >= SCALE) return;   // защита от переполнения
+    // Кап проверяем по ИТОГОВОМУ значению (state + бонусы расы/школы),
+    // иначе бонус за уровень пробивает жёсткий кап 8 на 1 уровне.
+    if (finalVal(statKey) >= finalCapFor(statKey)) return;
 
     state[statKey] += 1;
     current.chosen = statKey;
@@ -1967,10 +2109,111 @@ const TIERS = [
     }
   }
 
+  /* ===== Режимы экрана: песочница / игрок / Мастер =====
+     Классы на <body> ставит characters-session.js (sandbox-mode / sheet-mode / gm-mode). */
+  function isSandboxMode() {
+    return !document.body.classList.contains("sheet-mode") &&
+           !document.body.classList.contains("gm-mode");
+  }
+  function isGmMode() {
+    return document.body.classList.contains("gm-mode") ||
+           document.body.classList.contains("is-gm");
+  }
+  function isPlayerMode() {
+    return !isSandboxMode() && !isGmMode();
+  }
+
+  /* Таро: в режиме игрока — только «Тянуть карту» один раз, селект скрыт. */
+  function renderTarot() {
+    const drawBtn = $("draw-tarot");
+    const label = $("draw-tarot-label");
+    const manual = $("tarot-manual-container");
+    const select = $("tarot-select");
+    if (!drawBtn) return;
+
+    if (isPlayerMode()) {
+      drawBtn.hidden = false;
+      if (manual) manual.hidden = true;
+      if (select) select.disabled = true;
+      const drawn = sign !== null;
+      drawBtn.disabled = drawn || drawing;
+      if (label) label.textContent = drawn ? "Карта уже вытянута" : "Тянуть карту судьбы";
+      drawBtn.classList.toggle("is-drawn", drawn);
+    } else {
+      // Песочница и Мастер — обе кнопки доступны
+      drawBtn.hidden = false;
+      drawBtn.disabled = drawing;
+      drawBtn.classList.remove("is-drawn");
+      if (label) label.textContent = "Тянуть карту судьбы";
+      if (manual) manual.hidden = false;
+      if (select) select.disabled = false;
+    }
+  }
+
+  /* Зона подтверждения анкеты: скрыта в песочнице. */
+  function renderConfirmZone() {
+    const zone = $("confirm-zone");
+    if (!zone) return;
+
+    zone.innerHTML = "";
+    if (isSandboxMode()) return;          // в песочнице не показываем
+
+    if (isGmMode()) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = confirmed ? "btn-secondary" : "btn-confirm";
+      btn.textContent = confirmed
+        ? "Разблокировать анкету игроку"
+        : "Зафиксировать анкету за игрока";
+      btn.addEventListener("click", () => {
+        confirmed = !confirmed;
+        render();
+        if (typeof CharactersAccess !== "undefined" && CharactersAccess.scheduleAutosave) {
+          CharactersAccess.scheduleAutosave();
+        }
+      });
+      zone.appendChild(btn);
+      return;
+    }
+
+    // Режим игрока
+    if (!confirmed) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-confirm";
+      btn.textContent = "Подтвердить анкету";
+      btn.addEventListener("click", () => {
+        const left = POOL - spent();
+        const msg = left > 0
+          ? "У вас осталось " + left + " неиспользованных очков пула.\n\n"
+          : "";
+        const ok = confirm(
+          msg +
+          "После подтверждения вы НЕ сможете изменить: расу, расовый бонус, школу, " +
+          "характеристики S.P.E.C.I.A.L. и знак Таро.\n\n" +
+          "Изменять их сможет только Мастер. Продолжить?"
+        );
+        if (!ok) return;
+        confirmed = true;
+        render();
+        if (typeof CharactersAccess !== "undefined") {
+          CharactersAccess.lockForPlayer();
+          CharactersAccess.scheduleAutosave();
+        }
+      });
+      zone.appendChild(btn);
+    } else {
+      const note = document.createElement("p");
+      note.className = "confirm-note";
+      note.textContent = "✓ Анкета зафиксирована. Изменения — только через Мастера.";
+      zone.appendChild(note);
+    }
+  }
+
   function render() {
     const left = POOL - spent();
     $("pool").textContent = left;
-    $("total").textContent = `Сумма статов: ${finalSum()} / ${TOTAL} · 7 база + ${spent()} пул + 1 раса (бесплатно) · вручную до ${MAX}`;
+    $("total").textContent = `Сумма статов: ${finalSum()} / ${TOTAL} · 7 база + ${spent()} пул + 1 раса + 1 школа (бесплатно) · вручную до ${CAP_LVL1}`;
     $("pool-count").classList.toggle("empty", left === 0);
     $("bar").style.width = (left / POOL * 100) + "%";
 
@@ -1988,24 +2231,58 @@ const TIERS = [
     renderPendingBonus();
 
     const bonus = raceBonus();
+    const schoolB = schoolBonus();
     STATS.forEach(s => {
-      const base = state[s.k], v = finalVal(s.k), cap = MAX, t = tierIdx(v), hasBonus = s.k === bonus;
-      $("v-" + s.k).innerHTML = hasBonus ? `${v}<small>${base}+1</small>` : `${v}`;
+      const base = state[s.k], v = finalVal(s.k), t = tierIdx(v);
+      const cap = finalCapFor(s.k);        // кап ИТОГОВОГО значения (8 на 1 уровне)
+      const poolCap = capFor(s.k);         // кап свободных очков (7 на 1 уровне)
+      const hasRace = s.k === bonus;
+      const hasSchool = s.k === schoolB;
+      const hasBonus = hasRace || hasSchool;
+      const parts = [];
+      if (hasRace) parts.push("+1 раса");
+      if (hasSchool) parts.push("+1 школа");
+      $("v-" + s.k).innerHTML = hasBonus
+        ? `${v}<small>${base}${parts.length ? " " + parts.join(" ") : ""}</small>`
+        : `${v}`;
       const row = $("v-" + s.k).closest(".stat");
       row.dataset.tier = TIERS[t].id;
       const badge = row.querySelector("[data-badge]");
       badge.className = "badge " + TIERS[t].id;
       badge.textContent = TIERS[t].label;
       row.querySelector("[data-passive]").textContent = s.p[t];
-      row.querySelector("[data-race]").hidden = s.k !== bonus;
+      const raceTag = row.querySelector("[data-race]");
+      if (raceTag) {
+        raceTag.hidden = !hasRace;
+        raceTag.textContent = "+1 бонус расы";
+      }
+      let schoolTag = row.querySelector("[data-school]");
+      if (!schoolTag) {
+        schoolTag = document.createElement("span");
+        schoolTag.className = "stat-race";
+        schoolTag.setAttribute("data-school", "");
+        row.querySelector(".stat-head").appendChild(schoolTag);
+      }
+      schoolTag.hidden = !hasSchool;
+      schoolTag.textContent = "+1 бонус школы";
       row.querySelectorAll(".pip").forEach((p, i) => {
-        p.classList.toggle("on", i < v);
-        p.classList.toggle("bonus", hasBonus && i === v - 1);
+        const pipValue = i + 1;                 // номер точки: 1..10
+        const isOn = pipValue <= v;
+        // Точки выше капа уровня недоступны (на 1 уровне это 9 и 10)
+        const isLocked = pipValue > cap;
+        p.classList.toggle("on", isOn);
+        p.classList.toggle("locked", isLocked && !isOn);
+        // Последняя точка — та, что закрыта бонусом расы/школы
+        p.classList.toggle("bonus", hasBonus && isOn && pipValue === v);
         if (p.classList.contains("race")) p.classList.toggle("open", hasBonus);
       });
       row.querySelector('[data-d="-1"]').disabled = base <= MIN;
-      row.querySelector('[data-d="1"]').disabled = base >= cap || left <= 0;
-      $("v-" + s.k).setAttribute("aria-label", `${s.name}: ${v}${hasBonus ? ` (${base} + 1 бонус расы)` : ""}, ступень ${TIERS[t].label}`);
+      // «+» блокируется, если свободные очки упёрлись в пул-кап (7)
+      // ИЛИ итог с бонусами достиг капа итогового значения (8)
+      row.querySelector('[data-d="1"]').disabled =
+        base >= poolCap || finalVal(s.k) >= cap || left <= 0;
+      $("v-" + s.k).setAttribute("aria-label",
+        `${s.name}: ${v}${parts.length ? ` (${base} ${parts.join(" ")})` : ""}, ступень ${TIERS[t].label}`);
     });
     $("hp").textContent = finalVal("E") * 3 + finalVal("S");
     $("dodge").textContent = dodgeBase() + finalVal("A");
@@ -2050,6 +2327,10 @@ const TIERS = [
       el.textContent = `${ta.value.length} / ${ta.maxLength}`;
     });
     $("out").value = buildDiscord();
+
+    // Состояние, зависящее от режима (песочница / игрок / Мастер)
+    renderTarot();
+    renderConfirmZone();
   }
 
   $("page-2").addEventListener("input", render);
@@ -2077,14 +2358,26 @@ const TIERS = [
   if (location.hash === "#page-2") showTab($("tab-2"));
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
-  /* Иконка школы в селекте: маленькая SVG (24px), один цвет + один символ.
+  /* Иконка школы в селекте: крупный SVG (40px), один цвет + один символ.
      Приоритет: SCHOOL_ICONS[id] -> эмблема -> thumb. Большой art не используется. */
+  /** Тёмный ли цвет школы (нужно осветлить иконку на тёмном бейдже). */
+  function isDarkSchoolColor(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+    if (!m) return false;
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    // относительная яркость (sRGB, упрощённо)
+    const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return lum < 0.22;                 // #8b0000 ≈ 0.09, #7a1f1f ≈ 0.12, #ff6b35 ≈ 0.48
+  }
+
   function schoolIconMarkup(data, size) {
     if (!data) return "";
+    const darkCls = isDarkSchoolColor(data.color) ? " tone-dark" : "";
 
     // 1. Компактная SVG-иконка из school-icons.js
     if (typeof SCHOOL_ICONS !== "undefined" && data.id && SCHOOL_ICONS[data.id]) {
-      return `<img class="school-icon-badge" src="${SCHOOL_ICONS[data.id]}" ` +
+      return `<img class="school-icon-badge${darkCls}" src="${SCHOOL_ICONS[data.id]}" ` +
              `alt="" width="${size}" height="${size}" />`;
     }
 
@@ -2110,11 +2403,27 @@ const TIERS = [
 
     if (idx === "" || !data) { holder.innerHTML = ""; holder.hidden = true; return; }
 
-    holder.innerHTML = schoolIconMarkup(data, 24);
+    holder.innerHTML = schoolIconMarkup(data, 40);
     holder.hidden = false;
   }
   $("school").addEventListener("change", updateSchoolIcon);
   updateSchoolIcon();
+
+  /* Смена школы А: пересобираем опции её бонуса и перерисовываем */
+  $("school").addEventListener("change", () => {
+    syncSchoolBonusOptions();
+    clampStats();
+    render();
+  });
+  /* Смена бонуса Школы А: защита от стака с бонусом расы */
+  $("school-bonus").addEventListener("change", e => {
+    if (!validateSchoolBonus(e.target.value)) {
+      e.target.value = "";
+      return;
+    }
+    clampStats();
+    render();
+  });
 
   /* Иконка школы Б — та же логика */
   function updateSchoolIconB() {
@@ -2125,7 +2434,7 @@ const TIERS = [
 
     if (idx === "" || !data) { holder.innerHTML = ""; holder.hidden = true; return; }
 
-    holder.innerHTML = schoolIconMarkup(data, 24);
+    holder.innerHTML = schoolIconMarkup(data, 40);
     holder.hidden = false;
   }
   $("school-b").addEventListener("change", updateSchoolIconB);
@@ -2189,8 +2498,8 @@ $("lvl-inc").addEventListener("click", () => {
     CharactersAuth.toast(`Уровень повышен до ${newLevel}! Игрок должен выбрать бонус стата.`);
   }
 });
-  $("race").addEventListener("change", () => { syncBonusOptions(); clampStats(); render(); });
-  $("race-bonus").addEventListener("change", () => { clampStats(); render(); });
+  $("race").addEventListener("change", () => { syncBonusOptions(); syncSchoolBonusOptions(); clampStats(); render(); });
+  $("race-bonus").addEventListener("change", () => { syncSchoolBonusOptions(); clampStats(); render(); });
   let portraitUrl = null;
   function setPortrait(url) {
     if (portraitUrl) URL.revokeObjectURL(portraitUrl);
@@ -2314,7 +2623,11 @@ $("v-level").textContent = 1;
     if (!obj) return;
     STATS.forEach(s => {
       const v = parseInt(obj[s.k], 10);
-      if (!isNaN(v)) state[s.k] = Math.max(MIN, Math.min(SCALE, v));
+      if (!isNaN(v)) {
+        // state — только очки из пула, поэтому ограничиваем капом пула (7 на 1 уровне).
+        // Бонусы расы/школы добавляются отдельно и не могут увести итог выше 8.
+        state[s.k] = Math.max(MIN, Math.min(capFor(s.k), v));
+      }
     });
     clampStats();
     render();
@@ -2331,6 +2644,18 @@ $("v-level").textContent = 1;
   window.__renderCard = () => { renderCard(); };
   window.__render = () => { render(); };
   window.__setPortrait = (url) => { setPortrait(url); };
+  /* Флаг «анкета подтверждена» — читается/пишется из characters-auth.js */
+  window.__getConfirmed = () => confirmed;
+  window.__setConfirmed = (v) => { confirmed = !!v; render(); };
+  /* Восстановление вытянутой карты Таро из записи персонажа */
+  window.__setSign = (v) => {
+    sign = (v === null || v === undefined || isNaN(+v)) ? null : +v;
+    $("tarot-select").value = sign === null ? "" : String(sign);
+  };
+  /* Сброс флага при выходе/смене персонажа — из characters-session.js */
+  window.__resetConfirmed = () => { confirmed = false; render(); };
+  /* Перерисовать режимные блоки (Таро, зона подтверждения) без полного render() */
+  window.__renderModeUI = () => { renderTarot(); renderConfirmZone(); };
 </script>
 <script src="characters-store.js"></script>
 <script src="characters-auth.js"></script>

@@ -38,6 +38,8 @@
     document.body.classList.add(mode + "-mode");
     // панель входа (вместе с маскотом) живёт только в песочнице
     $("gate").hidden = mode !== "sandbox";
+    // Перерисовать зависящие от режима блоки (Таро, зона подтверждения)
+    if (typeof window.__renderModeUI === "function") window.__renderModeUI();
   }
 
   /** Игрок вошёл — анкета с его персонажем, вход скрыт. */
@@ -80,6 +82,8 @@
     setSessionBarVisible(false);
     document.body.classList.remove("is-gm");
     setCurrent(null);
+    // песочница всегда «не подтверждена»
+    if (typeof window.__resetConfirmed === "function") window.__resetConfirmed();
   }
 
   /* ---------- панель Мастера ---------- */
@@ -116,6 +120,47 @@
     if (typeof window.__setLevel === "function") window.__setLevel(1);
   }
 
+  /* ---------- маскот панели входа ---------- */
+
+  /**
+   * Ставит маскота ровно над полем ASH-0000.
+   * Смещение считаем в JS, потому что оно зависит от ширины кнопки «Войти»
+   * и от того, поместились ли поле и заголовок в одну строку. Результат кладём
+   * в CSS-переменную --mascot-shift (расстояние от правого края карточки).
+   */
+  function positionMascot() {
+    const gate = $("gate");
+    const mascot = $("gate-mascot");
+    const card = document.querySelector(".gate-card");
+    const input = document.querySelector(".gate-input");
+    if (!gate || !mascot || !card || !input) return;
+    if (getComputedStyle(mascot).display === "none") return;
+
+    const cardRect = card.getBoundingClientRect();
+    const inputRect = input.getBoundingClientRect();
+
+    // Поле ввода ушло на вторую строку — ставить маскота над ним нельзя:
+    // он окажется над заголовком. Держим его у правого края карточки,
+    // справа от текста заголовка (отступ 62px + половина ширины фигуры).
+    const inputWrapped = inputRect.top > cardRect.top + cardRect.height / 2;
+    if (inputWrapped) {
+      const size = parseFloat(getComputedStyle(mascot).height) || 0;
+      const artW = size * 425 / 341;            // ширина видимой фигуры
+      card.style.setProperty("--mascot-shift", (62 + artW / 2).toFixed(1) + "px");
+      return;
+    }
+
+    const inputCenter = inputRect.left + inputRect.width / 2;
+
+    // translateX(50%) центрирует БОКС картинки, а не видимую фигуру:
+    // в PNG фигура занимает x 15…440 из 452, т.е. её центр смещён от центра
+    // бокса. Компенсируем, иначе фигура уезжает влево/вправо от поля.
+    const mascotW = mascot.getBoundingClientRect().width;
+    const artCenterFromBoxCenter = mascotW * ((15 + 440) / 2 / 452 - 0.5);
+    const shift = cardRect.right - inputCenter + artCenterFromBoxCenter;
+    card.style.setProperty("--mascot-shift", shift.toFixed(1) + "px");
+  }
+
   /* ---------- инициализация ---------- */
 
   async function init() {
@@ -127,6 +172,9 @@
       if (mascot.complete && mascot.naturalWidth === 0) dropMascot();
       mascot.addEventListener("error", dropMascot);
     }
+    positionMascot();
+    window.addEventListener("resize", positionMascot);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionMascot);
 
     $("gate-form").addEventListener("submit", async e => {
       e.preventDefault();

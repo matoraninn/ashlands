@@ -403,13 +403,14 @@
   .status-tag.status-rage      { --status-c: #2dd4bf; }
   .status-tag.status-ecstasy   { --status-c: #b91c1c; }
 
-  /* Общий вид бейджа для всех статусов (кроме «кровотечения» — у него свой блок ниже) */
+  /* Общий вид бейджа для всех статусов (кроме «кровотечения» — у него свой блок ниже).
+     Подложка и рамка берутся в тон статуса через --status-c. */
   .status-tag[class*="status-"] {
     display: inline-block; padding: 1px 5px; border-radius: 3px;
     font-size: 12px; font-weight: 700; line-height: 1.45;
     color: var(--status-c, #e8655a);
-    border: 1px solid var(--status-c, #6b2a22);
-    background: #2a1411;
+    border: 1px solid color-mix(in srgb, var(--status-c, #c4473a) 40%, transparent);
+    background: color-mix(in srgb, var(--status-c, #c4473a) 15%, transparent);
     text-decoration: none; cursor: pointer;
     transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
   }
@@ -417,7 +418,7 @@
   .status-tag[class*="status-"]:focus-visible {
     color: var(--status-c, #ff9d92);
     border-color: var(--status-c, #a3402f);
-    background: #3d1b16;
+    background: color-mix(in srgb, var(--status-c, #c4473a) 26%, transparent);
     box-shadow: 0 0 10px color-mix(in srgb, var(--status-c, #c4473a) 55%, transparent);
     outline: none;
   }
@@ -702,7 +703,7 @@
         <ol class="rb-steps">
           <li><span class="step-title">Личность</span><span class="step-text">Имя, портрет, стартовый уровень 1.</span></li>
           <li><span class="step-title">Раса</span><span class="step-text">Определяет анатомическую черту и список статов для расового бонуса +1.</span></li>
-          <li><span class="step-title">S.P.E.C.I.A.L.</span><span class="step-text">Распределите 21 очко пула по семи характеристикам (база 1, максимум 7).</span></li>
+          <li><span class="step-title">S.P.E.C.I.A.L.</span><span class="step-text">Распределите 22 очка пула по семи характеристикам (база 1, вручную до 7; 8 — с бонусом расы или школы).</span></li>
           <li><span class="step-title">Школа Мастерства</span><span class="step-text">Выберите школу из <a class="inline" href="./schools.html">Кодекса</a>.</span></li>
           <li><span class="step-title">Знак рождения</span><span class="step-text">Вытяните карту Старшего Аркана — один раз и навсегда.</span></li>
         </ol>
@@ -777,7 +778,7 @@
           <div class="lvl-row lvl-head" role="row"><span role="columnheader">Уровень</span><span role="columnheader">Бонус к характеристикам</span><span role="columnheader">Развитие Мастерств и награды</span></div>
           <div class="lvl-row" role="row">
             <div class="lvl-num" role="rowheader"><span class="lvl-n">1</span><span class="lvl-tag">Старт</span></div>
-            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt"><strong>21</strong> очко пула + бонусы Расы + +1 к одному из двух статов Школы А <em>(выбирает Игрок в Анкете)</em></span></div>
+            <div class="lvl-stat" role="cell"><span class="lvl-cap">Характеристики</span><span class="lvl-txt"><strong>22</strong> очка пула + бонусы Расы и Школы А</span></div>
             <div class="lvl-dev" role="cell"><span class="lvl-cap">Развитие</span><span class="lvl-txt">Выбор Знака Судьбы (Аркан Таро) + <b>Школа А</b> — Ранг 1: пассивная способность</span></div>
           </div>
           <div class="lvl-row" role="row">
@@ -839,14 +840,15 @@
         <p class="chapter-lead">Семь характеристик: Сила, Восприятие, Выносливость, Харизма, Интеллект, Ловкость, Удача.</p>
 
         <h3 id="special-pool">Распределение пула очков <a class="anchor" href="#special-pool" aria-label="Ссылка на раздел">§</a></h3>
-        <div class="formula" aria-label="7 база плюс 21 пул плюс 1 раса равно 29">
-          <span>7 база</span><span class="op">+</span><span>21 пул</span><span class="op">+</span><span>1 раса</span><span class="op">=</span><span class="res">29</span>
+        <div class="formula" aria-label="7 база плюс 22 пула плюс 1 раса плюс 1 школа равно 31">
+          <span>7 база</span><span class="op">+</span><span>22 пула</span><span class="op">+</span><span>1 раса</span><span class="op">+</span><span>1 школа</span><span class="op">=</span><span class="res">31</span>
         </div>
         <ul class="rb-list">
           <li>Каждая характеристика начинается со значения <strong>1</strong>.</li>
-          <li>Пул — <strong>21 очко</strong>; вручную характеристику можно поднять до <strong>7</strong>.</li>
-          <li>Значение <strong>8</strong> при создании доступно только через расовый бонус +1.</li>
-          <li>Значения <strong>9–10</strong> — эндгейм, недоступны при создании.</li>
+          <li>Пул — <strong>22 очка</strong>; вручную характеристику можно поднять до <strong>7</strong> (Ранг 2 Мастер).</li>
+          <li>Бонусы расы и школы А дают <strong>+1</strong> каждый, но <strong>не могут быть вложены в один и тот же стат</strong>.</li>
+          <li>Итоговое значение стата при создании: максимум <strong>8</strong> (7 из пула + 1 бонус).</li>
+          <li>Значения <strong>9–10</strong> (Ранг 3 Легенда) открываются со 2 уровня.</li>
         </ul>
         <div class="callout blood">
           <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Важно</div>
@@ -981,8 +983,8 @@
 
         <h3 id="combat-armor">Броня и защита <a class="anchor" href="#combat-armor" aria-label="Ссылка на раздел">§</a></h3>
         <div class="card-grid three">
-          <div class="rb-card"><div class="rb-card-kicker">Physical DR</div><div class="rb-card-title">Броня · P.DR</div><p>Поглощает физический урон (мечи, пули, когти). Диапазон <strong>0–5</strong>, зависит от доспеха.</p></div>
-          <div class="rb-card"><div class="rb-card-kicker">Magical DR</div><div class="rb-card-title">Сопротивление · M.DR</div><p>Поглощает магию, стихии и реликтовый урон. Диапазон <strong>0–5</strong>, зависит от экипировки.</p></div>
+          <div class="rb-card"><div class="rb-card-kicker">Physical DR</div><div class="rb-card-title">Броня · P.DR</div><p>Поглощает физический урон. Диапазон <strong>0–15</strong>, настраивается Мастером.</p></div>
+          <div class="rb-card"><div class="rb-card-kicker">Magical DR</div><div class="rb-card-title">Сопротивление · M.DR</div><p>Поглощает магию, стихии и реликтовый урон. Диапазон <strong>0–15</strong>, настраивается Мастером.</p></div>
           <div class="rb-card gold"><div class="rb-card-kicker">True DR</div><div class="rb-card-title">Стойкость</div><p>Врождённый срез <em>любого</em> входящего урона: <strong>0 / 1 / 2</strong> по рангу Выносливости.</p></div>
         </div>
         <div class="formula" aria-label="Урон минус DR минус True DR равно итоговый урон">
