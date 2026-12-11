@@ -10,9 +10,9 @@ const SCHOOLS_DATA = [
     status: 'ready',
     quote: 'Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.',
     ranks: [
-      { level: 1, type: 'Пассивно', name: 'Кровавая метка', icon: '<img src="./img/schools/icons/blood-r1.png" alt="Кровавая метка" class="rank-icon" />', desc: '1 раз в раунд при нанесении урона — накладываешь на цель стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = <span class="formula">Ранг [C]</span>.' },
-      { level: 2, type: '2 AP, 1/раунд', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя (<span class="formula">урон оружия + хил 1d6 + Ранг [C]</span> (<span class="formula">2d6 + Ранг [C]</span> если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>)). Можно как реакцию при атаке врага в ближнем бою (если не использовал в свой ход).' },
-      { level: 3, type: '3 AP, 1/бой', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C])</span>, теряют статус. Хил 100% от суммы.' },
+      { level: 1, type: 'Пассивно', name: 'Кровавая метка', icon: '<img src="./img/schools/icons/blood-r1.png" alt="Кровавая метка" class="rank-icon" />', desc: 'При нанесении урона атакой или активной способностью (включая AoE и сплеш-урон от пассивок) — накладываешь на цель стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = <span class="formula">Ранг [C]</span>. Максимум 3 стака на каждую цель.' },
+      { level: 2, type: '2 AP, 1/раунд', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Урон атаки + хил <span class="formula">1d6 + Ранг [E]</span>. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> — хил удваивается (<span class="formula">2d6 + Ранг [E]</span>). Можно как реакцию при атаке врага в ближнем бою (если не использовал в свой ход).' },
+      { level: 3, type: '3 AP, 1/бой, радиус 3 гекса', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C] + Ранг [E])</span>, теряют статус. Хил 100% от суммы урона.' },
     ],
   },
   {
@@ -29,8 +29,8 @@ const SCHOOLS_DATA = [
       {
         level: 1,
         type: 'Пассивно',
-        name: 'Жертвенный огонь',
-        icon: '<img src="./img/schools/icons/flame-r1.png" alt="Жертвенный огонь" class="rank-icon" />',
+        name: 'Самосожжение',
+        icon: '<img src="./img/schools/icons/flame-r1.png" alt="Самосожжение" class="rank-icon" />',
         desc: 'В начале боя ты <b>зажигаешься</b>: получаешь стаки <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a> на себя = <span class="formula">Ранг [L]</span>.<br />Каждый раз, накладывая <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожог]</a> на цель, ты получаешь столько же стаков <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a> на себя (до максимума = <span class="formula">Ранг [L]</span>).<br /><br />Пока на тебе горит хотя бы 1 стак <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a>, ты получаешь:<br />• чистый урон по себе = стакам;<br />• +огненный урон к атакам = стакам;<br />• все атаки игнорируют ЛЮБОЕ DR цели = стакам;<br />• порог критического удара снижен на 1 за каждый стак.'
       },
       {
@@ -38,14 +38,14 @@ const SCHOOLS_DATA = [
         type: '2 AP, 1/раунд',
         name: 'Возгорание',
         icon: '<img src="./img/schools/icons/flame-r2.png" alt="Возгорание" class="rank-icon" />',
-        desc: 'Атака любым оружием (ближний/дальний бой, магия) + <span class="formula">1d6 + Ранг [L]</span>. При попадании и нанесении хотя бы 1 урона накладывает на цель стаки <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a> = <span class="formula">Ранг [L]</span>.'
+        desc: 'Атака любым оружием. Урон атаки + <span class="formula">1d6 + Ранг [L]</span>. При попадании и нанесении хотя бы 1 урона накладывает на цель стаки <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a> = <span class="formula">Ранг [L]</span>. Если атака оказывается критической, урон возрастает не в 2, а в 3 раза, а цель получает 1 стак <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумия]</a>.'
       },
       {
         level: 3,
-        type: '3 AP, 1/бой',
+        type: '3 AP, 1/бой, радиус 2 гекса',
         name: 'Катаклизм',
         icon: '<img src="./img/schools/icons/flame-r3.png" alt="Катаклизм" class="rank-icon" />',
-        desc: 'Сбрасываешь все стаки <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a>. Все в радиусе 2 гекса (враги, союзники, ты) получают чистый огненный урон = <span class="formula">стаки × (3 + Ранг [L])</span>. Кастер получает ПОЛОВИНУ этого урона (округление вниз), союзники и враги — полный. Все враги в радиусе получают <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумие]</a> = <span class="formula">Ранг [L]</span> стаков (макс 3). После сброса на тебе 0 стаков.'
+        desc: 'Ты сбрасываешь все стаки <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожога]</a> с себя. Все существа в радиусе 2 гексов получают магический огненный урон = <span class="formula">текущие стаки [Ожога] × (4 + Ранг [L])</span>. Ты получаешь 25% от этого урона (округление вниз) в виде чистого урона по себе, остальные получают 100%. Все враги в радиусе получают статус <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумие]</a> = <span class="formula">Ранг [E]</span> стаков.'
       }
     ]
   },
@@ -65,21 +65,21 @@ const SCHOOLS_DATA = [
         type: 'Пассивно',
         name: 'Вечный голод',
         icon: '<img src="./img/schools/icons/carnivore-r1.png" alt="Вечный голод" class="rank-icon" />',
-        desc: 'Полный иммунитет к <a class="status-tag status-poison" href="statuses.html#status-poison">[Яд]</a>. Когда любое существо умирает на соседнем гексе: восстанавливаешь <span class="formula">Ранг [A] + 1d6</span> HP и получаешь 1 стак <a class="status-tag status-rage" href="statuses.html#status-rage">[Раж]</a>.'
+        desc: 'Полный иммунитет к <a class="status-tag status-poison" href="statuses.html#status-poison">[Яд]</a>. Когда любое существо умирает на соседнем гексе: восстанавливаешь <span class="formula">2×Ранг [E] + 1d6</span> HP и получаешь 1 стак <a class="status-tag status-rage" href="statuses.html#status-rage">[Раж]</a>.'
       },
       {
         level: 2,
-        type: '2 AP, 1/раунд',
+        type: '2 AP, 1/раунд, радиус 3 гекса',
         name: 'Натиск',
         icon: '<img src="./img/schools/icons/carnivore-r2.png" alt="Натиск" class="rank-icon" />',
-        desc: 'Прыжок на расстояние до <span class="formula">Ранг [E]</span> гексов и атака оружием ближнего боя (<span class="formula">урон оружия + Ранг [A]</span>). Если HP цели ≤ 50%, кости урона оружия умножаются на <span class="formula">Ранг [A]</span> (например, <span class="formula">1d8 → 1d8 * Ранг [A]</span>).'
+        desc: 'Прыжок на расстояние до 3 гексов и атака оружием ближнего боя. Если HP цели ≤ 50%, кости урона атаки умножаются на <span class="formula">Ранг [A]</span> (например, <span class="formula">1d8 + A → (1d8 + A) × Ранг [A]</span>).'
       },
       {
         level: 3,
         type: '3 AP, 1/бой',
         name: 'Казнь',
         icon: '<img src="./img/schools/icons/carnivore-r3.png" alt="Казнь" class="rank-icon" />',
-        desc: 'Атака оружием ближнего боя. Наносит цели урон <span class="formula">урон оружия × 2 + 1d8</span> (игнорирует P.DR). Если HP цели ≤ 50%, урон увеличивается до <span class="formula">урона оружия × 2 + (1d8 × Ранг [A])</span>. Если цель умирает: получаешь <a class="status-tag status-ecstasy" href="statuses.html#status-ecstasy">[Экстаз]</a> на <span class="formula">1 × Ранг [E]</span> хода, а пассивка «Вечный голод» срабатывает 3 раза. Если цель выживает: получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a>.'
+        desc: 'Атака оружием ближнего боя. Наносит цели урон атаки <span class="formula">× 2 + 1d8</span> (игнорирует P.DR). Если HP цели ≤ 50%, урон увеличивается до <span class="formula">урона оружия × 2 + (1d8 × Ранг [A])</span>. Если цель умирает: получаешь <a class="status-tag status-ecstasy" href="statuses.html#status-ecstasy">[Экстаз]</a> на <span class="formula">1 × Ранг [E]</span> хода, а пассивка «Вечный голод» срабатывает 3 раза. Если цель выживает: получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a>.'
       }
     ]
   },
@@ -98,21 +98,21 @@ const SCHOOLS_DATA = [
         type: 'Пассивно',
         name: 'Мясорубка',
         icon: '<img src="./img/schools/icons/carnage-r1.png" alt="Мясорубка" class="rank-icon" />',
-        desc: 'Твои атаки ближнего боя бьют конусом (цель + 2 соседних гекса). Основная цель получает полный урон Базовой Атаки. Два соседних врага получают 50% от урона по основной цели (округление вниз) + <span class="formula">Ранг [A]</span>. Пассивка НЕ срабатывает на реакции и специальные приёмы — только на Базовую Атаку.'
+        desc: 'Атаки ближнего боя бьют конусом (цель + 2 соседних гекса). Основная цель получает полный урон атаки. Соседи получают урон = <span class="formula">Ранг [S] + 1</span>. Этот сплеш-урон игнорирует P.DR и True DR цели. Только на базовую атаку, не на реакции и спецприёмы.'
       },
       {
         level: 2,
         type: '2 AP, 1/раунд',
-        name: 'Вихрь',
-        icon: '<img src="./img/schools/icons/carnage-r2.png" alt="Вихрь" class="rank-icon" />',
-        desc: 'Атака по всем врагам на соседних гексах (до 6 целей). Урон: <span class="formula">урон оружия + Ранг [S]</span>. Пассивка «Мясорубка» НЕ срабатывает на эту атаку.'
+        name: 'Дикая Ярость',
+        icon: '<img src="./img/schools/icons/carnage-r2.png" alt="Дикая Ярость" class="rank-icon" />',
+        desc: 'Входишь в состояние берсерка на <span class="formula">Ранг [A]</span> ходов. Получаешь +2 к урону и −2 к увороту (статус <a class="status-tag status-frenzy" href="statuses.html#status-frenzy">[Неистовство]</a>).'
       },
       {
         level: 3,
-        type: '3 AP, 1/бой',
-        name: 'Кровавая бойня',
-        icon: '<img src="./img/schools/icons/carnage-r3.png" alt="Кровавая бойня" class="rank-icon" />',
-        desc: '<span class="formula">Урон оружия + Ранг [S]</span>, применённый <span class="formula">Ранг [A]</span> раз к одной цели или распределённый между несколькими врагами в радиусе 2 гексов.'
+        type: '3 AP, 1/бой, радиус 1 гекс',
+        name: 'Вихрь',
+        icon: '<img src="./img/schools/icons/carnage-r3.png" alt="Вихрь" class="rank-icon" />',
+        desc: 'Ты наносишь <span class="formula">1 × Ранг [A]</span> ударов по всем врагам в радиусе 1 гекса (до 6 целей). Урон по каждой цели = <span class="formula">(урон базовой атаки)/2 + Ранг [S]</span>. Все пораженные цели получают статус <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> (−2 к увороту на 1 раунд, макс. 3 стака).'
       }
     ]
   },
@@ -192,6 +192,28 @@ const SCHOOLS_DATA = [
     emblem: 'deadeye',
     status: 'wip',
     quote: 'Один вдох. Один выстрел. Больше не потребуется.',
+    ranks: [],
+  },
+  {
+    id: 'duelist',
+    name: 'Duelist Mastery',
+    en: 'MELEE · AGILE · PARRY',
+    stats: ['C', 'A'],
+    color: '#1E7882',
+    emblem: 'duelist',
+    status: 'wip',
+    quote: 'Клинок не побеждает — побеждает тот, кто знает, когда его опустить.',
+    ranks: [],
+  },
+  {
+    id: 'beast',
+    name: 'Beast Mastery',
+    en: 'SUMMON · TRACKER · SYNERGY',
+    stats: ['P', 'C'],
+    color: '#2E6B56',
+    emblem: 'beast',
+    status: 'wip',
+    quote: 'Зверь не служит — он идёт рядом. Пока ты идёшь туда же.',
     ranks: [],
   },
 ];
