@@ -426,7 +426,8 @@
     document.title = `${s.name} — Хроники Пепельных Земель`;
     document.getElementById("s-name").textContent = s.name;
     document.getElementById("s-en").textContent = s.en;
-    document.getElementById("s-en2").textContent = s.en;
+    // Под артом — русские теги (если заданы), под заголовком остаются английские
+    document.getElementById("s-en2").textContent = s.enRu || s.en;
     document.documentElement.style.setProperty("--school", s.color);
     const artWrap = document.getElementById("s-art-wrap");
     if (s.art) {

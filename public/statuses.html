@@ -129,7 +129,8 @@
   .legend-item .txt { display: block; font-size: 12.5px; color: var(--ash); }
   .legend-item.debuff { --accent: var(--danger); }
   .legend-item.buff { --accent: var(--gold); }
-  .legend-item.state { --accent: var(--violet-hi); }
+  /* [Гибриды] — оранжевый: одновременно усиливает и ослабляет */
+  .legend-item.state { --accent: #f08a24; }
 
   /* СЕТКА СТАТУСОВ */
   .statuses-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
@@ -151,7 +152,8 @@
   .status-card:target { box-shadow: 0 0 0 1px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent); }
   .status-card.debuff { --accent: var(--danger); }
   .status-card.buff { --accent: var(--gold); }
-  .status-card.state { --accent: var(--violet-hi); }
+  /* [Гибриды] — оранжевый акцент (наследуется карточками с классом .state) */
+  .status-card.state { --accent: #f08a24; }
   /* [Ожог] — оранжевый акцент; правило идёт после .debuff, чтобы перебить его по порядку */
   .status-card#status-burn { --accent: #ff6b35; }
   /* [Оглушение] — золотистый: звёзды/головокружение */
@@ -160,6 +162,8 @@
   .status-card#status-knockdown { --accent: #a5532c; }
   /* [Травма] — костяной: перелом */
   .status-card#status-injury { --accent: #ddd3c2; }
+  /* [Увечье] — приглушённый багрово-ржавый: искалеченная конечность */
+  .status-card#status-cripple { --accent: #b0654a; }
   /* [Страх] — бледно-ржавый: крик/паника */
   .status-card#status-fear { --accent: #7b6cd9; }
   /* [Смятение] — пепельно-серый: помехи/статика */
@@ -305,7 +309,8 @@
   }
   .cat-tab.tab-debuff { --accent: var(--danger); }
   .cat-tab.tab-buff   { --accent: var(--gold); }
-  .cat-tab.tab-state  { --accent: var(--violet-hi); }
+  /* [Гибриды] — оранжевый */
+  .cat-tab.tab-state  { --accent: #f08a24; }
 
   /* ===== ПАГИНАЦИЯ ===== */
   .cat-pager {
@@ -380,14 +385,14 @@
 
   <header>
     <h1>Каталог Статусов</h1>
-    <div class="subtitle">Баффы · Дебаффы · Состояния</div>
+    <div class="subtitle">Баффы · Дебаффы · Гибриды</div>
     <div class="divider"></div>
   </header>
 
   <!-- ===== ВВЕДЕНИЕ ===== -->
   <section class="panel" aria-labelledby="h-intro">
     <h2 id="h-intro">Введение</h2>
-    <p class="statuses-lead">Статусы — временные эффекты, которые накладываются на персонажей и существ в ходе боя. Они делятся на <strong>баффы</strong> (усиливают носителя), <strong>дебаффы</strong> (ослабляют или наносят урон) и <strong>состояния</strong> (нейтральные или контекстные метки). Каждая карточка описывает источник статуса, механику работы, способ снятия и известные синергии.</p>
+    <p class="statuses-lead">Статусы — временные эффекты, которые накладываются на персонажей и существ в ходе боя. Они делятся на <strong>баффы</strong> (усиливают носителя), <strong>дебаффы</strong> (ослабляют или наносят урон) и <strong>гибриды</strong> (сочетают бафф и дебафф одновременно). Каждая карточка описывает источник статуса, механику работы, способ снятия и известные синергии.</p>
   </section>
 
   <!-- ===== ЛЕГЕНДА ===== -->
@@ -411,8 +416,8 @@
       <div class="legend-item state">
         <span class="dot" aria-hidden="true"></span>
         <div>
-          <span class="lbl">⚪ Состояние</span>
-          <span class="txt">Нейтральная или контекстная метка без прямого урона.</span>
+          <span class="lbl">🟠 Гибрид</span>
+          <span class="txt">Сочетает бафф и дебафф одновременно (усиливает и ослабляет носителя).</span>
         </div>
       </div>
     </div>
@@ -433,7 +438,7 @@
       </button>
       <button class="cat-tab tab-state" role="tab" id="tab-state" data-type="state"
               aria-controls="statuses-grid" aria-selected="false">
-        ⚪ Состояния <span class="cnt" id="cnt-state">0</span>
+        🟠 Гибриды <span class="cnt" id="cnt-state">0</span>
       </button>
     </div>
 
@@ -462,10 +467,6 @@
 
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Колюще-режущее оружие (напр. «Зубчатый тесак»), приёмы ближнего боя, умения школ (Blood Mastery и др.).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Накладывает стаки (максимум до 3 стаков на одну цель).<br />
@@ -481,10 +482,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Автоматическое затухание: по 1 стаку в начале хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -507,10 +504,6 @@
 
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Огненное оружие, приёмы ближнего и дальнего боя, умения школ.</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Накладывает стаки (максимум до 3 стаков на одну цель).<br />В КОНЦЕ каждого своего хода цель получает чистый урон, равный текущему числу стаков, после чего автоматически теряет 1 стак (3 → 2 → 1 → 0).</p>
@@ -525,10 +518,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Автоматическое затухание: по 1 стаку в конце хода цели сразу после нанесения урона. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -551,10 +540,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Умения школ (Flame Mastery · Ранг 3).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Накладывает стаки (максимум 3 стака на одну цель).<br />
@@ -564,10 +549,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Автоматическое: по 1 стаку в конце хода цели.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Карта Таро «Иерофант» (V).</dd>
           </div>
         </dl>
       </article>
@@ -594,10 +575,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>VATS-удар по ногам (порог = Выносливость цели).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Цель лежит на земле. Подъём требует 2 AP.<br />
@@ -607,10 +584,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Подъём за 2 AP; анатомическая черта «Второе дыхание».</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -635,10 +608,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Способности школ (например, Storm Mastery).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">1 стак = полный пропуск хода целью. Максимум 3 стака.<br />
@@ -648,10 +617,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Естественное спадание; анатомическая черта «Второе дыхание».</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -673,22 +638,45 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>VATS-удар по рукам (порог = Выносливость цели).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
-              <p class="status-effect">−4 к броскам атаки на 1 раунд.</p>
+              <p class="status-effect">−4 к броскам атаки (попаданию по цели). Максимум 3 стака. Стаки не складываются по силе эффекта, только по длительности: 1 стак = 1 раунд действия эффекта. VATS-удар по рукам накладывает 1 стак.</p>
             </dd>
           </div>
           <div class="status-row">
             <dt>Снятие</dt>
-            <dd>Естественное спадание в конце раунда.</dd>
+            <dd>Естественное спадание: −1 стак в конце раунда цели.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- УВЕЧЬЕ -->
+      <article class="status-card debuff" id="status-cripple" aria-labelledby="h-cripple">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12 C20 8, 26 6, 30 9 C34 12, 33 18, 29 20 L28 30 C27 36, 24 40, 20 44 C16 48, 16 54, 20 56 C24 58, 28 54, 27 50" fill="currentColor" fill-opacity="0.18" />
+              <path d="M42 14 L48 20 M44 24 L50 30 M40 34 L46 40" stroke-opacity="0.65" />
+              <circle cx="44" cy="47" r="7" fill="currentColor" fill-opacity="0.22" />
+              <path d="M39 52 L49 42" stroke-opacity="0.8" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-cripple">[Увечье]</div>
+            <div class="status-en">Cripple</div>
+          </div>
+          <span class="status-type">🔴 Дебафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">−2 к увороту цели (по ней легче попасть). Максимум 3 стака. Стаки не складываются по силе эффекта, только по длительности: 1 стак = 1 раунд действия эффекта.</p>
+            </dd>
           </div>
           <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
+            <dt>Снятие</dt>
+            <dd>Естественное спадание: −1 стак в конце раунда цели.</dd>
           </div>
         </dl>
       </article>
@@ -713,10 +701,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Страх.</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">1 стак (не стакается). В свой ход цель обязана потратить все AP на перемещение по прямой прочь от источника страха.<br />
@@ -726,10 +710,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>При получении любого урона (от врага или союзника, минимум 1 после брони) — снимается 1 стак. Если стаков не осталось — страх полностью снят.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Карта Таро «Иерофант» (V).</dd>
           </div>
         </dl>
       </article>
@@ -754,10 +734,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Смятение.</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">1 стак (не стакается). Цель не может перемещаться. В свой ход игрок ОБЯЗАН потратить 2 AP на одну базовую атаку и бросить d6 для определения цели:</p>
@@ -768,10 +744,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>В конце хода цели (авто-спад).</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Карта Таро «Иерофант» (V).</dd>
           </div>
         </dl>
       </article>
@@ -796,10 +768,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Яд. Планируется: школа Venom, ядовитое оружие, ловушки.</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Стаки до 3. В конце хода цель получает чистый урон = количеству стаков Яда, но только если цель совершила хотя бы одно действие в этот ход (перемещение, атака, способность).<br />
@@ -815,10 +783,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Стаки спадают автоматически (−1 в конце хода). Полное снятие: антидот или конец боя.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -841,10 +805,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Источник</dt>
-            <dd>Задел на будущее. На момент альфы ни одна школа, карта или босс не накладывает Токсин. Планируется: школа Venom, газовые ловушки, ауры боссов.</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">1 стак (не стакается). Цель получает −2 ко всем броскам d20 (атака, спасброски, проверки характеристик, VATS).<br />
@@ -854,10 +814,6 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Не спадает автоматически. Снимается: антидот или конец боя.</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -883,10 +839,6 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Накладывается</dt>
-            <dd>Школа Carnivore (Ранг 1, 2, 3) — пассивка «Вечный голод».</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Стаки (макс 3) накапливаются при убийстве любого существа на соседнем гексе. Каждый стак даёт +1 к урону от любых источников.<br />
@@ -900,12 +852,8 @@
             </dd>
           </div>
           <div class="status-row">
-            <dt>Снимается</dt>
+            <dt>Снятие</dt>
             <dd>Естественное спадание (1 стак в начале хода).</dd>
-          </div>
-          <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
           </div>
         </dl>
       </article>
@@ -928,28 +876,51 @@
         </div>
         <dl class="status-rows">
           <div class="status-row">
-            <dt>Накладывается</dt>
-            <dd>Школа Carnivore, Ранг 3 «Казнь» (при убийстве цели).</dd>
-          </div>
-          <div class="status-row">
             <dt>Механика</dt>
             <dd>
               <p class="status-effect">Длительность 3 хода. Пока активен: +3 к урону от всех атак и игнорирование P.DR (физической брони) у всех атак персонажа.</p>
             </dd>
           </div>
           <div class="status-row">
-            <dt>Снимается</dt>
-            <dd>По истечении 3 ходов.</dd>
+            <dt>Снятие</dt>
+            <dd>Естественное спадание: по истечении 3 ходов.</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- НЕИСТОВСТВО -->
+      <article class="status-card state" id="status-frenzy" aria-labelledby="h-frenzy">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 12 C14 12, 20 16, 24 22 C28 28, 30 34, 30 40 C30 48, 26 54, 20 56 C16 57, 12 54, 12 50 C12 46, 16 44, 19 46" fill="currentColor" fill-opacity="0.18" />
+              <path d="M50 12 C50 12, 44 16, 40 22 C36 28, 34 34, 34 40 C34 48, 38 54, 44 56 C48 57, 52 54, 52 50 C52 46, 48 44, 45 46" fill="currentColor" fill-opacity="0.18" />
+              <path d="M24 24 L20 18 M40 24 L44 18" stroke-opacity="0.7" />
+              <circle cx="32" cy="34" r="5" fill="currentColor" fill-opacity="0.55" />
+              <path d="M26 46 L32 52 L38 46" stroke-opacity="0.8" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-frenzy">[Неистовство]</div>
+            <div class="status-en">Frenzy</div>
+          </div>
+          <span class="status-type">🟠 Гибрид</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">−2 к увороту носителя и +2 ко всему исходящему урону. Стаки = длительность: каждый стак = 1 ход действия эффекта. В конце хода носителя спадает 1 стак.</p>
+            </dd>
           </div>
           <div class="status-row">
-            <dt>Иммунитет</dt>
-            <dd>Иммунитетов нет.</dd>
+            <dt>Снятие</dt>
+            <dd>Естественное спадание: −1 стак в конце хода носителя.</dd>
           </div>
         </dl>
       </article>
   </template>
 
-  <p class="statuses-note">Каталог пополняется по мере утверждения статусов. Остальные эффекты (баффы, состояния, прочие дебаффы) появятся здесь после финального согласования формулировок.</p>
+  <p class="statuses-note">Каталог пополняется по мере утверждения статусов. Остальные эффекты (баффы, гибриды, прочие дебаффы) появятся здесь после финального согласования формулировок.</p>
 
   <footer class="seal">
     <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
@@ -963,11 +934,11 @@
 
   const PER_PAGE = 6;
   const TYPES = ["debuff", "buff", "state"];
-  const LABELS = { debuff: "Дебаффы", buff: "Баффы", state: "Состояния" };
+  const LABELS = { debuff: "Дебаффы", buff: "Баффы", state: "Гибриды" };
   const EMPTY = {
     debuff: "Дебаффов пока нет.",
     buff: "Баффов пока нет.",
-    state: "Состояний пока нет — раздел появится после утверждения формулировок.",
+    state: "Гибридов пока нет.",
   };
 
   const grid = document.getElementById("statuses-grid");
