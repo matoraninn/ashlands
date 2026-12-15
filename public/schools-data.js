@@ -12,7 +12,7 @@ const SCHOOLS_DATA = [
     quote: 'Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.',
     ranks: [
       { level: 1, type: 'Пассивно, Чистый', name: 'Кровавая метка', icon: '<img src="./img/schools/icons/blood-r1.png" alt="Кровавая метка" class="rank-icon" />', desc: 'При нанесении урона атакой или активной способностью (включая AoE и сплеш-урон от пассивок) — накладываешь на цель стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = <span class="formula">Ранг [C]</span>. Максимум 3 стака на каждую цель.' },
-      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Урон атаки + хил <span class="formula">1d6 + Ранг [E]</span>. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> — хил удваивается (<span class="formula">2d6 + Ранг [E]</span>). Можно как реакцию при атаке врага в ближнем бою (если не использовал в свой ход).' },
+      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Наносит урон атаки и восстанавливает <span class="formula">1d6</span> HP. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>, восстановление здоровья увеличивается до <span class="formula">Ранг [E]d6</span> (количество кубов d6 равно Рангу [E]). Можно использовать как реакцию при атаке врага в ближнем бою (если не использовал в свой ход).' },
       { level: 3, type: '3 AP, 1/бой, Чистый', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C] + Ранг [E])</span>, теряют статус. Хил 100% от суммы урона.' },
     ],
   },
@@ -75,7 +75,7 @@ const SCHOOLS_DATA = [
         type: '2 AP, 1/раунд, Физический',
         name: 'Натиск',
         icon: '<img src="./img/schools/icons/carnivore-r2.png" alt="Натиск" class="rank-icon" />',
-        desc: 'Прыжок на расстояние до 3 гексов и атака оружием ближнего боя. Если HP цели ≤ 50%, кости урона атаки умножаются на <span class="formula">Ранг [A]</span> (например, <span class="formula">1d8 + A → (1d8 + A) × Ранг [A]</span>).'
+        desc: 'Прыжок на расстояние до 3 гексов и атака оружием ближнего боя. Если HP цели ≤ 50%, базовые кости урона оружия умножаются на <span class="formula">Ранг [A]</span>. Модификатор характеристики оружия добавляется к урону только один раз. (Пример: вместо <span class="formula">1d8 + Stat</span>, урон становится <span class="formula">(2d8) + Stat</span> при Ранге [A]=2).'
       },
       {
         level: 3,
@@ -121,6 +121,74 @@ const SCHOOLS_DATA = [
         desc: 'Ты наносишь удар по всем врагам в радиусе 1 гекса (до 6 целей). Урон по каждой цели = <span class="formula">(урон базовой атаки)/2 + Ранг [S]</span>. Все пораженные цели получают статус <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> (−2 к увороту на 1 раунд, макс. 3 стака).'
       }
     ]
+  },
+  {
+    id: 'crusader',
+    name: 'Crusader Mastery',
+    en: 'HYBRID · AURA · SUSTAIN',
+    enRu: 'Гибрид · Аура · Выживание',
+    stats: ['S', 'C'],
+    color: '#C5A059',
+    emblem: 'crusader',
+    status: 'ready',
+    quote: 'Свет не прощает отступников — но и своих не оставляет.',
+    ranks: [
+      {
+        level: 1,
+        type: 'Пассивно, Аура',
+        name: 'Аура Непоколебимости',
+        icon: '<img src="./img/schools/icons/crusader-r1.png" alt="Аура Непоколебимости" class="rank-icon" />',
+        desc: 'Ты и все союзники в радиусе 2 гексов получают бонус к P.DR, равный твоему Рангу [S] (1, 2 или 3). Дополнительно, пока союзники находятся в этой ауре, они получают иммунитет к статусу <a class="status-tag status-fear" href="statuses.html#status-fear">[Страх]</a>.'
+      },
+      {
+        level: 2,
+        type: '2 AP, 1/раунд, Гибрид',
+        name: 'Длань Вершителя',
+        icon: '<img src="./img/schools/icons/crusader-r2.png" alt="Длань Вершителя" class="rank-icon" />',
+        desc: 'Выбери одно действие: <br />• <b>Священная Кара:</b> Магическая атака по цели в радиусе 3 гексов. При попадании (<span class="formula">d20 + Ранг [C]</span>) наносит <span class="formula">1d8 + Ранг [C]</span> Магического урона (игнорирует P.DR) и накладывает на цель статус <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> на 1 раунд (−2 к её уклонению). <br />• <b>Милость:</b> Ты или один союзник в радиусе 2 гексов мгновенно восстанавливаете <span class="formula">1d6 + Ранг [C]</span> HP и получаете статус <a class="status-tag status-blessing" href="statuses.html#status-blessing">[Благословение]</a> со стаками, равными <span class="formula">Ранг [C]</span>. (Каждый стак даёт +1 к броску атаки d20 и равен 1 раунду длительности; в конце хода носителя спадает 1 стак).'
+      },
+      {
+        level: 3,
+        type: '3 AP, 1/бой, Танк',
+        name: 'Жертвенный Бастион',
+        icon: '<img src="./img/schools/icons/crusader-r3.png" alt="Жертвенный Бастион" class="rank-icon" />',
+        desc: 'На 1 раунд весь урон, предназначенный союзникам в радиусе 3 гексов, перенаправляется на тебя. При этом ты получаешь временный True DR, равный сумме твоих Рангов <span class="formula">[S] + [C]</span>, и полный иммунитет к статусам <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a> и <a class="status-tag status-stun" href="statuses.html#status-stun">[Оглушение]</a>.'
+      }
+    ],
+  },
+  {
+    id: 'jester',
+    name: 'Jester Mastery',
+    en: 'SUPPORT · CRIT · TRICKSTER',
+    enRu: 'Поддержка · Крит · Трикстер',
+    stats: ['C', 'L'],
+    color: '#BE37BE',
+    emblem: 'jester',
+    status: 'ready',
+    quote: 'Смех — последнее, что слышит тот, кто принял шута за дурака.',
+    ranks: [
+      {
+        level: 1,
+        type: 'Пассивно, Начало боя',
+        name: 'Прелюдия хаоса',
+        icon: '<img src="./img/schools/icons/jester-r1.png" alt="Прелюдия хаоса" class="rank-icon" />',
+        desc: 'В начале боя все союзники в радиусе 2 гексов (включая тебя) получают стаки <a class="status-tag status-blessing" href="statuses.html#status-blessing">[Благословения]</a> = <span class="formula">Ранг [C]</span>. <br /><br />Ты можешь использовать музыкальные инструменты как <b>оружие дальнего боя</b>. Урон определяется типом инструмента (как у обычного оружия), но считается <b>Магическим</b> (игнорирует P.DR, учитывает M.DR и True DR) и масштабируется от <b>Харизмы [C]</b> вместо Восприятия [P].'
+      },
+      {
+        level: 2,
+        type: '2 AP, 1/раунд, Контроль',
+        name: 'Диссонирующий аккорд',
+        icon: '<img src="./img/schools/icons/jester-r2.png" alt="Диссонирующий аккорд" class="rank-icon" />',
+        desc: 'Атака по основной цели в радиусе 3 гексов. При попадании цель получает статус <a class="status-tag status-confusion" href="statuses.html#status-confusion">[Смятение]</a> на 1 раунд. Все враги на соседних гексах от основной цели получают магический урон = <span class="formula">Ранг [L]</span> (игнорирует P.DR) и статус <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> на 1 раунд.'
+      },
+      {
+        level: 3,
+        type: '3 AP, 1/бой',
+        name: 'Последний смех',
+        icon: '<img src="./img/schools/icons/jester-r3.png" alt="Последний смех" class="rank-icon" />',
+        desc: 'Все враги в радиусе 3 гексов получают <a class="status-tag status-confusion" href="statuses.html#status-confusion">[Смятение]</a> на <span class="formula">Ранг [L]</span> раундов.<br /><br />Все союзники в радиусе 3 гексов (включая тебя) получают <a class="status-tag status-ardor" href="statuses.html#status-ardor">[Азарт]</a> со стаками = <span class="formula">Ранг [C]</span> (каждый стак даёт +1 к крит-диапазону, длится до конца следующего хода носителя).<br /><br />Пока на союзнике висит <a class="status-tag status-ardor" href="statuses.html#status-ardor">[Азарт]</a>: каждый его критический удар мгновенно возвращает ему <b>1 AP</b>. Лимит возврата по всей группе — <b>4 AP</b> за раунд.'
+      }
+    ],
   },
   /* ===== ЗАГОТОВКИ (муляжи): карточки видны, внутренние страницы — «В разработке» ===== */
   {
@@ -246,30 +314,6 @@ const SCHOOLS_DATA = [
     emblem: 'tempest',
     status: 'wip',
     quote: 'Гроза не спрашивает, куда бить. Она просто бьёт.',
-    ranks: [],
-  },
-  {
-    id: 'jester',
-    name: 'Jester Mastery',
-    en: 'SUPPORT · CRIT · TRICKSTER',
-    enRu: 'Поддержка · Крит · Трикстер',
-    stats: ['C', 'L'],
-    color: '#BE37BE',
-    emblem: 'jester',
-    status: 'wip',
-    quote: 'Смех — последнее, что слышит тот, кто принял шута за дурака.',
-    ranks: [],
-  },
-  {
-    id: 'crusader',
-    name: 'Crusader Mastery',
-    en: 'HYBRID · AURA · SUSTAIN',
-    enRu: 'Гибрид · Аура · Выживание',
-    stats: ['S', 'C'],
-    color: '#C5A059',
-    emblem: 'crusader',
-    status: 'wip',
-    quote: 'Свет не прощает отступников — но и своих не оставляет.',
     ranks: [],
   },
 ];

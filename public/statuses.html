@@ -176,6 +176,10 @@
   .status-card#status-rage { --accent: #2dd4bf; }
   /* [Экстаз] — багровый: всплеск силы */
   .status-card#status-ecstasy { --accent: #b91c1c; }
+  /* [Благословение] — тёплый золотисто-медовый: божественное благословение */
+  .status-card#status-blessing { --accent: #e8c25a; }
+  /* [Азарт] — яркий пурпурно-розовый: шутовской азарт */
+  .status-card#status-ardor { --accent: #d95fd0; }
 
   .status-card-head { display: flex; align-items: center; gap: 12px; }
   .status-icon {
@@ -915,6 +919,76 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Естественное спадание: −1 стак в конце хода носителя.</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- БЛАГОСЛОВЕНИЕ -->
+      <article class="status-card buff" id="status-blessing" aria-labelledby="h-blessing">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8 L38 20 L50 22 L42 32 L44 46 L32 40 L20 46 L22 32 L14 22 L26 20 Z" fill="currentColor" fill-opacity="0.18" />
+              <circle cx="32" cy="28" r="5" fill="currentColor" fill-opacity="0.55" />
+              <path d="M32 46 L32 58 M26 52 L38 52" stroke-opacity="0.75" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-blessing">[Благословение]</div>
+            <div class="status-en">Blessing</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Даёт бонус к броскам атаки (d20), равный количеству стаков. Стаки = длительность: каждый стак даёт +1 к броску и равен 1 ходу действия эффекта. В конце хода носителя спадает 1 стак.</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Естественное спадание: −1 стак в конце хода носителя.</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- АЗАРТ -->
+      <article class="status-card buff" id="status-ardor" aria-labelledby="h-ardor">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8 L20 26 L28 26 L22 44 L42 22 L33 22 L40 8 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M16 48 L18 54 L24 52 M48 48 L46 54 L40 52" stroke-opacity="0.75" />
+              <circle cx="32" cy="32" r="3" fill="currentColor" fill-opacity="0.55" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-ardor">[Азарт]</div>
+            <div class="status-en">Frenzy</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Даёт бонус к крит-диапазону, равный количеству стаков. Длительность: до конца следующего хода носителя.</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Автоматически в конце следующего хода носителя.</dd>
           </div>
         </dl>
       </article>

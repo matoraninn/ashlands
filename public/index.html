@@ -213,6 +213,8 @@ input[type="number"]:focus-visible {
   .status-tag.status-toxin     { --status-c: #fbbf24; }
   .status-tag.status-rage      { --status-c: #2dd4bf; }
   .status-tag.status-ecstasy   { --status-c: #b91c1c; }
+  .status-tag.status-blessing  { --status-c: #e8c25a; }
+  .status-tag.status-ardor     { --status-c: #d95fd0; }
   /* Общий вид: подложка и рамка в тон статуса */
   .status-tag[class*="status-"] {
     display: inline-block; padding: 1px 5px; border-radius: 3px;
@@ -701,16 +703,21 @@ input[type="number"]:focus-visible {
   display: block;
   object-fit: contain;
   border-radius: 4px;
+  box-sizing: border-box;
+  padding: 4px;
+  /* Единая подложка для ВСЕХ школ — одинаково тёмная, без «серых» бейджей */
   background: #141414;
   border: 1px solid color-mix(in srgb, var(--school, #a5532c) 55%, var(--line));
-  box-sizing: border-box;
-  padding: 4px;                  /* отступ, чтобы штрих не лип к рамке */
+  /* Единая «подсветка»: мягкое свечение в цвете школы */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--school, #a5532c) 18%, transparent) inset,
+    0 0 8px -1px color-mix(in srgb, var(--school, #a5532c) 45%, transparent);
+  transition: box-shadow .2s, border-color .2s;
 }
 .school-icon-badge svg { width: 100%; height: 100%; display: block; }
-/* Очень тёмные палитры школ (Blood #8b0000, Carnage #7a1f1f) на тёмном бейдже
-   почти не видны: контраст ~1.8:1. Осветляем только саму картинку, данные
-   школы (--school, фон карточки, бейджи) остаются исходными. */
-.school-icon-badge.tone-dark { filter: brightness(1.85) saturate(1.15); }
+/* Яркость иконок выравнивается не фильтром, а цветом штриха в school-icons.js:
+   приглушённые палитры получают осветлённый оттенок (stroke-tone), поэтому
+   подложка у всех остаётся #141414 и бейджи не различаются по «серости». */
 .school-row select {
   flex: 1;
 }
@@ -779,6 +786,28 @@ input[type="number"]:focus-visible {
   .equip-head .field-label { color: var(--bone); }
   input.slot-input { background: #171411; transition: border-color .2s, box-shadow .2s; }
   .equip-hint { font-size: 11px; color: var(--ash); }
+
+  /* ===== ОСОБЕННОСТИ (аугментации, маски, мутации) ===== */
+  .features-field { margin-top: 14px; }
+  #features {
+    width: 100%;
+    padding: 10px;
+    background: #171411;
+    border: 1px solid var(--line);
+    border-left: 2px solid #4a3a20;
+    color: var(--bone);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    min-height: 60px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #features::placeholder { color: #5f584e; }
+  #features:focus {
+    outline: none; border-color: var(--gold); border-left-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(201,160,74,.25), 0 0 12px rgba(201,160,74,.12);
+  }
 
   .bag-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 12px; }
   .bag-purse { display: flex; align-items: center; gap: 10px; background: #171411; border: 1px solid #4a3a20; padding: 8px 12px; }
@@ -1522,6 +1551,12 @@ input[type="number"]:focus-visible {
       </label>
     </div>
 
+    <label class="field features-field" id="field-features">
+      <span class="field-label">Особенности</span>
+      <textarea id="features" maxlength="400" placeholder="Аугментации, маски, мутации..."></textarea>
+      <span class="char-count" data-count="features"></span>
+    </label>
+
     <div class="derived-sub">Рюкзак</div>
     <div class="bag-top">
       <span class="bag-count" id="bag-count">Занято 0 / 12</span>
@@ -1989,7 +2024,7 @@ const TIERS = [
     const v = id => $(id).value.trim() || "—";
     const items = bagItems();
     const purse = parseInt($("purse").value, 10) || 0;
-    const anything = ["eq-right", "eq-left", "eq-armor"].some(id => $(id).value.trim()) || items.length || purse;
+    const anything = ["eq-right", "eq-left", "eq-armor", "features"].some(id => $(id).value.trim()) || items.length || purse;
     if (!anything) return [];
     return [
       "",
@@ -2001,7 +2036,9 @@ const TIERS = [
       `Рюкзак       ${items.length ? items.join(", ") : "пусто"}`,
       `Пепел        ${purse}`,
       "```",
-    ];
+    ].concat($("features").value.trim()
+      ? ["", "**🧬 Особенности**", "```", $("features").value.trim(), "```"]
+      : []);
   }
 
   function buildDiscord() {
@@ -2359,25 +2396,19 @@ const TIERS = [
 
   ["name", "school"].forEach(id => $(id).addEventListener("input", render));
   /* Иконка школы в селекте: крупный SVG (40px), один цвет + один символ.
-     Приоритет: SCHOOL_ICONS[id] -> эмблема -> thumb. Большой art не используется. */
-  /** Тёмный ли цвет школы (нужно осветлить иконку на тёмном бейдже). */
-  function isDarkSchoolColor(hex) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
-    if (!m) return false;
-    const n = parseInt(m[1], 16);
-    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    // относительная яркость (sRGB, упрощённо)
-    const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-    return lum < 0.22;                 // #8b0000 ≈ 0.09, #7a1f1f ≈ 0.12, #ff6b35 ≈ 0.48
-  }
-
+     Приоритет: SCHOOL_ICONS[id] -> эмблема -> thumb. Большой art не используется.
+     Яркость штриха выравнивается внутри SVG (school-icons.js), поэтому
+     отдельный класс tone-dark / CSS-фильтр больше не нужен. */
   function schoolIconMarkup(data, size) {
     if (!data) return "";
-    const darkCls = isDarkSchoolColor(data.color) ? " tone-dark" : "";
+    // Цвет школы для подсветки/рамки бейджа — как в .school-icon-badge
+    const tone = data.color || "#a5532c";
 
     // 1. Компактная SVG-иконка из school-icons.js
+    // Яркость штриха уже выровнена внутри самого SVG (см. STROKE_TONE),
+    // поэтому CSS-фильтр не нужен — подложка у всех школ одинаковая.
     if (typeof SCHOOL_ICONS !== "undefined" && data.id && SCHOOL_ICONS[data.id]) {
-      return `<img class="school-icon-badge${darkCls}" src="${SCHOOL_ICONS[data.id]}" ` +
+      return `<img class="school-icon-badge" style="--school:${tone}" src="${SCHOOL_ICONS[data.id]}" ` +
              `alt="" width="${size}" height="${size}" />`;
     }
 
@@ -2385,12 +2416,12 @@ const TIERS = [
     if (data.emblem && typeof SCHOOL_EMBLEMS !== "undefined" && SCHOOL_EMBLEMS[data.emblem]) {
       const svg = SCHOOL_EMBLEMS[data.emblem]
         .replace(/viewBox="0 0 64 64"/, `viewBox="0 0 64 64" width="${size}" height="${size}"`);
-      return `<span class="school-icon-badge" style="--school:${data.color || "#a5532c"}">${svg}</span>`;
+      return `<span class="school-icon-badge" style="--school:${tone}">${svg}</span>`;
     }
 
     // 3. Thumb — маленькая версия арта
     if (data.thumb) {
-      return `<img class="school-icon-badge" src="${data.thumb}" alt="" width="${size}" height="${size}" />`;
+      return `<img class="school-icon-badge" style="--school:${tone}" src="${data.thumb}" alt="" width="${size}" height="${size}" />`;
     }
     return "";
   }
