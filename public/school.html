@@ -304,6 +304,8 @@
   .status-tag.status-cripple   { --status-c: #b0654a; }
   .status-tag.status-blessing  { --status-c: #e8c25a; }
   .status-tag.status-ardor     { --status-c: #d95fd0; }
+  .status-tag.status-shield    { --status-c: #6fb8e0; }
+  .status-tag.status-regeneration { --status-c: #4ecb71; }
 
   .status-tag.status-knockdown,
   .status-tag.status-stun,
@@ -317,7 +319,9 @@
   .status-tag.status-frenzy,
   .status-tag.status-cripple,
   .status-tag.status-blessing,
-  .status-tag.status-ardor {
+  .status-tag.status-ardor,
+  .status-tag.status-shield,
+  .status-tag.status-regeneration {
     display: inline-block; padding: 1px 5px; border-radius: 3px;
     font-size: 12px; font-weight: 700; line-height: 1.45;
     color: var(--status-c);
@@ -340,7 +344,9 @@
   .status-tag.status-frenzy:hover,
   .status-tag.status-cripple:hover,
   .status-tag.status-blessing:hover,
-  .status-tag.status-ardor:hover {
+  .status-tag.status-ardor:hover,
+  .status-tag.status-shield:hover,
+  .status-tag.status-regeneration:hover {
     background: color-mix(in srgb, var(--status-c) 26%, transparent);
     box-shadow: 0 0 10px color-mix(in srgb, var(--status-c) 50%, transparent);
     outline: none;

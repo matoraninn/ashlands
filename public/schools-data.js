@@ -12,8 +12,8 @@ const SCHOOLS_DATA = [
     quote: 'Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.',
     ranks: [
       { level: 1, type: 'Пассивно, Чистый', name: 'Кровавая метка', icon: '<img src="./img/schools/icons/blood-r1.png" alt="Кровавая метка" class="rank-icon" />', desc: 'При нанесении урона атакой или активной способностью (включая AoE и сплеш-урон от пассивок) — накладываешь на цель стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = <span class="formula">Ранг [C]</span>. Максимум 3 стака на каждую цель.' },
-      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Наносит урон атаки и восстанавливает <span class="formula">1d6</span> HP. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>, восстановление здоровья увеличивается до <span class="formula">Ранг [E]d6</span> (количество кубов d6 равно Рангу [E]). Можно использовать как реакцию при атаке врага в ближнем бою (если не использовал в свой ход).' },
-      { level: 3, type: '3 AP, 1/бой, Чистый', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C] + Ранг [E])</span>, теряют статус. Хил 100% от суммы урона.' },
+      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Наносит урон атаки и восстанавливает <span class="formula">1d6</span> HP. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>, восстановление здоровья увеличивается до <span class="formula">Ранг [E]d6</span> (количество кубов d6 равно Рангу [E]). Можно использовать как реакцию при атаке врага в ближнем бою (если не использовал в свой ход). <br/><br/><b>Перенаправление:</b> Если этот хил превышает твоё текущее HP (оверхил), разница превращается в <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a> для одного союзника в радиусе 1 гекса (ты выбираешь кого).' },
+      { level: 3, type: '3 AP, 1/бой, Чистый', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C] + Ранг [E])</span>, теряют статус. Хил 100% от суммы урона. <br/><br/><b>Поток крови:</b> Сначала хилишься ты (до максимума HP), затем весь оверхил распределяется поровну между всеми союзниками в радиусе 3 гексов как <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a>.' },
     ],
   },
   {
@@ -54,9 +54,9 @@ const SCHOOLS_DATA = [
   {
     id: 'carnivore',
     name: 'Carnivore Mastery',
-    en: 'MELEE · FINISHER · MOBILE',
-    enRu: 'Ближний бой · Добивание · Мобильность',
-    stats: ['E', 'A'],
+    en: 'MELEE · FINISHER · TRACKER',
+    enRu: 'Ближний бой · Добивание · Выслеживание',
+    stats: ['E', 'P'],
     color: '#8B4513',
     art: './img/schools/carnivore-full.png',
     thumb: './img/schools/carnivore-thumb.png',
@@ -73,16 +73,16 @@ const SCHOOLS_DATA = [
       {
         level: 2,
         type: '2 AP, 1/раунд, Физический',
-        name: 'Натиск',
-        icon: '<img src="./img/schools/icons/carnivore-r2.png" alt="Натиск" class="rank-icon" />',
-        desc: 'Прыжок на расстояние до 3 гексов и атака оружием ближнего боя. Если HP цели ≤ 50%, базовые кости урона оружия умножаются на <span class="formula">Ранг [A]</span>. Модификатор характеристики оружия добавляется к урону только один раз. (Пример: вместо <span class="formula">1d8 + Stat</span>, урон становится <span class="formula">(2d8) + Stat</span> при Ранге [A]=2).'
+        name: 'Охотничий инстинкт',
+        icon: '<img src="./img/schools/icons/carnivore-r2.png" alt="Охотничий инстинкт" class="rank-icon" />',
+        desc: 'Ты совершаешь рывок к цели в радиусе 2 гексов и атакуешь оружием ближнего боя. Если цель имеет HP ≤ 50% — <b>атака автоматически попадает</b> (без броска d20). Урон = базовая атака + <span class="formula">Ранг [P]d6</span>.'
       },
       {
         level: 3,
         type: '3 AP, 1/бой, Физический',
         name: 'Казнь',
         icon: '<img src="./img/schools/icons/carnivore-r3.png" alt="Казнь" class="rank-icon" />',
-        desc: 'Атака оружием ближнего боя. Наносит цели урон атаки <span class="formula">× 2 + 1d8</span> (игнорирует P.DR). Если HP цели ≤ 50%, урон увеличивается до <span class="formula">урона оружия × 2 + (1d8 × Ранг [A])</span>. Если цель умирает: получаешь <a class="status-tag status-ecstasy" href="statuses.html#status-ecstasy">[Экстаз]</a> на <span class="formula">1 × Ранг [E]</span> хода, а пассивка «Вечный голод» срабатывает 3 раза. Если цель выживает: получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a>.'
+        desc: 'Атака оружием ближнего боя. Наносит цели урон атаки <span class="formula">× 2 + 1d8</span> (игнорирует P.DR). Если HP цели ≤ 50%, урон увеличивается до <span class="formula">урона оружия × 2 + (1d8 × Ранг [P])</span>. Если цель умирает: получаешь <a class="status-tag status-ecstasy" href="statuses.html#status-ecstasy">[Экстаз]</a> на <span class="formula">1 × Ранг [E]</span> хода, а пассивка «Вечный голод» срабатывает 3 раза. Если цель выживает: получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a>.'
       }
     ]
   },
@@ -190,6 +190,26 @@ const SCHOOLS_DATA = [
       }
     ],
   },
+  {
+    id: 'chimera',
+    name: 'Chimera Mastery',
+    en: 'MELEE · ADAPT · MUTATE',
+    enRu: 'Ближний бой · Адаптация · Мутация',
+    stats: ['E', 'I'],
+    color: '#A85D63',
+    emblem: 'chimera',
+    status: 'ready',
+    quote: 'Тело — глина. Тот, кто не боится лепить, выживет.',
+    ranks: [
+      {
+        level: 1,
+        type: 'Пассивно, Наследует оружие',
+        name: 'Живая плоть',
+        icon: '<img src="./img/schools/icons/chimera-r1.png" alt="Живая плоть" class="rank-icon" />',
+        desc: '<b>Регенерация:</b> В начале каждого твоего хода, если твоё HP ≤ 50%, ты получаешь стаки <a class="status-tag status-regeneration" href="statuses.html#status-regeneration">[Регенерации]</a> = <span class="formula">Ранг [E]</span>. Максимум 3 стака.<br><br><b>Биологическое оружие:</b> Ты можешь выращивать оружие из своего тела. В начале каждого своего хода ты выбираешь тип оружия (бесплатно, 1 раз в ход):<br>• <b>Физическое</b> <i>(когти / лезвие / хлыст / клешни / щупальца / хвост-шипы)</i>: Базовая атака (2 AP) наносит <span class="formula">1d6 + E</span> физического урона.<br>• <b>Энергетическое</b> <i>(кислота / холод / био-свет / пустота / кристаллы / звук / радиация)</i>: Базовая атака (2 AP) наносит <span class="formula">1d6 + I</span> магического урона.'
+      }
+    ],
+  },
   /* ===== ЗАГОТОВКИ (муляжи): карточки видны, внутренние страницы — «В разработке» ===== */
   {
     id: 'venom',
@@ -235,17 +255,6 @@ const SCHOOLS_DATA = [
     emblem: 'blight',
     status: 'wip',
     quote: 'Всё, к чему прикоснулась порча, уже не вернётся прежним.',
-    ranks: [],
-  },
-  {
-    id: 'chimera',
-    name: 'Chimera Mastery',
-    en: 'TANK · MUTATION · ADAPTIVE',
-    stats: ['E', 'I'],
-    color: '#A85D63',
-    emblem: 'chimera',
-    status: 'wip',
-    quote: 'Тело — глина. Тот, кто не боится лепить, выживет.',
     ranks: [],
   },
   {

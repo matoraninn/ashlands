@@ -180,6 +180,10 @@
   .status-card#status-blessing { --accent: #e8c25a; }
   /* [Азарт] — яркий пурпурно-розовый: шутовской азарт */
   .status-card#status-ardor { --accent: #d95fd0; }
+  /* [Щит] — стальной голубой: защитный барьер */
+  .status-card#status-shield { --accent: #6fb8e0; }
+  /* [Регенерация] — свежий изумрудный: восстановление HP */
+  .status-card#status-regeneration { --accent: #4ecb71; }
 
   .status-card-head { display: flex; align-items: center; gap: 12px; }
   .status-icon {
@@ -942,7 +946,7 @@
           <div class="status-row">
             <dt>Механика</dt>
             <dd>
-              <p class="status-effect">Даёт бонус к броскам атаки (d20), равный количеству стаков. Стаки = длительность: каждый стак даёт +1 к броску и равен 1 ходу действия эффекта. В конце хода носителя спадает 1 стак.</p>
+              <p class="status-effect">Даёт бонус к броскам атаки (d20), равный количеству стаков. Стаки = длительность: каждый стак даёт +1 к броску и равен 1 ходу действия эффекта. Максимум 3 стака. В конце хода носителя спадает 1 стак.</p>
               <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
@@ -977,7 +981,7 @@
           <div class="status-row">
             <dt>Механика</dt>
             <dd>
-              <p class="status-effect">Даёт бонус к крит-диапазону, равный количеству стаков. Длительность: до конца следующего хода носителя.</p>
+              <p class="status-effect">Даёт бонус к крит-диапазону, равный количеству стаков. Максимум 3 стака. Длительность: до конца следующего хода носителя.</p>
               <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
                 <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
@@ -989,6 +993,68 @@
           <div class="status-row">
             <dt>Снятие</dt>
             <dd>Автоматически в конце следующего хода носителя.</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- ЩИТ -->
+      <article class="status-card buff" id="status-shield" aria-labelledby="h-shield">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8 C25 12, 18 14, 13 15 C13 30, 17 43, 32 53 C47 43, 51 30, 51 15 C46 14, 39 12, 32 8 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M32 20 L32 42 M22 30 L42 30" stroke-opacity="0.75" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-shield">[Щит]</div>
+            <div class="status-en">Shield</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Временные HP, которые поглощают входящий урон до основного HP. Длительность: до конца следующего хода носителя. Не стакаются с собой — новый [Щит] заменяет старый, если он ещё не израсходован.</p>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Автоматически в конце следующего хода носителя или при поглощении всего урона.</dd>
+          </div>
+        </dl>
+      </article>
+      <!-- РЕГЕНЕРАЦИЯ -->
+      <article class="status-card buff" id="status-regeneration" aria-labelledby="h-regeneration">
+        <div class="status-card-head">
+          <span class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 10 C32 10, 16 28, 16 40 C16 48, 23 54, 32 54 C41 54, 48 48, 48 40 C48 28, 32 10, 32 10 Z" fill="currentColor" fill-opacity="0.18" />
+              <path d="M32 24 L32 42 M23 33 L41 33" stroke-opacity="0.8" />
+            </svg>
+          </span>
+          <div class="status-title">
+            <div class="status-name" id="h-regeneration">[Регенерация]</div>
+            <div class="status-en">Regeneration</div>
+          </div>
+          <span class="status-type">🟢 Бафф</span>
+        </div>
+        <dl class="status-rows">
+          <div class="status-row">
+            <dt>Механика</dt>
+            <dd>
+              <p class="status-effect">Накладывает стаки (максимум 3). В НАЧАЛЕ каждого своего хода носитель восстанавливает HP = 2 × количество стаков [Регенерации], после чего автоматически теряет 1 стак (3 → 2 → 1 → 0).</p>
+              <span class="stack-track" aria-label="Затухание стаков: три стака переходят в ноль">
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="pip"></span><span class="arrow" aria-hidden="true">→</span>
+                <span class="zero"></span>
+              </span>
+            </dd>
+          </div>
+          <div class="status-row">
+            <dt>Снятие</dt>
+            <dd>Автоматическое затухание: по 1 стаку в начале хода сразу после хила. Базовыми действиями в бою без медицины/предметов не снимается.</dd>
           </div>
         </dl>
       </article>
