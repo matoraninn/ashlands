@@ -101,6 +101,7 @@
         tarot: null,
         origin: { story: "", look: "", goal: "" },
         gear: { right: "", left: "", armor: "", purse: "" },
+        features: "", // аугментации, маски, мутации — свободный текст из анкеты
         created_at: now,
         updated_at: now,
       }, data || {});

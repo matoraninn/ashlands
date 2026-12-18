@@ -80,6 +80,7 @@
         armor: $("eq-armor").value,
         purse: $("purse").value,
       },
+      features: $("features").value,
       inventory: bag,
       pending_bonuses: (typeof global.__getPendingBonuses === "function") ? global.__getPendingBonuses() : [],
       portrait_url: ($("portrait-img").src && !$("portrait-img").hidden) ? $("portrait-img").src : null,
@@ -121,6 +122,7 @@
     $("eq-left").value = g.left || "";
     $("eq-armor").value = g.armor || "";
     $("purse").value = g.purse || "";
+    if ($("features")) $("features").value = rec.features || "";
 
     if (rec.stats_special && typeof global.__setStats === "function") {
       global.__setStats(rec.stats_special);

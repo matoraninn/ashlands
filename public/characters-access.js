@@ -19,6 +19,10 @@
 
   const GM_ONLY = ["v-level", "lvl-inc", "lvl-dec"];
 
+  /* Поля, которые игрок заполняет при создании анкеты и теряет после
+     подтверждения. Мастер может менять их в любой момент. */
+  const BUILD_FIELDS = ["features"];
+
   function lockForPlayer() {
     document.body.classList.remove("is-gm");
 
@@ -32,6 +36,15 @@
     if (lvlLabel && !lvlLabel.querySelector(".locked-badge")) {
       lvlLabel.insertAdjacentHTML("beforeend", '<span class="locked-badge">Управляется Мастером</span>');
     }
+
+    // Особенности и прочие поля сборки — только чтение после подтверждения
+    BUILD_FIELDS.forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.disabled = true;
+      const field = el.closest(".field, .equip-slot");
+      if (field) field.classList.add("locked-field");
+    });
 
     $("purse").disabled = true;
     document.querySelectorAll("#bag input").forEach(i => { i.disabled = true; });
@@ -54,6 +67,15 @@
       if (!el) return;
       el.disabled = false;
       el.closest(".field-level")?.classList.remove("locked-field");
+    });
+
+    // Мастер снова может править поля сборки (Особенности и т.п.)
+    BUILD_FIELDS.forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.disabled = false;
+      const field = el.closest(".field, .equip-slot");
+      if (field) field.classList.remove("locked-field");
     });
 
     // Мастер может менять любые статы — снимаем блокировку кнопок ±

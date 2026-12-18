@@ -80,6 +80,7 @@
       g.left ? ["Левая рука", g.left] : null,
       g.armor ? ["Броня", g.armor] : null,
       g.purse ? ["Пепел / монеты", g.purse] : null,
+      c.features ? ["Особенности", c.features] : null,
     ].filter(Boolean);
 
     root.innerHTML = `
