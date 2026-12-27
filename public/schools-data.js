@@ -12,7 +12,7 @@ const SCHOOLS_DATA = [
     quote: 'Власть над витальной энергией. Кровь подчиняется только сильнейшей воле.',
     ranks: [
       { level: 1, type: 'Пассивно, Чистый', name: 'Кровавая метка', icon: '<img src="./img/schools/icons/blood-r1.png" alt="Кровавая метка" class="rank-icon" />', desc: 'При нанесении урона атакой или активной способностью (включая AoE и сплеш-урон от пассивок) — накладываешь на цель стаки <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> в количестве = <span class="formula">Ранг [C]</span>. Максимум 3 стака на каждую цель.' },
-      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Наносит урон атаки и восстанавливает <span class="formula">1d6</span> HP. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>, восстановление здоровья увеличивается до <span class="formula">Ранг [E]d6</span> (количество кубов d6 равно Рангу [E]). Можно использовать как реакцию при атаке врага в ближнем бою (если не использовал в свой ход). <br/><br/><b>Перенаправление:</b> Если этот хил превышает твоё текущее HP (оверхил), разница превращается в <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a> для одного союзника в радиусе 1 гекса (ты выбираешь кого).' },
+      { level: 2, type: '2 AP, 1/раунд, Физический', name: 'Удар Смерти', icon: '<img src="./img/schools/icons/blood-r2.png" alt="Удар Смерти" class="rank-icon" />', desc: 'Атака оружием ближнего боя. Наносит урон атаки и восстанавливает <span class="formula">1d6</span> HP. Если на цели есть <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>, восстановление здоровья увеличивается до <span class="formula">Ранг [E]d6</span> (количество кубов d6 равно Рангу [E]). Можно использовать как реакцию при атаке врага в ближнем бою (если не использовал в свой ход). <br /><br /><b>Перенаправление:</b> Если этот хил превышает твоё текущее HP (оверхил), разница превращается в <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a> для одного союзника в радиусе 1 гекса (ты выбираешь кого).' },
       { level: 3, type: '3 AP, 1/бой, Чистый', name: 'Кровавый Фонтан', icon: '<img src="./img/schools/icons/blood-r3.png" alt="Кровавый Фонтан" class="rank-icon" />', desc: 'Все враги с <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a> в радиусе 3 гексов получают урон = <span class="formula">стаки × (2 + Ранг [C] + Ранг [E])</span>, теряют статус. Хил 100% от суммы урона. <br/><br/><b>Поток крови:</b> Сначала хилишься ты (до максимума HP), затем весь оверхил распределяется поровну между всеми союзниками в радиусе 3 гексов как <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a>.' },
     ],
   },
@@ -104,21 +104,21 @@ const SCHOOLS_DATA = [
         type: 'Пассивно, Физический/Чистый',
         name: 'Мясорубка',
         icon: '<img src="./img/schools/icons/carnage-r1.png" alt="Мясорубка" class="rank-icon" />',
-        desc: 'Атаки ближнего боя бьют конусом (цель + 2 соседних гекса). Основная цель получает полный урон атаки. Соседи получают урон = <span class="formula">Ранг [S] + 1</span>. Этот сплеш-урон игнорирует P.DR и True DR цели. Только на базовую атаку, не на реакции и спецприёмы.'
+        desc: 'Атаки ближнего боя бьют конусом (цель + 2 соседних гекса). Основная цель получает полный урон. Соседи получают чистый урон = <span class="formula">Ранг [S]</span> (игнорирует P.DR и True DR). Только на базовую атаку.<br /><br /><b>Адреналин толпы:</b> в начале своего хода, если на соседних гексах есть 2+ врагов, ты бесплатно получаешь 1 стак <a class="status-tag status-frenzy" href="statuses.html#status-frenzy">[Неистовство]</a>.'
       },
       {
         level: 2,
-        type: '2 AP, 1/раунд, Эффект',
-        name: 'Дикая Ярость',
-        icon: '<img src="./img/schools/icons/carnage-r2.png" alt="Дикая Ярость" class="rank-icon" />',
-        desc: 'Входишь в состояние берсерка на <span class="formula">Ранг [A]</span> ходов. Получаешь +2 к урону и −2 к увороту (статус <a class="status-tag status-frenzy" href="statuses.html#status-frenzy">[Неистовство]</a>).'
+        type: '2 AP, 1/раунд, Физический',
+        name: 'Яростный удар',
+        icon: '<img src="./img/schools/icons/carnage-r2.png" alt="Яростный удар" class="rank-icon" />',
+        desc: 'Соверши атаку ближнего боя. При попадании: получи <a class="status-tag status-frenzy" href="statuses.html#status-frenzy">[Неистовство]</a> = <span class="formula">Ранг [A]</span> стаков (макс 3), наложи на цель <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> на 1 раунд, восстанови HP = <span class="formula">Ранг [A]</span>. Урон атаки увеличивается на <span class="formula">+Ранг [A]</span>. Если промах — стаки, дебафф и хил не применяются.'
       },
       {
         level: 3,
         type: '3 AP, 1/бой, Физический',
         name: 'Вихрь',
         icon: '<img src="./img/schools/icons/carnage-r3.png" alt="Вихрь" class="rank-icon" />',
-        desc: 'Ты наносишь удар по всем врагам в радиусе 1 гекса (до 6 целей). Урон по каждой цели = <span class="formula">(урон базовой атаки)/2 + Ранг [S]</span>. Все пораженные цели получают статус <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> (−2 к увороту на 1 раунд, макс. 3 стака).'
+        desc: 'Ты совершаешь <span class="formula">Ранг [A]</span> вращательных ударов оружием ближнего боя. Каждый удар поражает всех врагов в радиусе 1 гекса (до 6 целей). Урон за удар по каждой цели = <span class="formula">Ранг [S] + 2</span> (физический). Каждая поражённая цель получает <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> = <span class="formula">Ранг [A]</span> стаков (макс 3). После использования все твои стаки <a class="status-tag status-frenzy" href="statuses.html#status-frenzy">[Неистовство]</a> сбрасываются до нуля.'
       }
     ]
   },
@@ -207,6 +207,20 @@ const SCHOOLS_DATA = [
         name: 'Живая плоть',
         icon: '<img src="./img/schools/icons/chimera-r1.png" alt="Живая плоть" class="rank-icon" />',
         desc: '<b>Регенерация:</b> В начале каждого твоего хода, если твоё HP ≤ 50%, ты получаешь стаки <a class="status-tag status-regeneration" href="statuses.html#status-regeneration">[Регенерации]</a> = <span class="formula">Ранг [E]</span>. Максимум 3 стака.<br><br><b>Биологическое оружие:</b> Ты можешь выращивать оружие из своего тела. В начале каждого своего хода ты выбираешь тип оружия (бесплатно, 1 раз в ход):<br>• <b>Физическое</b> <i>(когти / лезвие / хлыст / клешни / щупальца / хвост-шипы)</i>: Базовая атака (2 AP) наносит <span class="formula">1d6 + E</span> физического урона.<br>• <b>Энергетическое</b> <i>(кислота / холод / био-свет / пустота / кристаллы / звук / радиация)</i>: Базовая атака (2 AP) наносит <span class="formula">1d6 + I</span> магического урона.'
+      },
+      {
+        level: 2,
+        type: '2 AP, 1/раунд, Физический/Магический',
+        name: 'Трансформация',
+        icon: '<img src="./img/schools/icons/chimera-r2.png" alt="Трансформация" class="rank-icon" />',
+        desc: 'Ты принимаешь одну из боевых форм. Смена формы — <b>2 AP</b>. Форма держится до следующей смены. Первая форма принимается бесплатно до начала боя.<br><br>Количество доступных форм зависит от <span class="formula">Ранг [I]</span>:<br>• Ранг [I] 1 — открыта <b>1</b> форма (выбираешь при получении ранга).<br>• Ранг [I] 2 — открыты <b>2</b> формы.<br>• Ранг [I] 3 — открыты все <b>3</b> формы.<br>Переключаться можно только между открытыми формами.<br><br><b>Потрошитель</b> (когти/лезвие): +2 к урону базовой атаки, −1 к уклонению.<br><b>Панцирь</b> (костяной щит): +2 к True DR (стойкость), −2 к урону.<br><b>Хлыст</b> (щупальце): ренж базовой атаки = 2 гекса, −1 к урону.'
+      },
+      {
+        level: 3,
+        type: '3 AP, 1/бой, Физический/Магический',
+        name: 'Метаморфоза',
+        icon: '<img src="./img/schools/icons/chimera-r3.png" alt="Метаморфоза" class="rank-icon" />',
+        desc: 'Твоё тело претерпевает радикальную трансформацию на <b>3 раунда</b>. Нарратив на выбор игрока <i>(гигантский зверь / рой / костяной колосс / слияние с окружением)</i>.<br><br><b>При активации:</b> все враги в радиусе <b>1 гекса</b> (соседние гексы) получают статус <a class="status-tag status-fear" href="statuses.html#status-fear">[Страх]</a> на 1 раунд.<br><br><b>Эффект (3 раунда):</b><br>• Урон базовой атаки увеличивается на <span class="formula">Ранг [E] + Ранг [I]</span><br>• В начале каждого своего хода, пока активна форма (включая ход активации), ты получаешь <a class="status-tag status-shield" href="statuses.html#status-shield">[Щит]</a> = <span class="formula">Ранг [E] + Ранг [I]</span><br>• Иммунитет к <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a>, <a class="status-tag status-stun" href="statuses.html#status-stun">[Оглушение]</a> и <a class="status-tag status-fear" href="statuses.html#status-fear">[Страх]</a><br><br><b>Цена:</b><br>• −3 к уклонению<br>• Нельзя использовать предметы (зелья, свитки, гаджеты). Оружие и способности школ — можно.<br><br>После окончания формы [Щит] исчезает.'
       }
     ],
   },

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Армори — Хроники Пепельных Земель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #131210;
+    --panel: #1e1c19;
+    --panel-2: #262320;
+    --line: #3a342d;
+    --rust: #a5532c;
+    --rust-hi: #d07a45;
+    --bone: #ddd3c2;
+    --ash: #8d857a;
+    --gold: #c9a04a;
+    --gold-hi: #e8c25a;
+    --danger: #c4473a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at top, rgba(165,83,44,0.12), transparent 60%),
+      var(--bg);
+    color: var(--bone);
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #1b1916, #161411);
+    box-shadow: 0 0 0 4px #0e0d0b, 0 0 0 5px var(--line), 0 20px 50px rgba(0,0,0,0.6);
+    padding: 24px;
+    position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 2px solid var(--rust);
+  }
+  .sheet::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+  h1, h2, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-shadow: 0 2px 0 #000;
+  }
+  .subtitle { color: var(--ash); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .divider {
+    height: 8px; margin: 12px auto 0; max-width: 360px;
+    background: linear-gradient(90deg, transparent, var(--rust), transparent) center / 100% 1px no-repeat;
+    position: relative;
+  }
+  .divider::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+    background: #7e22ce; transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 6px rgba(168,85,247,.7);
+  }
+
+  .site-nav { max-width: 1080px; margin: 0 auto 16px; display: flex; gap: 8px; padding: 0 4px; flex-wrap: wrap; }
+  .nav-link {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 10px 18px; background: var(--panel); border: 1px solid var(--line);
+    color: var(--ash); text-decoration: none; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--bone); border-color: var(--rust); }
+  .nav-link.active {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px rgba(165,83,44,0.15);
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .panel > h2 {
+    margin: 0 0 14px;
+    font-size: 16px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--gold);
+    padding-bottom: 10px; border-bottom: 1px solid var(--rust);
+  }
+  .section-lead {
+    margin: 0 0 14px;
+    color: var(--ash); font-style: italic; font-size: 13px; line-height: 1.5;
+  }
+  /* Подзаголовок подраздела внутри раздела (МУТАЦИИ / АРТЕФАКТЫ) */
+  .mods-subhead {
+    margin: 18px 0 12px;
+    font-family: "Cinzel", serif; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--rust-hi);
+    padding-bottom: 8px; border-bottom: 1px dashed var(--line);
+  }
+  .mods-subhead:first-of-type { margin-top: 4px; }
+
+  /* ===== ПЛАВНЫЙ СКРОЛЛ + ЯКОРЯ ===== */
+  html { scroll-behavior: smooth; }
+  #weapons, #armor, #shields, #magic-defense, #mods { scroll-margin-top: 84px; }
+
+  /* ===== НАВИГАЦИЯ ПО РАЗДЕЛАМ (sticky-табы, стиль каталога статусов) ===== */
+  .armory-nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 16px; padding: 10px 12px;
+    background: linear-gradient(180deg, #1b1916, #161411);
+    border: 1px solid var(--line); border-left: 3px solid var(--rust);
+    box-shadow: 0 8px 20px rgba(0,0,0,.45);
+  }
+  .nav-tab {
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 9px 16px; cursor: pointer; text-decoration: none;
+    background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--ash); transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+  }
+  .nav-tab:hover { color: var(--bone); border-color: var(--rust); }
+  .nav-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+  .nav-tab.active {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--rust) 25%, transparent);
+  }
+  @media (max-width: 520px) {
+    .nav-tab { flex: 1 1 100%; text-align: center; }
+  }
+
+  /* Сетка карточек оружия */
+  .weapon-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .weapon-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Карточка оружия — в стиле блока «Зубчатый тесак» из рулбука */
+  .rb-card {
+    background: linear-gradient(180deg, #24201c, #1c1916);
+    border: 1px solid var(--line); border-top: 2px solid var(--rust);
+    padding: 14px 16px; position: relative;
+  }
+  .rb-card.gold { border-top-color: var(--gold); }
+  .rb-card-kicker { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust-hi); }
+  .rb-card-title { font-family: "Cinzel", serif; font-size: 16px; font-weight: 700; color: var(--bone); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; line-height: 1.2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+
+  /* Бейджи */
+  .badge {
+    font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 2px 8px; border: 1px solid; line-height: 1.5; white-space: nowrap; display: inline-block;
+  }
+  .badge.base { color: var(--ash); border-color: #4a443c; background: #24211d; }
+  .badge.ap { color: #9fd6ff; border-color: #2f5f80; background: #14202a; }
+  .stat-key {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 11px; line-height: 1;
+    display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;
+    border: 1px solid var(--rust); color: var(--rust-hi); background: #1a1714;
+    vertical-align: middle; box-sizing: border-box;
+  }
+
+  /* Приёмы оружия */
+  .weapon-moves { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .weapon-moves li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; background: #14110e; border: 1px solid #2c2823; }
+  .weapon-moves .wtext { flex: 1 1 100%; font-size: 14px; }
+  .wbtn { font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; color: #f3e8d8; border: 1px solid var(--rust); background: linear-gradient(180deg, #8f4524, #6a3118); box-shadow: 0 2px 0 #3a1a0c; }
+  .wbtn.base { color: var(--bone); border-color: var(--line); background: linear-gradient(180deg, #2f2a25, #221e1a); box-shadow: 0 2px 0 #0e0d0b; }
+
+  /* Бейдж статуса (ссылки на statuses.html) */
+  .status-tag { display: inline-block; padding: 0 6px; font-size: 12px; font-weight: 700; color: #e8655a; border: 1px solid #6b2a22; background: #2a1411; }
+  .status-tag[class*="status-"] {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+    color: var(--status-c, #e8655a);
+    border: 1px solid color-mix(in srgb, var(--status-c, #c4473a) 40%, transparent);
+    background: color-mix(in srgb, var(--status-c, #c4473a) 15%, transparent);
+    text-decoration: none; cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s, box-shadow .18s;
+  }
+  .status-tag.status-bleeding  { --status-c: #c4473a; }
+  .status-tag.status-cripple   { --status-c: #b0654a; }
+  .status-tag.status-stun      { --status-c: #c9a04a; }
+  .status-tag.status-toxin     { --status-c: #fbbf24; }
+  .status-tag.status-blessing  { --status-c: #e8c25a; }
+  .status-tag.status-jam       { --status-c: #9aa7b0; }
+  .status-tag.status-disorientation { --status-c: #5fb4d6; }
+  .status-tag.status-knockdown { --status-c: #a5532c; }
+  .status-tag.status-poison    { --status-c: #22c55e; }
+  .status-tag.status-burn      { --status-c: #ff6b35; }
+  .status-tag.status-rage      { --status-c: #2dd4bf; }
+  .status-tag.status-fear      { --status-c: #7b6cd9; }
+  .status-tag.status-confusion { --status-c: #8d857a; }
+  .status-tag.status-ardor     { --status-c: #d95fd0; }
+  .status-tag.status-madness   { --status-c: #a855f7; }
+
+  /* Формула-инлайн (как в рулбуке) */
+  .formula-inline {
+    font-weight: 700; color: #fbbf24; background: rgba(251, 191, 36, 0.08);
+    padding: 1px 5px; border-radius: 3px; font-family: 'Courier New', monospace; white-space: nowrap;
+  }
+
+  .seal {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .seal, .seal-logo { background: transparent !important; border: none; box-shadow: none; }
+  .seal-logo {
+    display: block; width: 70px; height: 50px; margin: 0 auto 6px;
+    object-fit: contain; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.75));
+  }
+  .seal span {
+    font-family: "Orbitron", sans-serif; font-size: 9px; letter-spacing: .4em;
+    color: rgba(192,132,252,.8); text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <nav class="site-nav" aria-label="Навигация по сайту">
+    <a class="nav-link" href="./index.html">Анкета</a>
+    <a class="nav-link" href="./schools.html">Кодекс</a>
+    <a class="nav-link active" href="./armory.html" aria-current="page">Армори</a>
+    <a class="nav-link" href="./rulebook.html">Рулбук</a>
+    <a class="nav-link" href="./lore.html">Лор</a>
+    <a class="nav-link" href="./statuses.html">Статусы</a>
+    <a class="nav-link" href="./tarot.html">Таро</a>
+  </nav>
+
+  <header>
+    <h1>Армори</h1>
+    <div class="subtitle">Оружие Пепельных Земель</div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ===== НАВИГАЦИЯ ПО РАЗДЕЛАМ ===== -->
+  <nav class="armory-nav" aria-label="Разделы армори">
+    <a href="#weapons" class="nav-tab active" data-target="weapons">🔪 Оружие</a>
+    <a href="#armor" class="nav-tab" data-target="armor">🛡️ Броня</a>
+    <a href="#shields" class="nav-tab" data-target="shields">⚔️ Щиты</a>
+    <a href="#magic-defense" class="nav-tab" data-target="magic-defense">📿 Магические предметы</a>
+    <a href="#mods" class="nav-tab" data-target="mods">🧬 Модификации</a>
+  </nav>
+
+  <!-- ===== ОРУЖИЕ (общий якорь) ===== -->
+  <div id="weapons" class="armory-section">
+
+  <!-- ===== ОБЫЧНОЕ ОРУЖИЕ ===== -->
+  <section class="panel" aria-labelledby="h-common">
+    <h2 id="h-common">Обычное</h2>
+    <div class="weapon-grid">
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Короткий меч</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила или Ловкость <span class="stat-key">S</span> <span class="stat-key">A</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Укол»</span><span class="badge ap">1 AP · 1/раунд</span><span class="wtext">+1 к попаданию, игнорирует 1 P.DR.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Боевой топор</div>
+        <div class="chips"><span class="badge base">Полуторное · 1.5H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d8 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Рубящий удар»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Накладывает <a class="status-tag status-cripple" href="statuses.html#status-cripple">[Увечье]</a> на цель (−2 к уклонению на 1 ход).</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Длинный лук</div>
+        <div class="chips"><span class="badge base">Двуручное · 2H</span><span class="badge base">Восприятие <span class="stat-key">P</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d8 + Стат</strong> физического урона. Дальний бой, дальность 4.</span></li>
+          <li><span class="wbtn">«Дальний выстрел»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">+1 к дальности (итого 5), −2 к попаданию.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Булава</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Оглушающий удар»</span><span class="badge ap">3 AP · 1/раунд</span><span class="wtext">Атака в VATS. Если урон превысил порог → <a class="status-tag status-stun" href="statuses.html#status-stun">[Оглушение]</a> на 1 ход.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Зубчатый тесак</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Вспороть брюхо»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Наносит обычный урон. Если удар пробил броню → то накладывает 1 стак <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a>.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Блокнот со светящимся текстом</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d6 + Стат</strong> магического урона. Дальний бой, дальность 4.</span></li>
+          <li><span class="wbtn">«Залп энергии»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Урон игнорирует 1 M.DR.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Лютня</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Харизма <span class="stat-key">C</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d4 + Стат</strong> магического урона. Дальний бой, дальность 3.</span></li>
+          <li><span class="wbtn">«Вдохновляющая мелодия»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Накладывает на союзника в радиусе 3 гексов <a class="status-tag status-blessing" href="statuses.html#status-blessing">[Благословение]</a>.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== ОСОБОЕ ОРУЖИЕ ===== -->
+  <section class="panel" aria-labelledby="h-special">
+    <h2 id="h-special">Особое</h2>
+    <div class="weapon-grid">
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Кольцо с фелнитом</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d10 + Стат</strong> магического урона. Дальний бой, дальность 4.</span></li>
+          <li><span class="wbtn">«Стрела скверны»</span><span class="badge ap">3 AP · 1/раунд</span><span class="wtext">Атака в VATS. Если урон превысил порог → <a class="status-tag status-toxin" href="statuses.html#status-toxin">[Токсин]</a> на цель.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Арбалет</div>
+        <div class="chips"><span class="badge base">Двуручное · 2H</span><span class="badge base">Восприятие <span class="stat-key">P</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d10 + Стат</strong> физического урона. Дальний бой, дальность 4.</span></li>
+          <li><span class="wbtn">«Пробивной болт»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Игнорирует 2 P.DR цели.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Мушкет</div>
+        <div class="chips"><span class="badge base">Двуручное · 2H</span><span class="badge base">Восприятие <span class="stat-key">P</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>2d6 + Стат</strong> физического урона. Дальний бой, дальность 3.</span></li>
+          <li><span class="wbtn">«Залп»</span><span class="badge ap">3 AP · 1/раунд</span><span class="wtext">−4 к попаданию, +4 к урону.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Рапира</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Ловкость или Сила <span class="stat-key">A</span> <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d8 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn base">«Тонкий клинок» (пассивно)</span><span class="wtext">При парировании встречный бросок с +2.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Алебарда</div>
+        <div class="chips"><span class="badge base">Двуручное · 2H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d10 + Стат</strong> физического урона. Ближний бой, дальность 2.</span></li>
+          <li><span class="wbtn">«Широкое рубящее движение»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Поражает цель и 1 соседний гекс на выбор игрока (сплеш).</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== УНИКАЛЬНОЕ ОРУЖИЕ ===== -->
+  <section class="panel" aria-labelledby="h-unique">
+    <h2 id="h-unique">Уникальное</h2>
+    <div class="weapon-grid">
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Пси-клинок</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>2d6 + Стат</strong> магического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Синаптический укол»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Игнорирует 3 M.DR.</span></li>
+          <li><span class="wbtn">«Перегрузка»</span><span class="badge ap">3 AP · 1/бой</span><span class="wtext">Урон +2, но оружие получает <a class="status-tag status-jam" href="statuses.html#status-jam">[Осечка]</a> на 1 ход.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Револьвер автоматона</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Восприятие <span class="stat-key">P</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>2d6 + Стат</strong> физического урона. Дальний бой, дальность 5.</span></li>
+          <li><span class="wbtn">«Выстрел упреждение» (реакция)</span><span class="badge ap">2 AP</span><span class="wtext">Если у тебя сохранены AP, соверши атаку по возможности с револьвера по врагу, который входит в радиус 5 гексов или убегает (обычно атака по возможности только в ближнем бою).</span></li>
+        </ul>
+      </article>
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Алый клинок</div>
+        <div class="chips"><span class="badge base">Полуторное · 1.5H</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d10 + Стат</strong> физического урона. Ближний бой, дальность 1.</span></li>
+          <li><span class="wbtn">«Жажда крови»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">При попадании восстанови HP = 50% от нанесённого урона с округлением вверх.</span></li>
+        </ul>
+      </article>
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Жезл пламени</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="badge ap">2 AP</span><span class="wtext"><strong>1d8 + Стат</strong> магического урона. Дальний бой, дальность 4.</span></li>
+          <li><span class="wbtn">«Огненный шар»</span><span class="badge ap">3 AP · 1/раунд</span><span class="wtext">Урон по площади (радиус 1 гекс от цели), урон = <span class="formula-inline">1d8 + модификатор I</span> (магический).</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  </div><!-- /#weapons -->
+
+  <!-- ===== БРОНЯ ===== -->
+  <section class="panel" aria-labelledby="armor">
+    <h2 id="armor">Броня</h2>
+    <p class="section-lead">Класс брони определяет требуемый Ранг S. Превышение класса = −1 AP к пулу (см. рулбук).</p>
+    <div class="weapon-grid">
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Кожаная куртка</div>
+        <div class="chips"><span class="badge base">Лёгкая броня (P1)</span><span class="badge base">P.DR: 1</span><span class="badge base">M.DR: 0</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Защита</span><span class="wtext">Физическая броня <strong>P.DR: 1</strong>, магическое сопротивление <strong>M.DR: 0</strong>.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Бригантина</div>
+        <div class="chips"><span class="badge base">Средняя броня (P2)</span><span class="badge base">P.DR: 3</span><span class="badge base">M.DR: 1</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Защита</span><span class="wtext">Физическая броня <strong>P.DR: 3</strong>, магическое сопротивление <strong>M.DR: 1</strong>.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Латы</div>
+        <div class="chips"><span class="badge base">Тяжёлая броня (P3)</span><span class="badge base">P.DR: 4</span><span class="badge base">M.DR: 1</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Защита</span><span class="wtext">Физическая броня <strong>P.DR: 4</strong>, магическое сопротивление <strong>M.DR: 1</strong>.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Реликтовые латы</div>
+        <div class="chips"><span class="badge base">Тяжёлая броня (P3)</span><span class="badge base">P.DR: 5</span><span class="badge base">M.DR: 3</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Защита</span><span class="wtext">Физическая броня <strong>P.DR: 5</strong>, магическое сопротивление <strong>M.DR: 3</strong>.</span></li>
+          <li><span class="wbtn base">Реликтовая устойчивость (пассивно)</span><span class="wtext">В начале хода носителя снимает 1 стак случайного дебаффа. Эффект срабатывает до тика (приоритет перед <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечением]</a>, <a class="status-tag status-burn" href="statuses.html#status-burn">[Ожогом]</a>, <a class="status-tag status-poison" href="statuses.html#status-poison">[Ядом]</a> и т.д.).</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Экзоскелет автоматона</div>
+        <div class="chips"><span class="badge base">Тяжёлая броня (P3)</span><span class="badge base">P.DR: 5</span><span class="badge base">M.DR: 3</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Защита</span><span class="wtext">Физическая броня <strong>P.DR: 5</strong>, магическое сопротивление <strong>M.DR: 3</strong>.</span></li>
+          <li><span class="wbtn base">Адаптивная технология (пассивно)</span><span class="wtext">+5 к порогу VATS.</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== ЩИТЫ ===== -->
+  <section class="panel" aria-labelledby="shields">
+    <h2 id="shields">Щиты</h2>
+    <p class="section-lead">Щиты оформляются как оружие: имеют удар (1/раунд) и пассивный бонус к парированию. Класс щита определяет требуемый Ранг S.</p>
+    <div class="weapon-grid">
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Баклер</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Лёгкий щит (P1)</span><span class="badge base">P.DR: 1</span><span class="badge base">M.DR: 0</span><span class="badge base">Сила или Ловкость <span class="stat-key">S</span> <span class="stat-key">A</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="wtext">Нет.</span></li>
+          <li><span class="wbtn">«Удар щитом»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext"><strong>1d4 + модификатор стата</strong>, физический урон, дальность 1 гекс. Цель получает <a class="status-tag status-disorientation" href="statuses.html#status-disorientation">[Дезориентацию]</a> (−2 к следующему броску атаки).</span></li>
+          <li><span class="wbtn base">Пассивно</span><span class="wtext">+2 к встречному броску парирования.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Пехотный щит</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Средний щит (P2)</span><span class="badge base">P.DR: 2</span><span class="badge base">M.DR: 0</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="wtext">Нет.</span></li>
+          <li><span class="wbtn">«Удар щитом»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext"><strong>1d6 + модификатор S</strong>, физический урон, дальность 1 гекс. Цель отбрасывается на 1 гекс от тебя (по прямой; если за целью препятствие — урон наносится, отбрасывания нет).</span></li>
+          <li><span class="wbtn base">Пассивно</span><span class="wtext">+3 к встречному броску парирования.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">Осадная павеза</div>
+        <div class="chips"><span class="badge base">Одноручное · 1H</span><span class="badge base">Тяжёлый щит (P3)</span><span class="badge base">P.DR: 3</span><span class="badge base">M.DR: 0</span><span class="badge base">Сила <span class="stat-key">S</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Базовая атака</span><span class="wtext">Нет.</span></li>
+          <li><span class="wbtn">«Удар щитом»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext"><strong>1d8 + модификатор S</strong>, физический урон, дальность 1 гекс. Цель получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a> (падает, подъём требует 2 AP, атаки по ней с +2).</span></li>
+          <li><span class="wbtn base">Пассивно</span><span class="wtext">+4 к встречному броску парирования.</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== МАГИЧЕСКИЕ ПРЕДМЕТЫ ЗАЩИТЫ ===== -->
+  <section class="panel" aria-labelledby="magic-defense">
+    <h2 id="magic-defense">Магические предметы защиты</h2>
+    <p class="section-lead">Предметы, дающие M.DR и магическую защиту. Не являются оружием.</p>
+    <div class="weapon-grid">
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Обсидиановый идол</div>
+        <div class="chips"><span class="badge base">Лёгкий щит (P1)</span><span class="badge base">P.DR: 0</span><span class="badge base">M.DR: 2</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Отражение скверны (пассивно)</span><span class="wtext">При парировании магической атаки (включая дистанционную) встречный бросок с +2. Если результат равен или выше броска атаки — атака отбита и наносит 0 урона, кастер получает <a class="status-tag status-toxin" href="statuses.html#status-toxin">[Токсин]</a> на 1 ход.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">Амулет травницы</div>
+        <div class="chips"><span class="badge base">Лёгкий щит (P1)</span><span class="badge base">P.DR: 0</span><span class="badge base">M.DR: 0</span><span class="badge base">Интеллект <span class="stat-key">I</span></span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn">«Целебный отвар»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">+1d4 HP союзнику в радиусе 1 гекса.</span></li>
+          <li><span class="wbtn">«Дымка»</span><span class="badge ap">2 AP · 1/раунд</span><span class="wtext">Снимает 1 статус <a class="status-tag status-poison" href="statuses.html#status-poison">[Яд]</a> / <a class="status-tag status-toxin" href="statuses.html#status-toxin">[Токсин]</a> / <a class="status-tag status-bleeding" href="statuses.html#status-bleeding">[Кровотечение]</a> с цели в радиусе 1 гекса.</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== МОДИФИКАЦИИ ===== -->
+  <section class="panel" aria-labelledby="mods">
+    <h2 id="mods">Модификации</h2>
+    <p class="section-lead">Мутации и артефакты, меняющие персонажа навсегда. Занимают слоты модификаций (1–3 в зависимости от Ранга Интеллекта). Снять модификацию невозможно — мутации вросли в тело, артефакты приросли к ауре носителя.</p>
+
+    <h3 class="mods-subhead">Мутации</h3>
+    <div class="weapon-grid">
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">👁️ Аномальное зрение</div>
+        <div class="chips"><span class="badge base">Мутация</span><span class="badge base">1 слот</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Эффект</span><span class="wtext">Автоматически обнаруживает скрытых/невидимых врагов в радиусе 3 гексов. При атаке по обнаруженной цели — <strong>+1 к урону</strong>.</span></li>
+          <li><span class="wbtn base">Слоты</span><span class="wtext">1 слот модификаций.</span></li>
+          <li><span class="wbtn base">Побочка</span><span class="wtext">Постоянная: −1 к скрытности в темноте (глаза слабо светятся, выдают позицию).</span></li>
+          <li><span class="wbtn base">Почему нельзя снять</span><span class="wtext">Склера стала чёрной, радужка приобрела кристаллический блеск. Вырвать глаза = ослепнуть.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card weapon-card">
+        <div class="rb-card-title">⚡ Пожиратель душ</div>
+        <div class="chips"><span class="badge base">Мутация</span><span class="badge base">2 слота</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Эффект</span><span class="wtext">При убийстве врага (снижение HP до 0) — восстанавливаешь 1 AP и получаешь 1 стак <a class="status-tag status-rage" href="statuses.html#status-rage">[Раж]</a>. Лимит: 1 раз за раунд.</span></li>
+          <li><span class="wbtn base">Слоты</span><span class="wtext">2 слота модификаций.</span></li>
+          <li><span class="wbtn base">Побочка</span><span class="wtext">Нет (но занимает 2 слота).</span></li>
+          <li><span class="wbtn base">Почему нельзя снять</span><span class="wtext">Тело научилось поглощать энергию умирающих. Отключить = вернуться к обычной физиологии.</span></li>
+        </ul>
+      </article>
+
+    </div>
+
+    <h3 class="mods-subhead">Артефакты</h3>
+    <div class="weapon-grid">
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">🌑 Метка Бездны</div>
+        <div class="chips"><span class="badge base">Артефакт</span><span class="badge base">1 слот</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Эффект</span><span class="wtext">Каждый раз, когда на тебя накладывают <a class="status-tag status-fear" href="statuses.html#status-fear">[Страх]</a> или <a class="status-tag status-confusion" href="statuses.html#status-confusion">[Смятение]</a>, ты вместо этого получаешь эквивалентное количество стаков <a class="status-tag status-ardor" href="statuses.html#status-ardor">[Азарт]</a> и 1 стак <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумие]</a>.</span></li>
+          <li><span class="wbtn base">Слоты</span><span class="wtext">1 слот модификаций.</span></li>
+          <li><span class="wbtn base">Побочка</span><span class="wtext">Нет (эффект сам по себе двойственный — получаешь пользу, но копишь <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумие]</a>).</span></li>
+          <li><span class="wbtn base">Почему нельзя снять</span><span class="wtext">Бездна «отметила» тебя. Попытка снять = Бездна забирает весь накопленный Азарт разом (мгновенное <a class="status-tag status-madness" href="statuses.html#status-madness">[Безумие]</a> на 3 стака).</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">🔮 Печать подмены</div>
+        <div class="chips"><span class="badge base">Артефакт</span><span class="badge base">1 слот</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Эффект</span><span class="wtext">Позволяет заменить основной стат любой школы на другой (например, в Carnivore использовать <span class="stat-key">A</span> вместо <span class="stat-key">P</span>). Выбор школы и стата фиксируется при установке.</span></li>
+          <li><span class="wbtn base">Слоты</span><span class="wtext">1 слот модификаций.</span></li>
+          <li><span class="wbtn base">Побочка</span><span class="wtext">Искупается: в первых 5 боях — −1 к урону этой школы. После 5 боёв штраф исчезает навсегда.</span></li>
+          <li><span class="wbtn base">Почему нельзя снять</span><span class="wtext">Печать перестроила связь между школой и телом. Снятие = школа перестаёт работать вообще.</span></li>
+        </ul>
+      </article>
+
+      <article class="rb-card gold weapon-card">
+        <div class="rb-card-title">💎 Фелнитовый осколок</div>
+        <div class="chips"><span class="badge base">Артефакт</span><span class="badge base">1 слот</span></div>
+        <ul class="weapon-moves">
+          <li><span class="wbtn base">Эффект</span><span class="wtext">+1 к критическому диапазону (крит на 19–20 вместо 20).</span></li>
+          <li><span class="wbtn base">Слоты</span><span class="wtext">1 слот модификаций.</span></li>
+          <li><span class="wbtn base">Побочка</span><span class="wtext">Постоянная: при критическом промахе (выпало 1) — артефакт «поглощает» носителя (персонаж становится NPC под контролем Мастера на 1 раунд).</span></li>
+          <li><span class="wbtn base">Почему нельзя снять</span><span class="wtext">Осколок прирос к ауре, питается критическими моментами. Попытка снять = осколок заберёт всю энергию разом (смерть).</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="seal">
+    <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
+    <span>JESTER STUDIO</span>
+  </footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const tabs = [...document.querySelectorAll(".armory-nav .nav-tab")];
+  const setActive = id => tabs.forEach(t => t.classList.toggle("active", t.dataset.target === id));
+
+  // Клик по табу — подсветка (плавный скролл даёт scroll-behavior: smooth + якорь)
+  tabs.forEach(tab => tab.addEventListener("click", () => setActive(tab.dataset.target)));
+
+  // Подсветка активного таба при прокрутке
+  const sections = tabs
+    .map(t => document.getElementById(t.dataset.target))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    }, { rootMargin: "-84px 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] });
+    sections.forEach(s => io.observe(s));
+  }
+})();
+</script>
+</body>
+</html>

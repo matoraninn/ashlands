@@ -573,6 +573,7 @@
   <nav class="site-nav" aria-label="Навигация по сайту">
     <a class="nav-link" href="./index.html">Анкета</a>
     <a class="nav-link" href="./schools.html">Кодекс</a>
+    <a class="nav-link" href="./armory.html">Армори</a>
     <a class="nav-link active" href="./rulebook.html" aria-current="page">Рулбук</a>
     <a class="nav-link" href="./lore.html">Лор</a>
     <a class="nav-link" href="./statuses.html">Статусы</a>
@@ -630,6 +631,7 @@
               <li><a href="#combat-armor">Броня и защита</a></li>
               <li><a href="#combat-grip">Хват оружия</a></li>
               <li><a href="#combat-weapons">Приёмы оружия</a></li>
+              <li><a href="#combat-stances">Система стоек</a></li>
               <li><a href="#combat-vats">VATS и криты</a></li>
             </ol>
           </li>
@@ -916,11 +918,11 @@
         <div class="card-grid three">
           <article class="rb-card tier-card">
             <div class="rank-top"><span class="badge ap">1 AP</span><span class="rank-cost">Быстрое</span></div>
-            <p>Перемещение (на количество гексов = параметру «Скорость»), смена боевой стойки, достать/убрать оружие или предмет с пояса.</p>
+            <p>Перемещение (на количество гексов = параметру «Скорость»), достать/убрать оружие или предмет с пояса.</p>
           </article>
           <article class="rb-card tier-card gold">
             <div class="rank-top"><span class="badge ap">2 AP</span><span class="rank-cost">Стандартное</span></div>
-            <p>Обычная базовая атака по корпусу (ближний или дальний бой), применение большинства активных приёмов.</p>
+            <p>Обычная базовая атака по корпусу (ближний или дальний бой), применение большинства активных приёмов, смена боевой стойки.</p>
           </article>
           <article class="rb-card tier-card ult">
             <div class="rank-top"><span class="badge ap">3 AP</span><span class="rank-cost">Сложное</span></div>
@@ -983,6 +985,14 @@
               <dt>Механика</dt><dd>Вы наносите мгновенный внеочередной базовый удар в спину убегающему.</dd>
             </dl>
           </article>
+          <article class="rb-card react-card">
+            <div class="rank-top"><span class="rank-cost">Контратака</span><span class="badge ap">2 AP</span></div>
+            <dl class="rank-dl">
+              <dt>Триггер</dt><dd>Враг совершает атаку ближнего боя против тебя (попал он или промахнулся — неважно).</dd>
+              <dt>Механика</dt><dd>Ты наносишь мгновенный внеочередной базовый удар оружием ближнего боя по атакующему. Бросок атаки — обычный (без преимущества). Урон от атаки врага при этом <strong>НЕ отменяется</strong> (в отличие от парирования).</dd>
+              <dt>Ограничение</dt><dd><strong>1 раз за раунд.</strong> На одну атаку врага можно использовать только одну реакцию ближнего боя — Парирование ИЛИ Контратаку.</dd>
+            </dl>
+          </article>
         </div>
 
         <h3 id="combat-armor">Броня и защита <a class="anchor" href="#combat-armor" aria-label="Ссылка на раздел">§</a></h3>
@@ -1031,22 +1041,45 @@
           </ul>
         </article>
 
+        <h3 id="combat-stances">Система стоек <a class="anchor" href="#combat-stances" aria-label="Ссылка на раздел">§</a></h3>
+        <p>Стойка — это боевой профиль персонажа, определяющий его стиль боя. В отличие от баффов (которые стакаются), стойка держится до следующей смены и даёт постоянный модификатор к базовой атаке и защите.</p>
+        <h4>Правила стоек</h4>
+        <ul>
+          <li><b>Активна ровно одна стойка.</b> При смене старая гаснет, новая загорается; бонусы и штрафы старой перестают действовать.</li>
+          <li><b>Длительность:</b> до следующей смены (не до конца раунда).</li>
+          <li><b>Смена стойки — действие за 2 AP.</b> В раунд смены ты можешь перестроиться и ударить, но не перемещаться (2 AP смена + 2 AP удар = весь базовый пул).</li>
+          <li><b>Первая стойка</b> принимается бесплатно до начала первого раунда — персонаж уже стоит в выбранной стойке.</li>
+          <li><b>Стойка модифицирует базовую атаку</b> (урон, ренж, защиту), но не заменяет её: в любой стойке можно совершить базовую атаку.</li>
+          <li>Какая стойка выбрана и сколько стоек доступно — задаётся описанием школы.</li>
+        </ul>
+
         <h3 id="combat-vats">VATS и криты <a class="anchor" href="#combat-vats" aria-label="Ссылка на раздел">§</a></h3>
+        <p>V.A.T.S. — система прицельных ударов по зонам тела. Стоит <b>3 AP</b> (сложное действие). Атакующий выбирает зону: конечности (руки/ноги) или голову (либо иной уязвимый узел — ядро, сочленение — на усмотрение мастера). Штраф к попаданию зависит от Ранга [P].</p>
+
+        <h4>Модификаторы прицельной атаки (по P)</h4>
         <div class="table-wrap">
           <table class="rb-table">
-            <caption>Модификаторы прицельной атаки (по <span class="stat-key">P</span>) и крит (по <span class="stat-key">L</span>)</caption>
-            <thead><tr><th>Ранг</th><th class="num">Конечности</th><th class="num">Голова</th><th class="num">Крит-диапазон</th></tr></thead>
+            <thead><tr><th>Ранг</th><th class="num">Конечности</th><th class="num">Голова</th></tr></thead>
             <tbody>
-              <tr><td><span class="badge base">Р1</span></td><td class="num mod-neg">−4</td><td class="num mod-neg">−6</td><td class="num">20</td></tr>
-              <tr><td><span class="badge master">Р2</span></td><td class="num mod-neg">−2</td><td class="num mod-neg">−4</td><td class="num">19–20</td></tr>
-              <tr><td><span class="badge legend">Р3</span></td><td class="num">0</td><td class="num mod-neg">−2</td><td class="num">18–20</td></tr>
+              <tr><td><span class="badge base">Р1</span></td><td class="num mod-neg">−4</td><td class="num mod-neg">−6</td></tr>
+              <tr><td><span class="badge master">Р2</span></td><td class="num mod-neg">−2</td><td class="num mod-neg">−4</td></tr>
+              <tr><td><span class="badge legend">Р3</span></td><td class="num">0</td><td class="num mod-neg">−2</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout">
-          <div class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Порог VATS</div>
-          <p>Минимальный чистый урон, необходимый для наложения <strong>Нокдауна</strong> (ноги, 2 AP на подъём) или <strong>Травмы руки</strong> (−4 к атакам цели на 1 раунд). Равен Выносливости цели.</p>
-        </div>
+        <p><i>Крит-диапазон (20 / 19–20 / 18–20) — это бонус Удачи [L], он действует на все атаки, включая VATS, и не является частью механики прицела.</i></p>
+
+        <h4>Порог VATS</h4>
+        <p>Минимальный чистый урон (после вычета брони), необходимый для наложения статуса на <b>конечность</b>. Равен Выносливости цели (значение E, 1–10). На голову порог <b>не</b> распространяется.</p>
+
+        <h4>Эффекты при попадании</h4>
+        <ul class="rb-list">
+          <li><b>Ноги:</b> при попадании и чистом уроне ≥ порога цель получает <a class="status-tag status-knockdown" href="statuses.html#status-knockdown">[Нокдаун]</a> (лежит, 2 AP на подъём, +2 к броскам по ней).</li>
+          <li><b>Руки:</b> при попадании и чистом уроне ≥ порога цель получает <a class="status-tag status-injury" href="statuses.html#status-injury">[Травму]</a> (−4 к броскам атаки на 1 раунд).</li>
+          <li><b>Голова / уязвимый узел:</b> при попадании удар наносит <b>критический урон ×2</b>, независимо от порога VATS. Этот крит не стакается с критом от натуральной 20 (берётся максимум ×2).</li>
+        </ul>
+
+        <p><i>Пример: у цели E = 5, порог VATS = 5. Бьёшь по ногам и наносишь 7 чистого урона → [Нокдаун]. Бьёшь по голове и попадаешь → урон ×2, даже если чистого урона всего 2.</i></p>
       </section>
 
       <!-- ===================== IV. ШКОЛЫ МАСТЕРСТВ ===================== -->

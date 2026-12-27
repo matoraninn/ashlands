@@ -44,8 +44,8 @@ const TAROT_CARDS = [
   {
     id: 4, numeral: "IV", name: "Император", en: "The Emperor",
     file: "tarot4.png", available: true,
-    type: "Пассивно",
-    bonus: "Порог сопротивления сбиванию с ног и травмам VATS навсегда увеличен на +3 к Выносливости."
+    type: "Пассивно + 1 раз за бой (0 AP)",
+    bonus: "Порог VATS навсегда увеличен на <b>+3 к Выносливости</b>. Снять все дебаффы с себя."
   },
   {
     id: 5, numeral: "V", name: "Иерофант", en: "The Hierophant",
@@ -123,7 +123,7 @@ const TAROT_CARDS = [
     id: 17, numeral: "XVII", name: "Звезда", en: "The Star",
     file: "tarot17.png", available: true,
     type: "Пассивно",
-    bonus: "Постоянный бонус +2 ко всем броскам на попадание (d20) для любого типа оружия."
+    bonus: "Постоянный бонус +2 ко всем броскам на попадание (d20) для любого типа оружия, включая прицельные удары V.A.T.S."
   },
   {
     id: 18, numeral: "XVIII", name: "Луна", en: "The Moon",
