@@ -23,6 +23,7 @@
     --violet: #7e22ce;
     --gm-acc: #2e9e7b;
     --gm-acc-hi: #5fd3a8;
+    --gm-acc-dim: #1f6e56;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -398,6 +399,26 @@
     background: linear-gradient(180deg, #16241f, #101a17);
     box-shadow: 0 0 12px rgba(46,158,123,.30);
   }
+
+  /* Ссылки в gm-контенте */
+  .gm-content a {
+    color: var(--gm-acc);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .gm-content a:hover {
+    color: var(--bone);
+    border-bottom-color: var(--gm-acc);
+  }
+  .gm-content a:visited {
+    color: var(--gm-acc-dim);
+  }
+  .gm-content a.lore-card {
+    color: var(--bone);
+    border-bottom: 0;
+  }
+  .gm-content a.lore-card:visited { color: var(--bone); }
 </style>
 </head>
 <body>
@@ -421,6 +442,7 @@
 
   <div class="gm-banner" role="note">🔒 МЕТА · только для мастера · не деплоится на сайт</div>
 
+  <div class="gm-content">
   <section class="panel">
     <h2>Локальные файлы меты</h2>
     <p class="lore-p">Папка <code>gm/</code> лежит в корне репозитория, а не в <code>public/</code>. На статический хостинг она не попадает — ссылок из публичных страниц на неё нет.</p>
@@ -457,6 +479,7 @@
       </a>
     </div>
   </section>
+  </div>
 
   <footer class="seal">
     <img src="../public/img/seal.png" alt="Jester Studio" class="seal-logo" />
