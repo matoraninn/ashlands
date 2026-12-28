@@ -21,6 +21,8 @@
     --gold: #c9a04a;
     --gold-hi: #f3d98a;
     --violet: #7e22ce;
+    --gm-acc: #2e9e7b;
+    --gm-acc-hi: #5fd3a8;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -367,22 +369,46 @@
     margin: 0 0 16px; padding: 10px 14px;
     font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
     letter-spacing: .12em; text-transform: uppercase;
-    color: #e9d5ff; background: linear-gradient(180deg, #2a1a3a, #1c1226);
-    border: 1px solid var(--violet);
-    box-shadow: 0 0 18px rgba(126,34,206,.25);
+    color: var(--gm-acc-hi); background: linear-gradient(180deg, #16241f, #101a17);
+    border: 1px solid var(--gm-acc);
+    box-shadow: 0 0 18px rgba(46,158,123,.28);
+  }
+  .gm-banner strong { color: var(--gm-acc-hi); }
+  .gm-only {
+    border-left: 2px solid var(--gm-acc);
+    padding-left: 12px;
+    margin: 12px 0;
+  }
+  .gm-only::before {
+    content: "🔒 GM · ";
+    font-family: "Orbitron", sans-serif;
+    font-size: 10px;
+    color: var(--gm-acc);
+    letter-spacing: 0.1em;
+  }
+  .nav-link.gm-active {
+    color: var(--gm-acc-hi); border-color: var(--gm-acc);
+    background: linear-gradient(180deg, #16241f, #101a17);
+    box-shadow: 0 0 12px rgba(46,158,123,.30);
+  }
+  .nav-link:hover { border-color: var(--gm-acc); }
+  .gm-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .gm-nav .nav-link.active {
+    color: var(--gm-acc-hi); border-color: var(--gm-acc);
+    background: linear-gradient(180deg, #16241f, #101a17);
+    box-shadow: 0 0 12px rgba(46,158,123,.30);
   }
 </style>
 </head>
 <body>
 <main class="sheet" id="top">
-  <nav class="site-nav" aria-label="Навигация по сайту">
-    <a class="nav-link" href="../public/index.html">Анкета</a>
-    <a class="nav-link" href="../public/schools.html">Кодекс</a>
-    <a class="nav-link" href="../public/armory.html">Армори</a>
-    <a class="nav-link" href="../public/rulebook.html">Рулбук</a>
-    <a class="nav-link" href="./index.html">GM</a>
-    <a class="nav-link" href="../public/statuses.html">Статусы</a>
-    <a class="nav-link" href="../public/tarot.html">Таро</a>
+  <nav class="site-nav gm-nav" aria-label="Навигация по мете">
+    <a class="nav-link" href="./index.html">ГМ · оглавление</a>
+    <a class="nav-link" href="./lore-cosmology-gm.html">Космос · мета</a>
+    <a class="nav-link active" href="./lore-locations-gm.html">Локации · мета</a>
+    <a class="nav-link" href="./lore-factions-gm.html">Фракции · мета</a>
+    <a class="nav-link" href="./lore-bestiary-gm.html">Бестиарий · мета</a>
+    <a class="nav-link" href="./lore-relics-gm.html">Реликты · мета</a>
   </nav>
 
   <a class="back-link" href="./index.html">← GM · оглавление</a>
