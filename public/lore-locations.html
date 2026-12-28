@@ -361,31 +361,6 @@
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
 
-  /* GM / PLAYER РАЗДЕЛЕНИЕ */
-  .gm-only { display: none; }
-  .player-only { display: block; }
-  body.is-gm .gm-only { display: block; }
-  body.is-gm .gm-only .gm-only { border-left: 0; padding-left: 0; margin: 8px 0; }
-  body.is-gm .gm-only .gm-only::before { content: none; }
-  body.is-gm .player-only { display: none; }
-  .gm-only {
-    border-left: 2px solid var(--violet);
-    padding-left: 12px;
-    margin: 12px 0;
-  }
-  .gm-only::before {
-    content: "🔒 GM · ";
-    font-family: "Orbitron", sans-serif;
-    font-size: 10px;
-    color: var(--violet);
-    letter-spacing: 0.1em;
-  }
-  .gm-toggle { padding: 8px 12px; }
-  body.is-gm .gm-toggle {
-    color: var(--violet);
-    border-color: var(--violet);
-    box-shadow: 0 0 12px rgba(126,34,206,0.25);
-  }
 </style>
 </head>
 <body>
@@ -398,12 +373,6 @@
     <a class="nav-link active" href="./lore.html" aria-current="page">Лор</a>
     <a class="nav-link" href="./statuses.html">Статусы</a>
     <a class="nav-link" href="./tarot.html">Таро</a>
-    <button class="nav-link gm-toggle" type="button" aria-label="GM-режим" title="GM-режим (требует входа на стартовой странице)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
-    </button>
   </nav>
 
   <a class="back-link" href="./lore.html">← Вернуться к Хроникам</a>
@@ -451,10 +420,6 @@
     <div class="lore-block">
       <h3 class="lore-sub">Пустоши и дикие земли</h3>
       <p class="lore-p">Глухой Риф — остров-тюрьма Селахии, затонувший пятнадцать лет назад в результате катастрофы. Причины неизвестны. Официальная версия: природный катаклизм. Неофициальная: рукотворное бедствие. Остров раскололся и ушёл под воду, заключённые мутировали в Глубинных. Руины верхней части острова всё ещё торчат из воды — опасная локация, куда мало кто возвращается.</p>
-      <div class="gm-only">
-        <h3>Истинная причина затопления</h3>
-        <p>Пятнадцать лет назад тайная ячейка Архаистов проникла на Риф и вынесла из катакомб <strong>Резонансный Камертон</strong> — реликт Творцов, способный сдвигать тектонические плиты. Они пытались настроить его частоту на труп Архая на дне, чтобы «разбудить» его. Частота сорвалась: Камертон вызвал локальный разлом, остров провалился, фелнит внутри расплавился и дал мутагенную волну. Заключённые, включая маленького принца Мако Валориса (1–5 лет), мутировали в Глубинных. Камертон лежит на дне и по сей день травит воду и питает Левиафана. Архаисты до сих пор ищут, как его достать. Узурпатор Селахии скрывает правду, потому что его предки-тюремщики либо провалили задачу, либо сами были Архаистами.</p>
-      </div>
       <p class="lore-p"><strong>Костяное Море</strong> — разделяет континенты. Названо так, потому что на дне погребены трупы Архаев; их разложение делает воду мутагенной. Плавать опасно, но возможно. Морские торговые пути развиты слабо из-за постоянной опасности. Официально на картах Селахии — <em>Костяной Океан</em>.</p>
       <h3>Откуда мутации</h3>
       <p>Три фактора: (1) <strong>фон Костяного Моря</strong> — за века вода и фауна пропитались мутагеном, рыбаки и моряки получают лёгкие признаки (чешуя, жабры, увеличенные глаза); (2) <strong>Левиафан</strong> — рядом с его тушей концентрация выше, мутации идут быстрее; (3) <strong>выбросы фелнита</strong> — кустарное вскрытие реликтов даёт мгновенную, уродующую дозу. Обращение (человек → Глубинный) возможно, если годами жить у трупа Левиафана. Все постлюди размножаются как люди; межрасовые браки реальны при человекоподобии 80–100%.</p>
@@ -475,28 +440,5 @@
     <span>JESTER STUDIO</span>
   </footer>
 </main>
-<script>
-  (() => {
-    const session = JSON.parse(localStorage.getItem("ashlands.session.v1") || "null");
-    const urlView = new URLSearchParams(location.search).get("view");
-    const savedView = localStorage.getItem("ashlands_lore_view");
-
-    let isGM;
-    if (urlView === "gm") isGM = true;
-    else if (urlView === "player") isGM = false;
-    else if (savedView) isGM = savedView === "gm";
-    else if (session && session.role === "gm") isGM = true;
-    else isGM = false;
-
-    document.body.classList.toggle("is-gm", isGM);
-
-    if (urlView) localStorage.setItem("ashlands_lore_view", urlView);
-
-    document.querySelector(".gm-toggle")?.addEventListener("click", () => {
-      const current = document.body.classList.contains("is-gm") ? "player" : "gm";
-      location.search = `?view=${current}`;
-    });
-  })();
-</script>
 </body>
 </html>

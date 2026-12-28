@@ -361,31 +361,6 @@
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
 
-  /* GM / PLAYER РАЗДЕЛЕНИЕ */
-  .gm-only { display: none; }
-  .player-only { display: block; }
-  body.is-gm .gm-only { display: block; }
-  body.is-gm .gm-only .gm-only { border-left: 0; padding-left: 0; margin: 8px 0; }
-  body.is-gm .gm-only .gm-only::before { content: none; }
-  body.is-gm .player-only { display: none; }
-  .gm-only {
-    border-left: 2px solid var(--violet);
-    padding-left: 12px;
-    margin: 12px 0;
-  }
-  .gm-only::before {
-    content: "🔒 GM · ";
-    font-family: "Orbitron", sans-serif;
-    font-size: 10px;
-    color: var(--violet);
-    letter-spacing: 0.1em;
-  }
-  .gm-toggle { padding: 8px 12px; }
-  body.is-gm .gm-toggle {
-    color: var(--violet);
-    border-color: var(--violet);
-    box-shadow: 0 0 12px rgba(126,34,206,0.25);
-  }
 </style>
 </head>
 <body>
@@ -398,12 +373,6 @@
     <a class="nav-link active" href="./lore.html" aria-current="page">Лор</a>
     <a class="nav-link" href="./statuses.html">Статусы</a>
     <a class="nav-link" href="./tarot.html">Таро</a>
-    <button class="nav-link gm-toggle" type="button" aria-label="GM-режим" title="GM-режим (требует входа на стартовой странице)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
-    </button>
   </nav>
 
   <a class="back-link" href="./lore.html">← Вернуться к Хроникам</a>
@@ -476,18 +445,8 @@
     </div>
     <div class="lore-block">
       <h2>Тихая Гвардия</h2>
-      <div class="player-only">
+      <div>
         <p><strong>[СЛУХ · НЕ ПОДТВЕРЖДЁН]</strong> У берегов Селахии ходят бесшумные лодки, что режут торговые пути и утаскивают корабли в туман. Говорят, за ними стоит «принц-призрак» — тот, кого считают мёртвым пятнадцать лет. Официально Тихой Гвардии не существует.</p>
-      </div>
-      <div class="gm-only">
-        <p>Тихая Гвардия — элитные диверсанты (~50–100 Глубинных-воинов), а не армия. Возглавляет их <strong>принц Мако Валорис</strong>, наследник свергнутой династии Валор: в 1–5 лет сослан на Глухой Риф, мутировал там в Глубинного (высший), сохранил разум и кодекс, выжил. Сейчас ему ~20–25, он хочет вернуть трон и <strong>служит Мёртвому Левиафану, не зная правды</strong> — думает, что это бог Архаев. В Селахии считается погибшим. Эскадра быстрых, бесшумных лодок/субмарин. Действуют как диверсанты, пираты, наёмные убийцы. Мако не штурмует Селахию с моря — проникает через тайные подземные каналы, портовые стоки, ночью.</p>
-      </div>
-    </div>
-    <div class="lore-block">
-      <h2>Заметные фигуры</h2>
-      <div class="gm-only">
-        <h3>Генрих Миствоутер</h3>
-        <p>Сын коменданта Глухого Рифа. В 10 лет пережил катастрофу (отец отправил его на лодке на материк, сам погиб), получил дозу мутагена, мутировал в Глубинного (высший), но сохранил разум, манеры, интеллект. Живёт в Селахии, скрывает мутацию (воротники, перчатки, алхимия). Изучает дневники отца, ищет Архаистов, хочет их остановить и спасти Глубинных. NPC-союзник/квестодатель; моральная дилемма между местью Архаистам и судьбой Глубинных. Знает Мако (оба с Рифа): Мако = дикий лидер, Генрих = цивильный учёный — союзники или враги по воле мастера.</p>
       </div>
     </div>
   </section>
@@ -502,29 +461,6 @@
     <span>JESTER STUDIO</span>
   </footer>
 </main>
-<script>
-  (() => {
-    const session = JSON.parse(localStorage.getItem("ashlands.session.v1") || "null");
-    const urlView = new URLSearchParams(location.search).get("view");
-    const savedView = localStorage.getItem("ashlands_lore_view");
-
-    let isGM;
-    if (urlView === "gm") isGM = true;
-    else if (urlView === "player") isGM = false;
-    else if (savedView) isGM = savedView === "gm";
-    else if (session && session.role === "gm") isGM = true;
-    else isGM = false;
-
-    document.body.classList.toggle("is-gm", isGM);
-
-    if (urlView) localStorage.setItem("ashlands_lore_view", urlView);
-
-    document.querySelector(".gm-toggle")?.addEventListener("click", () => {
-      const current = document.body.classList.contains("is-gm") ? "player" : "gm";
-      location.search = `?view=${current}`;
-    });
-  })();
-</script>
 </body>
 
 </html>

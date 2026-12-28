@@ -361,31 +361,6 @@
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
 
-  /* GM / PLAYER РАЗДЕЛЕНИЕ */
-  .gm-only { display: none; }
-  .player-only { display: block; }
-  body.is-gm .gm-only { display: block; }
-  body.is-gm .gm-only .gm-only { border-left: 0; padding-left: 0; margin: 8px 0; }
-  body.is-gm .gm-only .gm-only::before { content: none; }
-  body.is-gm .player-only { display: none; }
-  .gm-only {
-    border-left: 2px solid var(--violet);
-    padding-left: 12px;
-    margin: 12px 0;
-  }
-  .gm-only::before {
-    content: "🔒 GM · ";
-    font-family: "Orbitron", sans-serif;
-    font-size: 10px;
-    color: var(--violet);
-    letter-spacing: 0.1em;
-  }
-  .gm-toggle { padding: 8px 12px; }
-  body.is-gm .gm-toggle {
-    color: var(--violet);
-    border-color: var(--violet);
-    box-shadow: 0 0 12px rgba(126,34,206,0.25);
-  }
 </style>
 </head>
 <body>
@@ -398,12 +373,6 @@
     <a class="nav-link active" href="./lore.html" aria-current="page">Лор</a>
     <a class="nav-link" href="./statuses.html">Статусы</a>
     <a class="nav-link" href="./tarot.html">Таро</a>
-    <button class="nav-link gm-toggle" type="button" aria-label="GM-режим" title="GM-режим (требует входа на стартовой странице)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
-    </button>
   </nav>
 
   <a class="back-link" href="./lore.html">← Вернуться к Хроникам</a>
@@ -472,13 +441,8 @@
         </div>
         <div class="lore-portrait-text">
           <div class="lore-flavor-quote">Их не призывали. Они пришли сами, когда небо освободилось.</div>
-          <div class="player-only">
+          <div>
             <p class="lore-p">Чуждые силы. После Угасания мир стали сотрясать проявления, которым нет объяснения: мутации, безумие, аномалии, культы, что шепчут на незнакомых языках. Хранители Искры называют это искушением и зовут молиться Погасшему. Архаисты — зовом глубин, который надо слушать. Что это на самом деле — никто не знает. Известно лишь, что оно пришло, когда небесный покров ослаб.</p>
-          </div>
-          <div class="gm-only">
-            <p class="lore-p">Внешние боги. Чуждые сущности из-за пределов мира, хлынувшие после падения Архаев. Лавкрафтианская угроза: они не «боги» в людском смысле, а силы, чья логика несовместима с реальностью. Мир ещё не поглощён, потому что они враждуют между собой — пока заняты друг другом, люди живут.</p>
-            <p class="lore-p">Типы: Бездна/Пустота (стирание реальности, пустые зоны), Гниль/Плоть (биологическая зараза, улей-разум), Механизм/Порядок (холодная логика, ожившие автоматоны без души), Безумие/Сны (манипуляции разумом, культы).</p>
-            <p class="lore-p">Игроки узнают о них только через проявления, лор-находки и NPC. Слово «бог» к ним в публичном лоре не применять.</p>
           </div>
         </div>
       </div>
@@ -495,28 +459,5 @@
     <span>JESTER STUDIO</span>
   </footer>
 </main>
-<script>
-  (() => {
-    const session = JSON.parse(localStorage.getItem("ashlands.session.v1") || "null");
-    const urlView = new URLSearchParams(location.search).get("view");
-    const savedView = localStorage.getItem("ashlands_lore_view");
-
-    let isGM;
-    if (urlView === "gm") isGM = true;
-    else if (urlView === "player") isGM = false;
-    else if (savedView) isGM = savedView === "gm";
-    else if (session && session.role === "gm") isGM = true;
-    else isGM = false;
-
-    document.body.classList.toggle("is-gm", isGM);
-
-    if (urlView) localStorage.setItem("ashlands_lore_view", urlView);
-
-    document.querySelector(".gm-toggle")?.addEventListener("click", () => {
-      const current = document.body.classList.contains("is-gm") ? "player" : "gm";
-      location.search = `?view=${current}`;
-    });
-  })();
-</script>
 </body>
 </html>
