@@ -297,6 +297,16 @@
   .stub-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
   @media (min-width: 560px) { .stub-grid { grid-template-columns: repeat(3, 1fr); } }
   .stub-grid .slot { margin: 0; }
+  /* Лор-контент внутри секций */
+  .lore-sub {
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+    margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #2c2823;
+  }
+  .lore-block { margin: 0 0 14px; }
+  .lore-block > .lore-sub:first-child { margin-top: 0; }
+  .lore-p { margin: 0 0 8px; font-size: 14px; }
+  .lore-p:last-child { margin-bottom: 0; }
   .timeline { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(180deg, var(--gold), var(--line)); }
   .timeline li { position: relative; padding: 0 0 12px 12px; }
@@ -306,6 +316,7 @@
   }
   .timeline .era { font-family: "Cinzel", serif; font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
   .timeline .slot { margin: 4px 0 0; }
+  .timeline .lore-p { margin: 4px 0 0; }
   .back-up { display: inline-block; margin-top: 4px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); text-decoration: none; }
   .back-up:hover { color: var(--gold); }
 
@@ -346,16 +357,15 @@
   <section class="lore-intro corners" aria-label="Введение в мир">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
     <div class="embers" id="embers" aria-hidden="true"></div>
-    <!-- ЗАМЕНИТЕ: цитата и её источник -->
-    <p class="lore-quote">Текст цитаты. Замените на реплику персонажа, строку из хроники или девиз мира.</p>
-    <span class="lore-quote-src">— Источник цитаты</span>
+    <p class="lore-quote">Мир помнит Катастрофу. Мы — нет.</p>
+    <span class="lore-quote-src">— Из хроник Хранителей Искры</span>
     <div class="lore-sep" aria-hidden="true"></div>
-    <!-- ЗАМЕНИТЕ: краткое описание мира (2–4 абзаца) -->
     <div class="lore-text">
-      <p>Здесь будет краткое описание мира Пепельных Земель: где происходит действие, что случилось с миром и почему он стал таким. Этот абзац — временный текст-рыба, его можно полностью заменить.</p>
-      <p>Второй абзац: кто населяет пустоши, какие силы определяют жизнь странников и с чем им приходится сталкиваться. Длина и количество абзацев — произвольные.</p>
+      <p>Мир пережил Катастрофу — древнюю войну, в которой люди выковали своего бога (Погасшего) как оружие против Иных и их богов (Архаев). Победа была полной, но цена — катастрофической: Погасший сгорел дотла, Иные вымерли, большая часть земель превратилась в Пепельные Земли.</p>
+      <p>Спустя столетия уровень технологий откатился до позднего Средневековья и раннего Ренессанса. Кузницы куют клинки, арбалеты стреляют по мутантам, редкий штучный огнестрел — роскошь для богатых. Магия существует, но большинство магов зависят от артефактов-проводников — колец, жезлов, книг. Чистые кастеры, способные творить без проводника, остались лишь в легендах.</p>
+      <p>Реликты древних цивилизаций — артефакты, которые никто не может воспроизвести. Нет материалов, нет знаний, нет энергии. Они лежат в руинах, ждут искателей, убивают неосторожных.</p>
+      <p>В Оплотах — укреплённых анклавах внутри пустошей — бок о бок живут разные виды постлюдей. Расы цивильны в социальном плане, различия скорее биологические, чем культурные. Пепельные люди торгуют с Бледными, Глубинные служат в гвардиях приморских княжеств, Зверолюди охотятся в пустошах. Мир отстроился частично, но Пепельные Земли помнят катастрофу.</p>
     </div>
-    <span class="placeholder-note">Временный текст · заменяется в блоке «lore-text»</span>
   </section>
 
   <!-- ===== КАРТА ===== -->
@@ -418,89 +428,45 @@
   <section class="panel" aria-labelledby="h-sections">
     <h2 id="h-sections">Хроники</h2>
     <div class="lore-grid">
-      <a class="lore-card" href="#locations" style="--accent:#c9a04a">
+      <a class="lore-card" href="./lore-locations.html" style="--accent:#c9a04a">
         <div class="lore-card-art"><span class="lore-card-num">I</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l4-3 4 3v11"/><path d="M13 21V6l3-3 3 3v15"/><path d="M8 14h2M8 17h2M15.5 9h1M15.5 12h1M15.5 15h1"/></svg>
         </div>
         <div class="lore-card-name">Локации и Регионы</div>
         <div class="lore-card-en">Города · Пустоши · Руины</div>
         <p class="lore-card-desc">Поселения, дикие земли и руины прежнего мира.</p>
-        <div class="lore-card-row"><span class="status">Скоро</span><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
       </a>
-      <a class="lore-card" href="#chronology" style="--accent:#d07a45">
+      <a class="lore-card" href="./lore-chronology.html" style="--accent:#d07a45">
         <div class="lore-card-art"><span class="lore-card-num">II</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/><path d="M9 19h6"/></svg>
         </div>
         <div class="lore-card-name">Хронология и События</div>
         <div class="lore-card-en">Эпохи · Катастрофа · Таймлайн</div>
         <p class="lore-card-desc">Ключевые эпохи и события, которые привели мир к нынешнему состоянию.</p>
-        <div class="lore-card-row"><span class="status">Скоро</span><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
       </a>
-      <a class="lore-card" href="#factions" style="--accent:#a855f7">
+      <a class="lore-card" href="./lore-factions.html" style="--accent:#a855f7">
         <div class="lore-card-art"><span class="lore-card-num">III</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18"/><path d="M5 4h12l-2.5 4L17 12H5"/><circle cx="11" cy="8" r="1.5"/></svg>
         </div>
         <div class="lore-card-name">Фракции и Культы</div>
         <div class="lore-card-en">Организации · Ордена · Владыки</div>
         <p class="lore-card-desc">Силы, борющиеся за влияние: их цели, лидеры и отношения друг с другом.</p>
-        <div class="lore-card-row"><span class="status">Скоро</span><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
       </a>
-      <a class="lore-card" href="#bestiary" style="--accent:#c4473a">
+      <a class="lore-card" href="./lore-bestiary.html" style="--accent:#c4473a">
         <div class="lore-card-art"><span class="lore-card-num">IV</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7 0 3 1.5 5 3 6v3h8v-3c1.5-1 3-3 3-6 0-4-3-7-7-7z"/><path d="M9 11l2 1M15 11l-2 1"/><path d="M10 19v2M14 19v2M12 16v3"/></svg>
         </div>
         <div class="lore-card-name">Бестиарий и Опасности</div>
         <div class="lore-card-en">Твари пепла · Аномалии</div>
         <p class="lore-card-desc">Существа и аномалии пустошей: где встречаются и чем опасны.</p>
-        <div class="lore-card-row"><span class="status">Скоро</span><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
       </a>
     </div>
   </section>
 
-  <!-- ===== СЕКЦИИ-ЗАГЛУШКИ ===== -->
-  <section class="panel lore-section" id="locations" style="--accent:#c9a04a" aria-labelledby="h-locations">
-    <h2 id="h-locations">Локации и Регионы</h2>
-    <div class="en">Города · Пустоши · Руины</div>
-    <div class="stub-grid">
-      <div class="slot">Города и поселения</div>
-      <div class="slot">Пустоши и дикие земли</div>
-      <div class="slot">Руины и подземелья</div>
-    </div>
-    <a class="back-up" href="#h-sections">↑ К хроникам</a>
-  </section>
-
-  <section class="panel lore-section" id="chronology" style="--accent:#d07a45" aria-labelledby="h-chronology">
-    <h2 id="h-chronology">Хронология и События</h2>
-    <div class="en">Эпохи · Катастрофа · Таймлайн</div>
-    <ol class="timeline">
-      <li><div class="era">Эпоха I</div><div class="slot">Название эпохи и краткое описание</div></li>
-      <li><div class="era">Катастрофа</div><div class="slot">Что произошло и каковы последствия</div></li>
-      <li><div class="era">Эпоха пепла</div><div class="slot">Текущее время игры</div></li>
-    </ol>
-    <a class="back-up" href="#h-sections">↑ К хроникам</a>
-  </section>
-
-  <section class="panel lore-section" id="factions" style="--accent:#a855f7" aria-labelledby="h-factions">
-    <h2 id="h-factions">Фракции и Культы</h2>
-    <div class="en">Организации · Ордена · Владыки</div>
-    <div class="stub-grid">
-      <div class="slot">Фракция: цели, лидер, территория</div>
-      <div class="slot">Орден / культ</div>
-      <div class="slot">Владыки и правители</div>
-    </div>
-    <a class="back-up" href="#h-sections">↑ К хроникам</a>
-  </section>
-
-  <section class="panel lore-section" id="bestiary" style="--accent:#c4473a" aria-labelledby="h-bestiary">
-    <h2 id="h-bestiary">Бестиарий и Опасности</h2>
-    <div class="en">Твари пепла · Аномалии</div>
-    <div class="stub-grid">
-      <div class="slot">Существо: ареал, повадки, угроза</div>
-      <div class="slot">Аномалия: эффект, признаки</div>
-      <div class="slot">Опасности окружающей среды</div>
-    </div>
-    <a class="back-up" href="#h-sections">↑ К хроникам</a>
-  </section>
 
   <footer class="seal">
     <img src="./img/seal.png" alt="Jester Studio" class="seal-logo" />
