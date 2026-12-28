@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VII. Реликты и Технологии · мета — Хроники Пепельных Земель</title>
+<title>НПС · Мета — Хроники Пепельных Земель</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
@@ -398,6 +398,50 @@
     background: linear-gradient(180deg, #16241f, #101a17);
     box-shadow: 0 0 12px rgba(46,158,123,.30);
   }
+
+  .corners { position: relative; }
+  .corners > .c {
+    position: absolute; width: 16px; height: 16px; border: 2px solid var(--gm-acc);
+    pointer-events: none; z-index: 3;
+  }
+  .corners > .c.tl { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+  .corners > .c.tr { top: 6px; right: 6px; border-left: 0; border-bottom: 0; }
+  .corners > .c.bl { bottom: 6px; left: 6px; border-right: 0; border-top: 0; }
+  .corners > .c.br { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+
+  .slot {
+    border: 1px dashed #5a4d3c; background: repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 8px, transparent 8px 16px);
+    color: var(--ash); font-size: 13px; font-style: italic; padding: 10px 12px; margin: 0 0 10px;
+  }
+  .slot::before { content: "✎ "; color: var(--gm-acc); font-style: normal; }
+
+  .npc-grid { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+  .npc-grid .lore-portrait { flex: 0 0 120px; }
+  .npc-text { flex: 1; min-width: 0; }
+  .npc-name { font-size: 16px; margin: 0 0 2px; }
+  .npc-role { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gm-acc-hi); margin: 0 0 8px; }
+  .npc-meta { font-size: 12px; color: var(--ash); margin: 0 0 10px; }
+  .npc-meta b { color: var(--bone); font-weight: 700; }
+  .npc-secret {
+    margin: 10px 0 0; padding: 10px 12px;
+    border: 1px solid var(--gm-acc); border-left: 3px solid var(--gm-acc);
+    background: rgba(46,158,123,.07);
+  }
+  .npc-secret .lore-sub { margin: 0 0 6px; border-bottom: 0; padding-bottom: 0; color: var(--gm-acc-hi); }
+  .npc-actions { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .npc-sheet-btn {
+    display: inline-block; padding: 7px 14px;
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gm-acc-hi); text-decoration: none;
+    border: 1px solid var(--gm-acc); background: rgba(46,158,123,.10);
+    transition: all .2s;
+  }
+  .npc-sheet-btn:hover { color: var(--bone); border-color: var(--bone); background: rgba(46,158,123,.22); }
+  .npc-sheet-note { font-size: 11px; color: var(--ash); font-style: italic; }
+  @media (max-width: 560px) {
+    .npc-grid { flex-direction: column; align-items: stretch; }
+    .npc-grid .lore-portrait { align-self: center; }
+  }
 </style>
 </head>
 <body>
@@ -408,25 +452,151 @@
     <a class="nav-link" href="./lore-locations-gm.html">Локации · мета</a>
     <a class="nav-link" href="./lore-factions-gm.html">Фракции · мета</a>
     <a class="nav-link" href="./lore-bestiary-gm.html">Бестиарий · мета</a>
-    <a class="nav-link active" href="./lore-relics-gm.html">Реликты · мета</a>
+    <a class="nav-link" href="./lore-materials-gm.html">Материалы · мета</a>
+    <a class="nav-link active" href="./lore-npcs-gm.html">НПС · мета</a>
   </nav>
 
   <a class="back-link" href="./index.html">← GM · оглавление</a>
 
   <header>
-    <h1>VII. Реликты и Технологии · мета</h1>
-    <div class="subtitle">Резонансный Камертон</div>
+    <h1>НПС · Мета</h1>
+    <div class="subtitle">Заметные фигуры Пепельных Земель</div>
     <div class="divider"></div>
   </header>
 
   <div class="gm-banner" role="note">🔒 МЕТА · только для мастера · не деплоится на сайт</div>
 
-  <section class="panel">
-    <div class="lore-block">
-      <h3 class="lore-sub">Резонансный Камертон</h3>
-      <p class="lore-p">Реликт Творцов для терраформирования — сдвигал тектонические плиты. Находился в катакомбах Глухого Рифа; при попытке Архаистов настроить его на труп Архая дал сбой и потопил остров. Сейчас на дне Костяного Моря; утечка фелнита травит воду вокруг Рифа и питает Левиафана. Публично о нём никто не знает; Орден Реликвий, если узнает, будет требовать изъять и запечатать.</p>
+  <div class="lore-hero" style="--art-accent:var(--gm-acc)" data-artist="TBD" data-asset="gm/npcs/faces-of-the-wastes.jpg">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+    <span class="lore-hero-note">Иллюстрация: лица пустошей · в разработке</span>
+    <span class="lore-hero-label">НПС · Заметные фигуры</span>
+  </div>
+
+  <section class="panel corners">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <div class="npc-grid">
+      <div class="lore-portrait" style="--art-accent:var(--gm-acc)" data-artist="TBD" data-asset="gm/npcs/kalder.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M9 9h6"/></svg>
+        <span class="lore-art-caption">Кальдер</span>
+      </div>
+      <div class="npc-text">
+        <h2 class="npc-name">Кальдер</h2>
+        <div class="npc-role">Кузнец-реликтовщик, «чёрная овца» Гильдии</div>
+        <div class="npc-meta"><b>Раса:</b> Пепельный человек · <b>Статус:</b> ремесленник, не глава · <b>Локация:</b> Белдон</div>
+        <h3 class="lore-sub">Внешность</h3>
+        <p class="lore-p">28–32 года. Очки-лупы на лбу (одна линза заменена на осколок фелнита — светится в темноте), кожаный фартук, перчатки без пальцев с металлическими накладками, ожоги от фелнита на руках и шее (никогда не заживают, слабо пульсируют оранжевым).</p>
+        <h3 class="lore-sub">Характер / мотивация</h3>
+        <p class="lore-p">Синдром самозванца, интуиция вместо формул, видения при касании реликтов, оружие выбирает владельца, нежеланный лидер.</p>
+        <h3 class="lore-sub">Отношение к игрокам</h3>
+        <p class="lore-p">Нейтрал / потенциальный заказчик: может стать союзником ради свободы науки. Конфликт с Гильдией: Гильдия запрещает разборку реликтов — Кальдер знает об опасности, но идёт на риск.</p>
+        <div class="npc-secret">
+          <h3 class="lore-sub">Секрет мастера</h3>
+          <p class="lore-p">Один из немногих, кто видел и держал в руках целый артефакт Творцов. Пытается разобрать и воспроизвести принцип работы.</p>
+          <p class="lore-p">Моральная серая зона: игроки могут встать на сторону Кальдера (свобода науки), но если помогут ему разобрать серьёзный реликт — могут случайно устроить катастрофу в Белдоне. И тогда Вальд окажется прав.</p>
+        </div>
+        <div class="npc-actions">
+          <a class="npc-sheet-btn" href="../public/character.html?id=npc_kalder">Открыть лист персонажа</a>
+          <span class="npc-sheet-note">лист в базе мастера</span>
+        </div>
+      </div>
     </div>
   </section>
+
+  <section class="panel corners">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <div class="npc-grid">
+      <div class="lore-portrait" style="--art-accent:var(--gm-acc)" data-artist="TBD" data-asset="gm/npcs/vald.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M9 13h6"/></svg>
+        <span class="lore-art-caption">Вальд</span>
+      </div>
+      <div class="npc-text">
+        <h2 class="npc-name">Мастер Вальд</h2>
+        <div class="npc-role">Глава Гильдии Кузнецов</div>
+        <div class="npc-meta"><b>Раса:</b> Пепельный человек · <b>Статус:</b> глава Гильдии · <b>Локация:</b> Белдон</div>
+        <h3 class="lore-sub">Внешность</h3>
+        <p class="lore-p">50–60 лет. Всегда в плотных перчатках, шрам на шее под высоким воротником.</p>
+        <h3 class="lore-sub">Характер / мотивация</h3>
+        <p class="lore-p">Жёсткий контролёр, параноик безопасности, скрытая вина (в молодости пытался «улучшить» реликт, взрыв убил наставника и подмастерьев).</p>
+        <h3 class="lore-sub">Отношение к игрокам</h3>
+        <p class="lore-p">Нейтрал / работодатель: видит в Кальдере себя молодого. Публично давит догмами, приватно готов на всё, чтобы Кальдер не устроил катастрофу.</p>
+        <div class="npc-secret">
+          <h3 class="lore-sub">Секрет мастера</h3>
+          <p class="lore-p">В молодости пытался «улучшить» реликт — взрыв убил наставника и подмастерьев. С тех пор ненавидит разборку реликтов и носит шрам под воротником.</p>
+        </div>
+        <div class="npc-actions">
+          <a class="npc-sheet-btn" href="../public/character.html?id=npc_vald">Открыть лист персонажа</a>
+          <span class="npc-sheet-note">лист в базе мастера</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel corners">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <div class="npc-grid">
+      <div class="lore-portrait" style="--art-accent:var(--gm-acc)" data-artist="TBD" data-asset="gm/npcs/mako-valoris.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6h7l-5.5 4.5L18 19l-6-4-6 4 1.5-6.5L2 8h7z"/></svg>
+        <span class="lore-art-caption">Мако</span>
+      </div>
+      <div class="npc-text">
+        <h2 class="npc-name">Принц Мако Валорис</h2>
+        <div class="npc-role">Наследник династии Валор · вождь Тихой Гвардии</div>
+        <div class="npc-meta"><b>Раса:</b> Глубинный · Высший (90% человека) · <b>Статус:</b> вождь Тихой Гвардии · <b>Локация:</b> Селахия / побережье</div>
+        <h3 class="lore-sub">Внешность</h3>
+        <p class="lore-p">~20–25 лет. Глубинный (высший, 90% человека): сохранил разум, манеры и аристократический кодекс. В официальных хрониках Селахии считается погибшим.</p>
+        <h3 class="lore-sub">Характер / мотивация</h3>
+        <p class="lore-p">Хочет вернуть трон Селахии. Собрал лояльную фракцию (~50–100 Глубинных-воинов) — Тихую Гвардию (элитные диверсанты, не армия). Служит Мёртвому Левиафану, не зная правды (думает, что это бог Архаев).</p>
+        <h3 class="lore-sub">Отношение к игрокам</h3>
+        <p class="lore-p">Враг / теневой антагонист. Эскадра быстрых, бесшумных лодок/субмарин. Действует как диверсант, пират, наёмный убийца. Не штурмует Селахию с моря — проникает через тайные подземные каналы, портовые стоки, ночью.</p>
+        <div class="npc-secret">
+          <h3 class="lore-sub">Секрет мастера</h3>
+          <p class="lore-p">В возрасте 1–5 лет сослан на Глухой Риф после свержения династии. На острове его воспитал опальный мастер фехтования / бывший капитан гвардии Селахии (сосланный вместе с ним) — старик стал суррогатным отцом, научил фехтованию и аристократическому кодексу. Во время катастрофы (15 лет назад) мутировал в Глубинного (высший, 90% человека), выжил, сохранил разум и манеры.</p>
+        </div>
+        <div class="npc-actions">
+          <a class="npc-sheet-btn" href="../public/character.html?id=npc_mako">Открыть лист персонажа</a>
+          <span class="npc-sheet-note">лист в базе мастера</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel corners">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <div class="npc-grid">
+      <div class="lore-portrait" style="--art-accent:var(--gm-acc)" data-artist="TBD" data-asset="gm/npcs/henrik-mistwater.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/><path d="M9 7h6"/></svg>
+        <span class="lore-art-caption">Генрих</span>
+      </div>
+      <div class="npc-text">
+        <h2 class="npc-name">Генрих Миствоутер</h2>
+        <div class="npc-role">Учёный, сын коменданта Глухого Рифа</div>
+        <div class="npc-meta"><b>Раса:</b> Глубинный · Высший (90% человека) · <b>Статус:</b> учёный · <b>Локация:</b> Селахия (материк)</div>
+        <h3 class="lore-sub">Внешность</h3>
+        <p class="lore-p">Мутировал в Глубинного (высший, 90% человека), но сохранил разум, манеры, интеллект. Живёт в Селахии (материк), скрывает мутацию (высокие воротники, перчатки, алхимия).</p>
+        <h3 class="lore-sub">Характер / мотивация</h3>
+        <p class="lore-p">Изучает дневники отца, ищет Архаистов, хочет остановить их и спасти Глубинных.</p>
+        <h3 class="lore-sub">Отношение к игрокам</h3>
+        <p class="lore-p">NPC-союзник / квестодатель: даёт игрокам информацию об Архаистах, помогает с квестами. Моральная дилемма: хочет отомстить Архаистам, но не хочет, чтобы Глубинные страдали. Связь с Мако: знает Мако (оба с острова), но Мако = дикий лидер, Генрих = цивильный учёный — могут быть союзниками или врагами.</p>
+        <div class="npc-secret">
+          <h3 class="lore-sub">Секрет мастера</h3>
+          <p class="lore-p">Сын коменданта Глухого Рифа. В 10 лет жил на острове с отцом. Во время катастрофы отец спас Генриха (отправил на лодке на материк), сам погиб. Генрих был в эпицентре, получил дозу мутагена и мутировал в Глубинного (высший).</p>
+        </div>
+        <div class="npc-actions">
+          <a class="npc-sheet-btn" href="../public/character.html?id=npc_henrik">Открыть лист персонажа</a>
+          <span class="npc-sheet-note">лист в базе мастера</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Заглушки</h2>
+    <div class="slot">Лидер Архаистов (TBD)</div>
+    <div class="slot">Узурпатор Селахии (TBD)</div>
+    <div class="slot">Совет старейшин Ноктюрна (TBD)</div>
+    <div class="slot">Капитан Велит (пропал)</div>
+  </section>
+
 
   <nav class="lore-nav" aria-label="Навигация по разделам меты">
     <a class="nav-prev" href="./index.html">← GM · оглавление</a>
