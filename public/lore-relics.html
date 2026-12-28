@@ -365,6 +365,8 @@
   .gm-only { display: none; }
   .player-only { display: block; }
   body.is-gm .gm-only { display: block; }
+  body.is-gm .gm-only .gm-only { border-left: 0; padding-left: 0; margin: 8px 0; }
+  body.is-gm .gm-only .gm-only::before { content: none; }
   body.is-gm .player-only { display: none; }
   .gm-only {
     border-left: 2px solid var(--violet);
@@ -462,6 +464,10 @@
       <h3 class="lore-sub">Школы и артефакты-проводники</h3>
       <div class="slot">Школы магии и артефакты-проводники — подробный разбор (см. Кодекс)</div>
       <a class="back-up" href="./schools.html">→ Кодекс школ</a>
+    </div>
+    <div class="gm-only">
+      <h2>Резонансный Камертон</h2>
+      <p>Реликт Творцов для терраформирования — сдвигал тектонические плиты. Находился в катакомбах Глухого Рифа; при попытке Архаистов настроить его на труп Архая дал сбой и потопил остров. Сейчас на дне Костяного Моря; утечка фелнита травит воду вокруг Рифа и питает Левиафана. Публично о нём никто не знает; Орден Реликвий, если узнает, будет требовать изъять и запечатать.</p>
     </div>
   </section>
 

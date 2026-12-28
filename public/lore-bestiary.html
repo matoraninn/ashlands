@@ -365,6 +365,8 @@
   .gm-only { display: none; }
   .player-only { display: block; }
   body.is-gm .gm-only { display: block; }
+  body.is-gm .gm-only .gm-only { border-left: 0; padding-left: 0; margin: 8px 0; }
+  body.is-gm .gm-only .gm-only::before { content: none; }
   body.is-gm .player-only { display: none; }
   .gm-only {
     border-left: 2px solid var(--violet);
@@ -487,6 +489,9 @@
           <figcaption>Мёртвый Левиафан — необог из трупов Архаев в Костяном Море.</figcaption>
         </figure>
         <p class="lore-p">Необог, собранный из нескольких трупов Архаев в Костяном Море. «Ожил» как мутант с зачаточным разумом. Дикие Глубинные поклоняются ему как «Богу Глубин».</p>
+        <div class="gm-only">
+          <p><strong>Истинная природа.</strong> Это не бог — разлагающиеся божественные туши, обретшие зачаточный разум. Живое предупреждение Архаистам: вот что получится, если они добьются своего. Дикие Глубинные поклоняются ему как «Богу Глубин»; Валорис служит ему, не зная правды.</p>
+        </div>
         <div class="lore-clear"></div>
       </div>
     </div>
