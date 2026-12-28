@@ -281,6 +281,10 @@
     letter-spacing: .14em; text-transform: uppercase;
     padding: 3px 10px; border: 1px solid #4a443c; line-height: 1.5; color: var(--ash); background: #24211d;
   }
+  .status.ok {
+    color: var(--gold-hi); border-color: var(--gold); background: #241f14;
+    box-shadow: 0 0 10px rgba(201,160,74,.25);
+  }
   .lore-card .go { color: var(--gold); font-family: "Cinzel", serif; font-size: 12px; transition: transform .2s; }
   .lore-card:hover .go { transform: translateX(3px); }
 
@@ -320,6 +324,217 @@
   .back-up { display: inline-block; margin-top: 4px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); text-decoration: none; }
   .back-up:hover { color: var(--gold); }
 
+  /* ПАТТЕРНЫ ИЛЛЮСТРАЦИЙ */
+  .lore-art {
+    --art-accent: var(--gold);
+    --art-letter: "";
+    position: relative; overflow: hidden; flex: none;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--art-accent) 24%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 40px rgba(0,0,0,.6);
+  }
+  .lore-art::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+  }
+  .lore-art::after {
+    content: var(--art-letter);
+    position: relative; z-index: 1;
+    font-family: "Cinzel", serif; font-weight: 900;
+    font-size: clamp(28px, 7vw, 56px); line-height: 1;
+    color: var(--art-accent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--art-accent) 55%, transparent);
+  }
+  .lore-art > svg { position: relative; z-index: 1; width: 44%; height: 44%; color: var(--art-accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--art-accent) 60%, transparent)); }
+  .lore-art-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 6px 4px; text-align: center;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ash); background: rgba(14,13,11,.72);
+    border-top: 1px solid #2c2823;
+  }
+
+  .lore-hero {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 21 / 9; margin: 0 0 16px;
+    border: 1px solid var(--gold);
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 26%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 80px rgba(0,0,0,.7), 0 8px 24px rgba(0,0,0,.45);
+    overflow: hidden; display: grid; place-items: center;
+  }
+  .lore-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  }
+  .lore-hero > svg { position: relative; z-index: 1; width: 22%; height: 40%; color: var(--art-accent); opacity: .8; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--art-accent) 60%, transparent)); }
+  .lore-hero-label {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2;
+    padding: 4px 12px; font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--bone);
+    background: linear-gradient(180deg, rgba(30,26,21,.94), rgba(18,15,12,.94));
+    border: 1px solid var(--gold);
+  }
+  .lore-hero-note {
+    position: absolute; left: 10px; bottom: 10px; z-index: 2;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash);
+    background: rgba(14,13,11,.72); padding: 3px 8px; border: 1px solid #2c2823;
+  }
+
+  .lore-portrait-row { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+  .lore-portrait {
+    --art-accent: var(--gold);
+    width: 120px; height: 120px; flex: 0 0 120px; position: relative;
+    padding: 5px;
+    border: 1px solid var(--gold);
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 30%, transparent), transparent 68%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.65), 0 0 0 3px #14110e, 0 0 0 4px var(--gold);
+  }
+  .lore-portrait::before, .lore-portrait::after {
+    content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--gold-hi); pointer-events: none;
+  }
+  .lore-portrait::before { top: 2px; left: 2px; border-right: 0; border-bottom: 0; }
+  .lore-portrait::after { bottom: 2px; right: 2px; border-left: 0; border-top: 0; }
+  .lore-portrait > svg { width: 56%; height: 56%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--art-accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--art-accent) 55%, transparent)); }
+  .lore-portrait .lore-art-caption { padding: 3px 2px; font-size: 8px; letter-spacing: .08em; }
+  .lore-portrait-text { flex: 1; min-width: 0; }
+
+  .lore-inline-art {
+    --art-accent: var(--gold);
+    float: right; width: 280px; max-width: 100%; margin: 0 0 12px 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  }
+  .lore-inline-art-frame {
+    position: relative; aspect-ratio: 280 / 180; overflow: hidden; display: grid; place-items: center;
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 26%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+  }
+  .lore-inline-art-frame::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 82%);
+  }
+  .lore-inline-art-frame > svg { position: relative; z-index: 1; width: 40%; height: 40%; color: var(--art-accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--art-accent) 55%, transparent)); }
+  .lore-inline-art-frame .lore-art-note { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 4px 6px; text-align: center; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); background: rgba(14,13,11,.72); border-top: 1px solid #2c2823; }
+  .lore-inline-art figcaption {
+    padding: 6px 10px; font-size: 12px; font-style: italic; color: var(--ash);
+    border-top: 1px solid #2c2823;
+  }
+
+  .lore-margin-note {
+    float: left; width: 220px; max-width: 100%; margin: 2px 16px 12px 0;
+    padding: 10px 12px; font-size: 12.5px; font-style: italic; line-height: 1.5;
+    color: var(--ash); background: #1a1714;
+    border: 1px solid var(--line); border-left: 2px solid var(--gold);
+  }
+  .lore-margin-note p { margin: 0 0 8px; }
+  .lore-margin-note p:last-of-type { margin-bottom: 6px; }
+  .lore-margin-note-src {
+    display: block; font-style: normal; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  }
+
+  .lore-flavor-quote {
+    margin: 0 0 12px; padding: 14px 0; text-align: center;
+    font-family: "Cinzel", serif; font-size: clamp(14px, 2.2vw, 17px); line-height: 1.5;
+    color: var(--gold-hi); text-shadow: 0 0 12px rgba(201,160,74,.25);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .lore-flavor-quote::before, .lore-flavor-quote::after { color: var(--gold); font-size: 1.25em; }
+  .lore-flavor-quote::before { content: "«"; margin-right: 4px; }
+  .lore-flavor-quote::after { content: "»"; margin-left: 4px; }
+
+  .lore-banner {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 32 / 9; margin: 14px 0 12px;
+    border: 1px solid var(--line); border-left: 2px solid var(--art-accent);
+    background:
+      radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--art-accent) 22%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 50px rgba(0,0,0,.65);
+    overflow: hidden; display: grid; place-items: center;
+  }
+  .lore-banner::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  }
+  .lore-banner-title {
+    position: relative; z-index: 1;
+    font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(12px, 2.4vw, 16px);
+    letter-spacing: .2em; text-transform: uppercase; color: var(--bone);
+    text-shadow: 0 2px 0 #000;
+  }
+  .lore-banner-note { position: absolute; right: 8px; bottom: 6px; z-index: 2; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+
+  .lore-tag-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); margin: 0 0 12px; }
+  @media (min-width: 560px) { .lore-tag-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 700px) { .lore-tag-grid { grid-template-columns: repeat(6, 1fr); } }
+  .lore-tag {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 1 / 1; min-height: 64px;
+    display: grid; place-items: center; padding: 4px;
+    border: 1px solid var(--line); background: linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.6);
+  }
+  .lore-tag > svg { width: 48%; height: 48%; color: var(--art-accent); }
+  .lore-tag span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 3px; text-align: center;
+    font-size: 8px; letter-spacing: .06em; text-transform: uppercase; color: var(--ash);
+    background: rgba(14,13,11,.72); border-top: 1px solid #2c2823;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lore-clear { clear: both; }
+
+  .relic-table { width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 13px; }
+  .relic-table th, .relic-table td { text-align: left; padding: 7px 9px; border: 1px solid var(--line); vertical-align: top; }
+  .relic-table th {
+    font-family: "Cinzel", serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); background: #1a1714;
+  }
+  .relic-table tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  @media (max-width: 560px) {
+    .relic-table { font-size: 12px; }
+    .relic-table th, .relic-table td { padding: 6px; }
+  }
+
+  @media (max-width: 560px) {
+    .lore-portrait-row { flex-direction: column; align-items: stretch; }
+    .lore-portrait { width: 96px; height: 96px; flex-basis: 96px; align-self: center; }
+    .lore-inline-art { float: none; width: 100%; margin: 0 0 12px; }
+    .lore-margin-note { float: none !important; width: 100% !important; margin: 0 0 12px !important; }
+    .lore-hero { aspect-ratio: 16 / 9; }
+    .lore-hero-label { right: 6px; bottom: 6px; font-size: 9px; padding: 3px 8px; }
+    .lore-hero-note { left: 6px; bottom: 6px; font-size: 8px; }
+  }
+
   .seal {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
@@ -333,6 +548,30 @@
     font-family: "Orbitron", sans-serif; font-size: 9px; letter-spacing: .4em;
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
+
+  /* GM / PLAYER РАЗДЕЛЕНИЕ */
+  .gm-only { display: none; }
+  .player-only { display: block; }
+  body.is-gm .gm-only { display: block; }
+  body.is-gm .player-only { display: none; }
+  .gm-only {
+    border-left: 2px solid var(--violet);
+    padding-left: 12px;
+    margin: 12px 0;
+  }
+  .gm-only::before {
+    content: "🔒 GM · ";
+    font-family: "Orbitron", sans-serif;
+    font-size: 10px;
+    color: var(--violet);
+    letter-spacing: 0.1em;
+  }
+  .gm-toggle { padding: 8px 12px; }
+  body.is-gm .gm-toggle {
+    color: var(--violet);
+    border-color: var(--violet);
+    box-shadow: 0 0 12px rgba(126,34,206,0.25);
+  }
 </style>
 </head>
 <body>
@@ -345,6 +584,12 @@
     <a class="nav-link active" href="./lore.html" aria-current="page">Лор</a>
     <a class="nav-link" href="./statuses.html">Статусы</a>
     <a class="nav-link" href="./tarot.html">Таро</a>
+    <button class="nav-link gm-toggle" type="button" aria-label="GM-режим" title="GM-режим (требует входа на стартовой странице)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
   </nav>
 
   <header>
@@ -428,14 +673,14 @@
   <section class="panel" aria-labelledby="h-sections">
     <h2 id="h-sections">Хроники</h2>
     <div class="lore-grid">
-      <a class="lore-card" href="./lore-locations.html" style="--accent:#c9a04a">
+      <a class="lore-card" href="./lore-cosmology.html" style="--accent:#a855f7">
         <div class="lore-card-art"><span class="lore-card-num">I</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l4-3 4 3v11"/><path d="M13 21V6l3-3 3 3v15"/><path d="M8 14h2M8 17h2M15.5 9h1M15.5 12h1M15.5 15h1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M12 8a4 4 0 1 0 4 4"/><circle cx="12" cy="12" r="1"/><path d="M20 4v5h-5"/></svg>
         </div>
-        <div class="lore-card-name">Локации и Регионы</div>
-        <div class="lore-card-en">Города · Пустоши · Руины</div>
-        <p class="lore-card-desc">Поселения, дикие земли и руины прежнего мира.</p>
-        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-name">Космос и Боги</div>
+        <div class="lore-card-en">Архаи · Погасший · Внешние силы</div>
+        <p class="lore-card-desc">Пантеон Пепельных Земель: древние боги, павший мессия и чуждые силы.</p>
+        <div class="lore-card-row"><span class="status ok">Доступно</span><span class="go" aria-hidden="true">→</span></div>
       </a>
       <a class="lore-card" href="./lore-chronology.html" style="--accent:#d07a45">
         <div class="lore-card-art"><span class="lore-card-num">II</span>
@@ -444,25 +689,52 @@
         <div class="lore-card-name">Хронология и События</div>
         <div class="lore-card-en">Эпохи · Катастрофа · Таймлайн</div>
         <p class="lore-card-desc">Ключевые эпохи и события, которые привели мир к нынешнему состоянию.</p>
-        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="status ok">Доступно</span><span class="go" aria-hidden="true">→</span></div>
+      </a>
+      <a class="lore-card" href="./lore-races.html" style="--accent:#7fb8c9">
+        <div class="lore-card-art"><span class="lore-card-num">III</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3c0 4 8 6 8 9s-8 5-8 9"/><path d="M16 3c0 4-8 6-8 9s8 5 8 9"/><path d="M9 8h6M9 16h6"/></svg>
+        </div>
+        <div class="lore-card-name">Расы и Постлюди</div>
+        <div class="lore-card-en">Пепельные · Глубинные · Бледные · Зверолюди</div>
+        <p class="lore-card-desc">Виды и постлюди Пепельных Земель: кем играют, как выглядят и как живут.</p>
+        <div class="lore-card-row"><span class="status ok">Доступно</span><span class="go" aria-hidden="true">→</span></div>
+      </a>
+      <a class="lore-card" href="./lore-locations.html" style="--accent:#c9a04a">
+        <div class="lore-card-art"><span class="lore-card-num">IV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l4-3 4 3v11"/><path d="M13 21V6l3-3 3 3v15"/><path d="M8 14h2M8 17h2M15.5 9h1M15.5 12h1M15.5 15h1"/></svg>
+        </div>
+        <div class="lore-card-name">Локации и Регионы</div>
+        <div class="lore-card-en">Города · Пустоши · Руины</div>
+        <p class="lore-card-desc">Поселения, дикие земли и руины прежнего мира.</p>
+        <div class="lore-card-row"><span class="status ok">Доступно</span><span class="go" aria-hidden="true">→</span></div>
       </a>
       <a class="lore-card" href="./lore-factions.html" style="--accent:#a855f7">
-        <div class="lore-card-art"><span class="lore-card-num">III</span>
+        <div class="lore-card-art"><span class="lore-card-num">V</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18"/><path d="M5 4h12l-2.5 4L17 12H5"/><circle cx="11" cy="8" r="1.5"/></svg>
         </div>
         <div class="lore-card-name">Фракции и Культы</div>
         <div class="lore-card-en">Организации · Ордена · Владыки</div>
         <p class="lore-card-desc">Силы, борющиеся за влияние: их цели, лидеры и отношения друг с другом.</p>
-        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="status ok">Доступно</span><span class="go" aria-hidden="true">→</span></div>
       </a>
       <a class="lore-card" href="./lore-bestiary.html" style="--accent:#c4473a">
-        <div class="lore-card-art"><span class="lore-card-num">IV</span>
+        <div class="lore-card-art"><span class="lore-card-num">VI</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-7 3-7 7 0 3 1.5 5 3 6v3h8v-3c1.5-1 3-3 3-6 0-4-3-7-7-7z"/><path d="M9 11l2 1M15 11l-2 1"/><path d="M10 19v2M14 19v2M12 16v3"/></svg>
         </div>
         <div class="lore-card-name">Бестиарий и Опасности</div>
         <div class="lore-card-en">Твари пепла · Аномалии</div>
         <p class="lore-card-desc">Существа и аномалии пустошей: где встречаются и чем опасны.</p>
-        <div class="lore-card-row"><span class="go" aria-hidden="true">→</span></div>
+        <div class="lore-card-row"><span class="status">В разработке</span><span class="go" aria-hidden="true">→</span></div>
+      </a>
+      <a class="lore-card" href="./lore-relics.html" style="--accent:#8d857a">
+        <div class="lore-card-art"><span class="lore-card-num">VII</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><path d="M12 10.5l1 1.5-1 1.5-1-1.5z"/></svg>
+        </div>
+        <div class="lore-card-name">Реликты и Технологии</div>
+        <div class="lore-card-en">Фелнит · Артефакты · Реликты</div>
+        <p class="lore-card-desc">Древние технологии, фелнит и артефакты-проводники.</p>
+        <div class="lore-card-row"><span class="status">В разработке</span><span class="go" aria-hidden="true">→</span></div>
       </a>
     </div>
   </section>
@@ -512,6 +784,28 @@
         return `<i class="${i % 3 === 0 ? "ash" : ""}" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--dx:${dx}px"></i>`;
       }).join("");
     }
+  })();
+
+  (() => {
+    const session = JSON.parse(localStorage.getItem("ashlands.session.v1") || "null");
+    const urlView = new URLSearchParams(location.search).get("view");
+    const savedView = localStorage.getItem("ashlands_lore_view");
+
+    let isGM;
+    if (urlView === "gm") isGM = true;
+    else if (urlView === "player") isGM = false;
+    else if (savedView) isGM = savedView === "gm";
+    else if (session && session.role === "gm") isGM = true;
+    else isGM = false;
+
+    document.body.classList.toggle("is-gm", isGM);
+
+    if (urlView) localStorage.setItem("ashlands_lore_view", urlView);
+
+    document.querySelector(".gm-toggle")?.addEventListener("click", () => {
+      const current = document.body.classList.contains("is-gm") ? "player" : "gm";
+      location.search = `?view=${current}`;
+    });
   })();
 </script>
 </body>
