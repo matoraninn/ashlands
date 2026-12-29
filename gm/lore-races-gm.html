@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>III. Расы и Постлюди · мета — Хроники Пепельных Земель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #131210;
+    --panel: #1e1c19;
+    --panel-2: #262320;
+    --line: #3a342d;
+    --rust: #a5532c;
+    --rust-hi: #d07a45;
+    --bone: #ddd3c2;
+    --ash: #8d857a;
+    --danger: #c4473a;
+    --gold: #c9a04a;
+    --gold-hi: #f3d98a;
+    --violet: #7e22ce;
+    --gm-acc: #2e9e7b;
+    --gm-acc-hi: #5fd3a8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at top, rgba(165,83,44,0.12), transparent 60%),
+      var(--bg);
+    color: var(--bone);
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .sheet {
+    max-width: 860px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #1b1916, #161411);
+    box-shadow: 0 0 0 4px #0e0d0b, 0 0 0 5px var(--line), 0 20px 50px rgba(0,0,0,0.6);
+    padding: 24px;
+    position: relative;
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; width: 18px; height: 18px;
+    border: 2px solid var(--rust);
+  }
+  .sheet::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+  h1, h2, h3, .cinzel { font-family: "Cinzel", serif; letter-spacing: 0.08em; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 {
+    margin: 0; font-size: clamp(22px, 5vw, 32px); font-weight: 900;
+    text-transform: uppercase; color: var(--bone); text-shadow: 0 2px 0 #000;
+  }
+  .subtitle { color: var(--ash); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .divider {
+    height: 8px; margin: 12px auto 0; max-width: 360px;
+    background: linear-gradient(90deg, transparent, var(--rust), transparent) center / 100% 1px no-repeat;
+    position: relative;
+  }
+  .divider::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+    background: var(--violet); transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 6px rgba(168,85,247,.7);
+  }
+
+  .site-nav { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px; }
+  .nav-link {
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 10px 18px; background: var(--panel); border: 1px solid var(--line);
+    color: var(--ash); text-decoration: none; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--bone); border-color: var(--rust); }
+  .nav-link.active {
+    color: var(--bone); border-color: var(--rust);
+    background: linear-gradient(180deg, #2a2420, #1a1614);
+    box-shadow: 0 0 12px rgba(165,83,44,0.15);
+  }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 18px; margin-bottom: 16px;
+  }
+  h2 {
+    font-size: 14px; text-transform: uppercase; color: var(--rust-hi);
+    margin: 0 0 14px; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ""; width: 7px; height: 7px; flex: 0 0 auto;
+    background: var(--violet); transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(168,85,247,.7);
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #4c1d95, var(--line) 30%, var(--line)); }
+
+  .back-link {
+    display: inline-block; margin-bottom: 16px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ash); text-decoration: none;
+    border: 1px solid var(--line); background: var(--panel);
+    padding: 10px 18px; transition: color .2s, border-color .2s;
+  }
+  .back-link:hover { color: var(--bone); border-color: var(--rust); }
+
+  .lore-sub {
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+    margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #2c2823;
+  }
+  .lore-block { margin: 0 0 14px; }
+  .lore-block > .lore-sub:first-child { margin-top: 0; }
+  .lore-p { margin: 0 0 8px; font-size: 14px; }
+  .lore-p:last-child { margin-bottom: 0; }
+
+  .lore-nav {
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin: 4px 0 16px;
+  }
+  .lore-nav a {
+    display: inline-block;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ash); text-decoration: none;
+    border: 1px solid var(--line); background: var(--panel);
+    padding: 10px 18px; transition: color .2s, border-color .2s, background .2s;
+  }
+  .lore-nav a:hover { color: var(--bone); border-color: var(--rust); }
+  .lore-nav .nav-next { margin-left: auto; }
+
+  /* ПАТТЕРНЫ ИЛЛЮСТРАЦИЙ */
+  .lore-art {
+    --art-accent: var(--gold);
+    --art-letter: "";
+    position: relative; overflow: hidden; flex: none;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--art-accent) 24%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 40px rgba(0,0,0,.6);
+  }
+  .lore-art::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+  }
+  .lore-art::after {
+    content: var(--art-letter);
+    position: relative; z-index: 1;
+    font-family: "Cinzel", serif; font-weight: 900;
+    font-size: clamp(28px, 7vw, 56px); line-height: 1;
+    color: var(--art-accent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--art-accent) 55%, transparent);
+  }
+  .lore-art > svg { position: relative; z-index: 1; width: 44%; height: 44%; color: var(--art-accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--art-accent) 60%, transparent)); }
+  .lore-art-caption {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 6px 4px; text-align: center;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ash); background: rgba(14,13,11,.72);
+    border-top: 1px solid #2c2823;
+  }
+
+  .lore-hero {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 21 / 9; margin: 0 0 16px;
+    border: 1px solid var(--gold);
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 26%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 80px rgba(0,0,0,.7), 0 8px 24px rgba(0,0,0,.45);
+    overflow: hidden; display: grid; place-items: center;
+  }
+  .lore-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  }
+  .lore-hero > svg { position: relative; z-index: 1; width: 22%; height: 40%; color: var(--art-accent); opacity: .8; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--art-accent) 60%, transparent)); }
+  .lore-hero-label {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2;
+    padding: 4px 12px; font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--bone);
+    background: linear-gradient(180deg, rgba(30,26,21,.94), rgba(18,15,12,.94));
+    border: 1px solid var(--gold);
+  }
+  .lore-hero-note {
+    position: absolute; left: 10px; bottom: 10px; z-index: 2;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash);
+    background: rgba(14,13,11,.72); padding: 3px 8px; border: 1px solid #2c2823;
+  }
+
+  .lore-portrait-row { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+  .lore-portrait {
+    --art-accent: var(--gold);
+    width: 120px; height: 120px; flex: 0 0 120px; position: relative;
+    padding: 5px;
+    border: 1px solid var(--gold);
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 30%, transparent), transparent 68%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.65), 0 0 0 3px #14110e, 0 0 0 4px var(--gold);
+  }
+  .lore-portrait::before, .lore-portrait::after {
+    content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--gold-hi); pointer-events: none;
+  }
+  .lore-portrait::before { top: 2px; left: 2px; border-right: 0; border-bottom: 0; }
+  .lore-portrait::after { bottom: 2px; right: 2px; border-left: 0; border-top: 0; }
+  .lore-portrait > svg { width: 56%; height: 56%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--art-accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--art-accent) 55%, transparent)); }
+  .lore-portrait .lore-art-caption { padding: 3px 2px; font-size: 8px; letter-spacing: .08em; }
+  .lore-portrait-text { flex: 1; min-width: 0; }
+
+  .lore-inline-art {
+    --art-accent: var(--gold);
+    float: right; width: 280px; max-width: 100%; margin: 0 0 12px 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  }
+  .lore-inline-art-frame {
+    position: relative; aspect-ratio: 280 / 180; overflow: hidden; display: grid; place-items: center;
+    background:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-accent) 26%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+  }
+  .lore-inline-art-frame::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 82%);
+  }
+  .lore-inline-art-frame > svg { position: relative; z-index: 1; width: 40%; height: 40%; color: var(--art-accent); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--art-accent) 55%, transparent)); }
+  .lore-inline-art-frame .lore-art-note { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 4px 6px; text-align: center; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); background: rgba(14,13,11,.72); border-top: 1px solid #2c2823; }
+  .lore-inline-art figcaption {
+    padding: 6px 10px; font-size: 12px; font-style: italic; color: var(--ash);
+    border-top: 1px solid #2c2823;
+  }
+
+  .lore-margin-note {
+    float: left; width: 220px; max-width: 100%; margin: 2px 16px 12px 0;
+    padding: 10px 12px; font-size: 12.5px; font-style: italic; line-height: 1.5;
+    color: var(--ash); background: #1a1714;
+    border: 1px solid var(--line); border-left: 2px solid var(--gold);
+  }
+  .lore-margin-note p { margin: 0 0 8px; }
+  .lore-margin-note p:last-of-type { margin-bottom: 6px; }
+  .lore-margin-note-src {
+    display: block; font-style: normal; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  }
+
+  .lore-flavor-quote {
+    margin: 0 0 12px; padding: 14px 0; text-align: center;
+    font-family: "Cinzel", serif; font-size: clamp(14px, 2.2vw, 17px); line-height: 1.5;
+    color: var(--gold-hi); text-shadow: 0 0 12px rgba(201,160,74,.25);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .lore-flavor-quote::before, .lore-flavor-quote::after { color: var(--gold); font-size: 1.25em; }
+  .lore-flavor-quote::before { content: "«"; margin-right: 4px; }
+  .lore-flavor-quote::after { content: "»"; margin-left: 4px; }
+
+  .lore-banner {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 32 / 9; margin: 14px 0 12px;
+    border: 1px solid var(--line); border-left: 2px solid var(--art-accent);
+    background:
+      radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--art-accent) 22%, transparent), transparent 65%),
+      linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 50px rgba(0,0,0,.65);
+    overflow: hidden; display: grid; place-items: center;
+  }
+  .lore-banner::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--art-accent) 12%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+  }
+  .lore-banner-title {
+    position: relative; z-index: 1;
+    font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(12px, 2.4vw, 16px);
+    letter-spacing: .2em; text-transform: uppercase; color: var(--bone);
+    text-shadow: 0 2px 0 #000;
+  }
+  .lore-banner-note { position: absolute; right: 8px; bottom: 6px; z-index: 2; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+
+  .lore-tag-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); margin: 0 0 12px; }
+  @media (min-width: 560px) { .lore-tag-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 700px) { .lore-tag-grid { grid-template-columns: repeat(6, 1fr); } }
+  .lore-tag {
+    --art-accent: var(--gold);
+    position: relative; aspect-ratio: 1 / 1; min-height: 64px;
+    display: grid; place-items: center; padding: 4px;
+    border: 1px solid var(--line); background: linear-gradient(180deg, #221e1a, #14110e);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.6);
+  }
+  .lore-tag > svg { width: 48%; height: 48%; color: var(--art-accent); }
+  .lore-tag span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 3px; text-align: center;
+    font-size: 8px; letter-spacing: .06em; text-transform: uppercase; color: var(--ash);
+    background: rgba(14,13,11,.72); border-top: 1px solid #2c2823;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lore-clear { clear: both; }
+
+  .relic-table { width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 13px; }
+  .relic-table th, .relic-table td { text-align: left; padding: 7px 9px; border: 1px solid var(--line); vertical-align: top; }
+  .relic-table th {
+    font-family: "Cinzel", serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); background: #1a1714;
+  }
+  .relic-table tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+  @media (max-width: 560px) {
+    .relic-table { font-size: 12px; }
+    .relic-table th, .relic-table td { padding: 6px; }
+  }
+
+  @media (max-width: 560px) {
+    .lore-portrait-row { flex-direction: column; align-items: stretch; }
+    .lore-portrait { width: 96px; height: 96px; flex-basis: 96px; align-self: center; }
+    .lore-inline-art { float: none; width: 100%; margin: 0 0 12px; }
+    .lore-margin-note { float: none !important; width: 100% !important; margin: 0 0 12px !important; }
+    .lore-hero { aspect-ratio: 16 / 9; }
+    .lore-hero-label { right: 6px; bottom: 6px; font-size: 9px; padding: 3px 8px; }
+    .lore-hero-note { left: 6px; bottom: 6px; font-size: 8px; }
+  }
+
+  .seal {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .seal, .seal-logo { background: transparent !important; border: none; box-shadow: none; }
+  .seal-logo {
+    display: block; width: 70px; height: 50px; margin: 0 auto 6px;
+    object-fit: contain; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.75));
+  }
+  .seal span {
+    font-family: "Orbitron", sans-serif; font-size: 9px; letter-spacing: .4em;
+    color: rgba(192,132,252,.8); text-transform: uppercase;
+  }
+
+
+  .gm-banner {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 0 0 16px; padding: 10px 14px;
+    font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gm-acc-hi); background: linear-gradient(180deg, #16241f, #101a17);
+    border: 1px solid var(--gm-acc);
+    box-shadow: 0 0 18px rgba(46,158,123,.28);
+  }
+  .gm-banner strong { color: var(--gm-acc-hi); }
+  .gm-only {
+    border-left: 2px solid var(--gm-acc);
+    padding-left: 12px;
+    margin: 12px 0;
+  }
+  .gm-only::before {
+    content: "🔒 GM · ";
+    font-family: "Orbitron", sans-serif;
+    font-size: 10px;
+    color: var(--gm-acc);
+    letter-spacing: 0.1em;
+  }
+  .nav-link.gm-active {
+    color: var(--gm-acc-hi); border-color: var(--gm-acc);
+    background: linear-gradient(180deg, #16241f, #101a17);
+    box-shadow: 0 0 12px rgba(46,158,123,.30);
+  }
+  .nav-link:hover { border-color: var(--gm-acc); }
+  .gm-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .gm-nav .nav-link.active {
+    color: var(--gm-acc-hi); border-color: var(--gm-acc);
+    background: linear-gradient(180deg, #16241f, #101a17);
+    box-shadow: 0 0 12px rgba(46,158,123,.30);
+  }
+</style>
+</head>
+<body>
+<main class="sheet" id="top">
+  <nav class="site-nav gm-nav" aria-label="Навигация по мете">
+    <a class="nav-link" href="./index.html">ГМ · оглавление</a>
+    <a class="nav-link" href="./lore-cosmology-gm.html">Космос · мета</a>
+    <a class="nav-link active" href="./lore-races-gm.html">Расы · мета</a>
+    <a class="nav-link" href="./lore-locations-gm.html">Локации · мета</a>
+    <a class="nav-link" href="./lore-factions-gm.html">Фракции · мета</a>
+    <a class="nav-link" href="./lore-bestiary-gm.html">Бестиарий · мета</a>
+    <a class="nav-link" href="./lore-materials-gm.html">Материалы · мета</a>
+    <a class="nav-link" href="./lore-npcs-gm.html">НПС · мета</a>
+  </nav>
+
+  <a class="back-link" href="./index.html">← GM · оглавление</a>
+
+  <header>
+    <h1>III. Расы и Постлюди · мета</h1>
+    <div class="subtitle">Демография · Зверолюди · тайны мастера</div>
+    <div class="divider"></div>
+  </header>
+
+  <div class="gm-banner" role="note">🔒 МЕТА · только для мастера · не деплоится на сайт</div>
+
+  <section class="panel">
+    <div class="lore-block">
+      <h3 class="lore-sub">Демография</h3>
+      <p class="lore-p">Население континента: ~100–130к.</p>
+      <p class="lore-p"><strong>Пепельные люди:</strong> 60% (~60–78к) — все Оплоты, деревни.</p>
+      <p class="lore-p"><strong>Бледные:</strong> 10% (~10–13к) — Ноктюрн (ядро ~3–5к), диаспора.</p>
+      <p class="lore-p"><strong>Глубинные:</strong> 15% (~15–20к) — Селахия (флот/гвардия), Белдон (Мокрый ряд), дикие в море.</p>
+      <p class="lore-p"><strong>Зверолюди:</strong> 15% (~15–20к) — лесной анклав (~3–5к), диаспора как наёмники/проводники.</p>
+      <p class="lore-p"><strong>Бледные:</strong> Высшие = 5% (бесплодные, 200–300+ лет), обычные = 95% (размножаются как люди).</p>
+    </div>
+    <div class="lore-block">
+      <h3 class="lore-sub">Зверолюди · gm-детали</h3>
+      <p class="lore-p"><strong>Происхождение:</strong> мутация от ауры лесных Архаев (не эксперимент, не Левиафан).</p>
+      <p class="lore-p"><strong>Анклав:</strong> живое ядро леса держится на осколке лесного Архая + шамане, который активирует его через ритуалы.</p>
+      <p class="lore-p">Если шаман умрёт/осколок заберут — лес начнёт умирать.</p>
+      <p class="lore-p">Осколок = зародыш малого бога леса (связь с лором: осколки Архаев → новые/малые боги).</p>
+    </div>
+  </section>
+
+  <nav class="lore-nav" aria-label="Навигация по разделам меты">
+    <a class="nav-prev" href="./index.html">← GM · оглавление</a>
+  </nav>
+
+  <footer class="seal">
+    <img src="../public/img/seal.png" alt="Jester Studio" class="seal-logo" />
+    <span>JESTER STUDIO</span>
+  </footer>
+</main>
+</body>
+</html>
