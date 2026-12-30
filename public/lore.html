@@ -194,7 +194,9 @@
   .lore-map > img.map-img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0;
   }
+  .lore-map.has-map { aspect-ratio: 16 / 9; }
   .lore-map.has-map .map-overlay, .lore-map.has-map .map-plaque { display: none; }
+  .lore-map:has(.map-labels) .map-plaque { display: none; }
   .map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
   .map-overlay .grid { stroke: rgba(201,160,74,.10); stroke-width: 1; fill: none; }
   .map-overlay .coast { fill: rgba(141,133,122,.08); stroke: rgba(201,160,74,.35); stroke-width: 1.2; stroke-dasharray: 4 3; }
@@ -549,6 +551,123 @@
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
 
+  /* МЕТКИ КАРТЫ (оверлей на подложку) */
+  .map-labels {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    font-family: "Cinzel", serif; color: #f1ece2;
+    text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85);
+  }
+  .map-labels .ml {
+    position: absolute; transform: translate(-50%, -50%);
+    white-space: nowrap; line-height: 1.15;
+  }
+  .map-labels .ml-center { transform: translate(-50%, -50%); text-align: center; }
+
+  .map-title {
+    position: absolute; left: 50%; top: 0.8%; transform: translateX(-50%);
+    text-align: center; white-space: nowrap;
+  }
+  .map-title strong {
+    display: block; font-family: "Cinzel", serif; font-weight: 900;
+    font-size: clamp(12px, 1.8vw, 20px); letter-spacing: .22em;
+    color: #fff6e2; text-shadow: 0 2px 4px #000, 0 0 14px rgba(0,0,0,.9);
+  }
+  .map-title span {
+    display: block; margin-top: 3px; font-family: "Cinzel", serif;
+    font-size: clamp(8px, 1.1vw, 12px); letter-spacing: .28em;
+    text-transform: uppercase; color: rgba(241,236,226,.75);
+  }
+
+  .map-zone {
+    font-family: "Cinzel", serif; font-weight: 700; text-transform: uppercase;
+    font-size: clamp(9px, 1.35vw, 17px); letter-spacing: .2em;
+    color: rgba(241,236,226,.5);
+  }
+  .map-zone.ice   { color: rgba(196,226,245,.6); }
+  .map-zone.sand  { color: rgba(240,214,140,.62); }
+  .map-zone.scar  { color: rgba(236,232,226,.62); }
+  .map-zone.forest{ color: rgba(150,190,142,.62); }
+  .map-zone.swamp { color: rgba(140,170,120,.6); }
+  .map-zone.void  { color: rgba(190,186,200,.66); }
+
+  .map-sea {
+    font-family: "Cinzel", serif; font-style: italic; font-weight: 700;
+    font-size: clamp(9px, 1.45vw, 18px); letter-spacing: .18em;
+    color: rgba(170,200,225,.58); text-transform: none;
+  }
+  .map-river {
+    font-family: "Cinzel", serif; font-style: italic;
+    font-size: clamp(7px, 0.95vw, 11px); letter-spacing: .1em;
+    color: rgba(180,212,235,.75);
+  }
+
+  .map-pin {
+    position: absolute; transform: translate(-50%, -100%);
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none; text-align: center; white-space: nowrap;
+  }
+  .map-pin .pin-ico {
+    width: clamp(14px, 2vw, 22px); height: clamp(14px, 2vw, 22px);
+    color: #f6e6c0; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.9));
+    display: block;
+  }
+  .map-pin .pin-name {
+    margin-top: 1px; font-family: "Cinzel", serif; font-weight: 700;
+    font-size: clamp(8px, 1.1vw, 12.5px); letter-spacing: .1em;
+    text-transform: uppercase; color: #fff6e2;
+  }
+  .map-pin .pin-sub {
+    font-family: "Cinzel", serif; font-size: clamp(6px, 0.8vw, 9.5px);
+    letter-spacing: .06em; color: rgba(230,222,206,.8);
+  }
+  .map-pin.pin-void .pin-ico { color: #cfc9e6; }
+
+  .map-legend {
+    position: absolute; right: 1.2%; bottom: 1.6%; width: min(17%, 172px);
+    max-height: 62%; overflow: hidden;
+    padding: 6px 7px; font-family: "Cinzel", serif; color: #efe9dd;
+    background: linear-gradient(180deg, rgba(20,18,15,.88), rgba(12,11,9,.88));
+    border: 1px solid rgba(201,160,74,.75);
+    box-shadow: 0 0 0 3px rgba(14,13,11,.65), 0 6px 18px rgba(0,0,0,.55);
+    pointer-events: none;
+  }
+  .map-legend h4 {
+    margin: 0 0 4px; font-size: clamp(6.5px, 0.75vw, 9px); letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold-hi);
+    border-bottom: 1px solid rgba(201,160,74,.35); padding-bottom: 2px;
+  }
+  .map-legend ul { margin: 0 0 4px; padding: 0; list-style: none; }
+  .map-legend li { font-size: clamp(5.5px, 0.6vw, 7.5px); line-height: 1.38; color: rgba(239,233,221,.92); }
+  .map-legend .lg-cols { display: grid; grid-template-columns: repeat(4, auto); gap: 0 6px; }
+  .map-legend .lg-head { margin: 4px 0 2px; font-size: clamp(6px, 0.68vw, 8px); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  .map-legend .lg-line { margin: 0 0 3px; font-size: clamp(5.5px, 0.6vw, 7.5px); line-height: 1.38; color: rgba(239,233,221,.9); }
+  .map-legend .lg-ico { display: inline-block; width: 1.1em; text-align: center; }
+
+  .map-scale {
+    position: absolute; left: 2%; bottom: 2.4%; display: flex; flex-direction: column; gap: 2px;
+    font-family: "Cinzel", serif; font-size: clamp(5.5px, 0.62vw, 8px); color: #efe9dd;
+    pointer-events: none;
+  }
+  .map-scale .sc-bar {
+    display: flex; height: 5px; border: 1px solid #e9dfc8; background: #0e0d0b;
+    width: clamp(62px, 13%, 130px);
+  }
+  .map-scale .sc-bar i { flex: 1; display: block; }
+  .map-scale .sc-bar i:nth-child(odd) { background: #e9dfc8; }
+  .map-scale .sc-nums { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; letter-spacing: .02em; }
+
+  .map-compass-lab { position: absolute; right: 2%; top: 1.8%; width: clamp(40px, 5.4vw, 58px); height: clamp(40px, 5.4vw, 58px); pointer-events: none; opacity: .95; }
+  .map-compass-lab text { font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; fill: #f3e6c4; }
+
+  @media (max-width: 560px) {
+    .map-legend, .map-scale, .map-compass-lab, .map-river, .map-pin .pin-sub { display: none; }
+    .map-zone { letter-spacing: .08em; font-size: 8px; }
+    .map-sea { letter-spacing: .08em; font-size: 8px; }
+    .map-pin .pin-name { font-size: 8px; letter-spacing: .04em; }
+    .map-pin .pin-ico { width: 12px; height: 12px; }
+    .map-title strong { font-size: 12px; letter-spacing: .12em; }
+    .map-title span { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -628,6 +747,101 @@
             <text x="790" y="40">С</text><text x="790" y="190">Ю</text><text x="866" y="114">В</text><text x="714" y="114">З</text>
           </g>
         </svg>
+        <div class="map-labels" aria-hidden="true">
+          <div class="map-title"><strong>ПЕПЕЛЬНЫЕ ЗЕМЛИ</strong><span>Континент после Катастрофы</span></div>
+
+          <svg class="map-compass-lab" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(243,230,196,.6)" stroke-width="1"/>
+            <polygon points="30,6 34,30 30,34 26,30" fill="#f3e6c4"/>
+            <polygon points="30,54 34,30 30,26 26,30" fill="rgba(243,230,196,.35)"/>
+            <polygon points="54,30 30,26 30,30 30,34" fill="rgba(243,230,196,.35)"/>
+            <polygon points="6,30 30,26 30,30 30,34" fill="rgba(243,230,196,.35)"/>
+            <text x="30" y="14" text-anchor="middle" dominant-baseline="middle">С</text>
+            <text x="30" y="50" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">Ю</text>
+            <text x="50" y="30" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">В</text>
+            <text x="10" y="30" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">З</text>
+          </svg>
+
+          <span class="ml map-zone ice" style="left:28%;top:19%">Ледяные пустоши</span>
+          <span class="ml map-zone sand" style="left:25%;top:39%">Песчаные пустоши</span>
+          <span class="ml map-zone scar" style="left:56%;top:28%">Шрамированные земли</span>
+          <span class="ml map-zone forest" style="left:50%;top:73%">Полый лес</span>
+          <span class="ml map-zone swamp" style="left:68%;top:91%">Заросшие топи</span>
+
+          <span class="ml map-sea" style="left:77%;top:14%">Море Грёз</span>
+          <span class="ml map-sea" style="left:9%;top:52%">Море Теней</span>
+          <span class="ml map-sea" style="left:88%;top:29%">Море Костей</span>
+          <span class="ml map-sea" style="left:42%;top:93%">Яркое море</span>
+
+          <span class="ml map-river" style="left:30%;top:26%;transform:translate(-50%,-50%) rotate(-24deg)">Северная река</span>
+          <span class="ml map-river" style="left:58%;top:65%;transform:translate(-50%,-50%) rotate(24deg)">Восточная река</span>
+          <span class="ml map-river" style="left:34%;top:48%;transform:translate(-50%,-50%) rotate(-24deg)">Юго-западная река</span>
+
+          <span class="map-pin pin-void" style="left:12%;top:17%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 7 7"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span class="pin-name">Остров Забвения</span>
+            <span class="pin-sub">(Пустотная зона)</span>
+          </span>
+
+          <span class="map-pin" style="left:52%;top:26%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Сигилл</span>
+            <span class="pin-sub">Тюрьма Архая Льда</span>
+          </span>
+          <span class="map-pin" style="left:62%;top:44%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Синдерхолд</span>
+            <span class="pin-sub">Крепость в Шраме</span>
+          </span>
+          <span class="map-pin" style="left:60%;top:86%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Белдон</span>
+            <span class="pin-sub">Торговый оплот</span>
+          </span>
+          <span class="map-pin" style="left:77%;top:47%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Селахия</span>
+            <span class="pin-sub">Столица побережья</span>
+          </span>
+          <span class="map-pin" style="left:74%;top:66%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Арчфолл</span>
+            <span class="pin-sub">Арка-мост, водопад</span>
+          </span>
+          <span class="map-pin" style="left:55%;top:56%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Ластвейл</span>
+            <span class="pin-sub">Анклав Зверолюдей</span>
+          </span>
+          <span class="map-pin" style="left:25%;top:70%">
+            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
+            <span class="pin-name">Ноктюрн</span>
+            <span class="pin-sub">В тени гор</span>
+          </span>
+
+          <div class="map-scale">
+            <div class="sc-bar"><i></i><i></i><i></i><i></i></div>
+            <div class="sc-nums"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000 км</span></div>
+          </div>
+
+          <div class="map-legend">
+            <h4>Условные обозначения</h4>
+            <ul class="lg-cols">
+              <li><span class="lg-ico">🏰</span> Оплот</li>
+              <li><span class="lg-ico">⛰️</span> Горы</li>
+              <li><span class="lg-ico">🌊</span> Река</li>
+              <li><span class="lg-ico">🌲</span> Лес</li>
+              <li><span class="lg-ico">🏜️</span> Пустыня</li>
+              <li><span class="lg-ico">🌿</span> Болото</li>
+              <li><span class="lg-ico">❄️</span> Лёд</li>
+              <li><span class="lg-ico">⚡</span> Шрам</li>
+            </ul>
+            <div class="lg-head">Оплоты континента</div>
+            <p class="lg-line">1. Сигилл — север, в горах · 2. Синдерхолд — центр-восток · 3. Белдон — юг, у реки · 4. Селахия — восточное побережье · 5. Арчфолл — пролив, арка-мост · 6. Ластвейл — в Полом лесу · 7. Ноктюрн — юго-запад, у реки</p>
+            <div class="lg-head">Постапок-зоны</div>
+            <p class="lg-line">Ледяные пустоши · Песчаные пустоши (без реки) · Шрамированные земли · Полый лес · Заросшие топи · Пустотная зона (Остров Забвения)</p>
+          </div>
+        </div>
         <div class="map-cross" id="map-cross"></div>
         <div class="map-plaque">
           <div class="map-plaque-title">Карта Пепельных Земель</div>
