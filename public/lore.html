@@ -174,28 +174,79 @@
   }
 
   /* КАРТА */
-  .map-frame {
-    position: relative; padding: 10px;
-    background: linear-gradient(180deg, #2a241d, #1a1611);
-    border: 1px solid #5a4a2a;
-    box-shadow: inset 0 0 0 1px #0e0d0b, 0 10px 30px rgba(0,0,0,.5);
+  .map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 2rem auto;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #0a0a0a;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
   }
-  .lore-map {
-    --map-image: none;
-    position: relative; overflow: hidden; aspect-ratio: 16 / 10; cursor: crosshair;
-    border: 1px solid #4a3d2a;
-    background:
-      var(--map-image) center / cover no-repeat,
-      radial-gradient(ellipse at 30% 40%, rgba(201,160,74,.16), transparent 55%),
-      radial-gradient(ellipse at 75% 65%, rgba(165,83,44,.18), transparent 50%),
-      radial-gradient(ellipse at center, #3a3126 0%, #2a241c 55%, #15120e 100%);
-    box-shadow: inset 0 0 80px rgba(0,0,0,.75), inset 0 0 0 1px rgba(201,160,74,.12);
+  .map-bg {
+    width: 100%;
+    height: auto;
+    display: block;
   }
-  .lore-map > img.map-img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0;
+  .outpost {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #c9a84c;
+    border-radius: 50%;
+    border: 2px solid #1a1a1a;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 6px rgba(201, 168, 76, 0.6);
+    transform: translate(-50%, -50%);
   }
-  .lore-map.has-map { aspect-ratio: 16 / 9; }
-  .map-caption { margin: 10px 2px 0; font-size: 12px; color: var(--ash); font-style: italic; text-align: center; }
+  .outpost:hover {
+    transform: translate(-50%, -50%) scale(1.8);
+    background: #fff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+    z-index: 10;
+  }
+  .outpost .tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 160%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 10, 0.96);
+    color: #d0d0d0;
+    padding: 8px 14px;
+    border: 1px solid #c9a84c;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.5px;
+  }
+  .outpost .tooltip strong {
+    display: block;
+    color: #c9a84c;
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+  .outpost:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Позиции точек — подгони вручную под свою подложку */
+  #pos-sigill { top: 20%; left: 48%; }
+  #pos-cinder { top: 36%; left: 66%; }
+  #pos-beldon { top: 84%; left: 55%; }
+  #pos-selakh { top: 60%; left: 86%; }
+  #pos-arch   { top: 74%; left: 76%; }
+  #pos-last   { top: 60%; left: 50%; }
+  #pos-noct   { top: 70%; left: 26%; }
+  #pos-void   { top: 22%; left: 10%; width: 16px; height: 16px; background: transparent; border: none; box-shadow: none; }
 
   /* КАРТОЧКИ ПОДРАЗДЕЛОВ */
   .lore-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
@@ -509,143 +560,6 @@
     color: rgba(192,132,252,.8); text-transform: uppercase;
   }
 
-  /* МЕТКИ КАРТЫ (оверлей на подложку) */
-  .map-labels {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    font-family: "Cinzel", serif; color: #f1ece2;
-    text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85);
-  }
-  .map-labels .ml {
-    position: absolute; transform: translate(-50%, -50%);
-    white-space: nowrap; line-height: 1.15;
-  }
-  .map-labels .ml-center { transform: translate(-50%, -50%); text-align: center; }
-
-  .map-title {
-    position: absolute; left: 50%; top: 0.8%; transform: translateX(-50%);
-    text-align: center; white-space: nowrap;
-  }
-  .map-title strong {
-    display: block; font-family: "Cinzel", serif; font-weight: 900;
-    font-size: clamp(12px, 1.8vw, 20px); letter-spacing: .22em;
-    color: #fff6e2; text-shadow: 0 2px 4px #000, 0 0 14px rgba(0,0,0,.9);
-  }
-  .map-title span {
-    display: block; margin-top: 3px; font-family: "Cinzel", serif;
-    font-size: clamp(8px, 1.1vw, 12px); letter-spacing: .28em;
-    text-transform: uppercase; color: rgba(241,236,226,.75);
-  }
-
-  .map-zone {
-    font-family: "Cinzel", serif; font-weight: 700; text-transform: uppercase;
-    font-size: clamp(9px, 1.35vw, 17px); letter-spacing: .2em;
-    color: rgba(241,236,226,.5);
-  }
-  .map-zone.ice   { color: rgba(196,226,245,.6); }
-  .map-zone.sand  { color: rgba(240,214,140,.62); }
-  .map-zone.scar  { color: rgba(236,232,226,.62); }
-  .map-zone.forest{ color: rgba(150,190,142,.62); }
-  .map-zone.swamp { color: rgba(140,170,120,.6); }
-  .map-zone.void  { color: rgba(190,186,200,.66); }
-
-  .map-sea {
-    font-family: "Cinzel", serif; font-style: italic; font-weight: 700;
-    font-size: clamp(9px, 1.45vw, 18px); letter-spacing: .18em;
-    color: rgba(170,200,225,.58); text-transform: none;
-  }
-  .map-river {
-    font-family: "Cinzel", serif; font-style: italic;
-    font-size: clamp(7px, 0.95vw, 11px); letter-spacing: .1em;
-    color: rgba(180,212,235,.75);
-  }
-
-  .map-legend {
-    position: absolute; right: 1.2%; bottom: 1.4%; width: min(21%, 190px);
-    padding: 4px 6px; font-family: "Cinzel", serif; color: #efe9dd;
-    background: linear-gradient(180deg, rgba(20,18,15,.88), rgba(12,11,9,.88));
-    border: 1px solid rgba(201,160,74,.75);
-    box-shadow: 0 0 0 3px rgba(14,13,11,.65), 0 6px 18px rgba(0,0,0,.55);
-    pointer-events: none;
-  }
-  .map-legend h4 {
-    margin: 0 0 2px; font-size: 8px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--gold-hi);
-    border-bottom: 1px solid rgba(201,160,74,.35); padding-bottom: 1px;
-  }
-  .map-legend ul { margin: 0 0 2px; padding: 0; list-style: none; }
-  .map-legend li { font-size: 6.5px; line-height: 1.25; color: rgba(239,233,221,.92); }
-  .map-legend .lg-cols { display: grid; grid-template-columns: repeat(4, auto); gap: 0 5px; }
-  .map-legend .lg-head { margin: 2px 0 1px; font-size: 6.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
-  .map-legend .lg-line { margin: 0 0 2px; font-size: 6.5px; line-height: 1.25; color: rgba(239,233,221,.9); }
-  .map-legend .lg-ico { display: inline-block; width: 1.1em; text-align: center; }
-
-  .map-scale {
-    position: absolute; left: 2%; bottom: 2.4%; display: flex; flex-direction: column; gap: 2px;
-    font-family: "Cinzel", serif; font-size: clamp(5.5px, 0.62vw, 8px); color: #efe9dd;
-    pointer-events: none;
-  }
-  .map-scale .sc-bar {
-    display: flex; height: 5px; border: 1px solid #e9dfc8; background: #0e0d0b;
-    width: clamp(62px, 13%, 130px);
-  }
-  .map-scale .sc-bar i { flex: 1; display: block; }
-  .map-scale .sc-bar i:nth-child(odd) { background: #e9dfc8; }
-  .map-scale .sc-nums { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; letter-spacing: .02em; }
-
-  .map-compass-lab { position: absolute; right: 2%; top: 1.8%; width: clamp(40px, 5.4vw, 58px); height: clamp(40px, 5.4vw, 58px); pointer-events: none; opacity: .95; }
-  .map-compass-lab text { font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; fill: #f3e6c4; }
-
-  /* ТОЧКИ-ОПЛОТЫ */
-  .outpost {
-    position: absolute; width: 10px; height: 10px;
-    background: #c9a84c; border-radius: 50%;
-    border: 2px solid #1a1a1a; cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 6px rgba(201, 168, 76, 0.6);
-    transform: translate(-50%, -50%);
-    z-index: 4;
-  }
-  .outpost:hover {
-    transform: translate(-50%, -50%) scale(1.8);
-    background: #fff;
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
-    z-index: 10;
-  }
-  .outpost .tooltip {
-    visibility: hidden; opacity: 0;
-    position: absolute; bottom: 160%; left: 50%; transform: translateX(-50%);
-    background: rgba(10, 10, 10, 0.96); color: #d0d0d0;
-    padding: 8px 14px; border: 1px solid #c9a84c; border-radius: 3px;
-    font-size: 0.9rem; white-space: nowrap; pointer-events: none;
-    transition: opacity 0.25s ease; text-align: center;
-    font-family: "Cinzel", serif; letter-spacing: 0.5px;
-  }
-  .outpost .tooltip strong { display: block; color: #c9a84c; font-size: 1rem; margin-bottom: 2px; }
-  .outpost .tooltip .sub { display: block; color: #9a938a; font-size: 0.72rem; font-style: italic; min-height: 0.8em; }
-  .outpost:hover .tooltip, .outpost:focus-visible .tooltip { visibility: visible; opacity: 1; }
-
-  #pos-sigill { top: 20%; left: 48%; }
-  #pos-cinder { top: 36%; left: 66%; }
-  #pos-beldon { top: 84%; left: 55%; }
-  #pos-selakh { top: 60%; left: 86%; }
-  #pos-arch   { top: 74%; left: 76%; }
-  #pos-last   { top: 60%; left: 50%; }
-  #pos-noct   { top: 70%; left: 26%; }
-  #pos-void   { top: 22%; left: 10%; width: 16px; height: 16px; background: transparent; border: none; box-shadow: none; }
-
-  @media (max-width: 560px) {
-    .lore-map { aspect-ratio: 16 / 9; }
-    .map-legend, .map-scale, .map-compass-lab, .map-river { display: none; }
-    .map-zone { letter-spacing: .08em; font-size: 8px; }
-    .map-sea { letter-spacing: .08em; font-size: 8px; }
-    .map-title strong { font-size: 12px; letter-spacing: .12em; }
-    .map-title span { display: none; }
-    .outpost { width: 7px; height: 7px; border-width: 1px; }
-    #pos-void { width: 11px; height: 11px; }
-    .outpost .tooltip { font-size: 11px; padding: 5px 8px; }
-    .outpost .tooltip strong { font-size: 12px; }
-    .outpost .tooltip .sub { font-size: 9px; }
-  }
 </style>
 </head>
 <body>
@@ -683,89 +597,34 @@
   <!-- ===== КАРТА ===== -->
   <section class="panel" aria-labelledby="h-map">
     <h2 id="h-map">Карта мира</h2>
-    <div class="map-frame corners">
-      <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-      <div class="lore-map" id="lore-map" data-map-src="./img/map-bg.png" tabindex="0" role="img" aria-label="Карта Пепельных Земель">
-        <div class="map-labels" aria-hidden="true">
-          <div class="map-title"><strong>ПЕПЕЛЬНЫЕ ЗЕМЛИ</strong><span>Континент после Катастрофы</span></div>
+    <div class="map-container">
+      <img src="./img/map-bg.png" alt="Карта Пепельных Земель" class="map-bg">
 
-          <svg class="map-compass-lab" viewBox="0 0 60 60" aria-hidden="true">
-            <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(243,230,196,.6)" stroke-width="1"/>
-            <polygon points="30,6 34,30 30,34 26,30" fill="#f3e6c4"/>
-            <polygon points="30,54 34,30 30,26 26,30" fill="rgba(243,230,196,.35)"/>
-            <polygon points="54,30 30,26 30,30 30,34" fill="rgba(243,230,196,.35)"/>
-            <polygon points="6,30 30,26 30,30 30,34" fill="rgba(243,230,196,.35)"/>
-            <text x="30" y="14" text-anchor="middle" dominant-baseline="middle">С</text>
-            <text x="30" y="50" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">Ю</text>
-            <text x="50" y="30" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">В</text>
-            <text x="10" y="30" text-anchor="middle" dominant-baseline="middle" style="fill:rgba(243,230,196,.6)">З</text>
-          </svg>
-
-          <span class="ml map-zone ice" style="left:28%;top:19%">Ледяные пустоши</span>
-          <span class="ml map-zone sand" style="left:25%;top:39%">Песчаные пустоши</span>
-          <span class="ml map-zone scar" style="left:56%;top:28%">Шрамированные земли</span>
-          <span class="ml map-zone forest" style="left:50%;top:73%">Полый лес</span>
-          <span class="ml map-zone swamp" style="left:64%;top:88%">Заросшие топи</span>
-
-          <span class="ml map-sea" style="left:77%;top:14%">Море Грёз</span>
-          <span class="ml map-sea" style="left:9%;top:52%">Море Теней</span>
-          <span class="ml map-sea" style="left:88%;top:29%">Море Костей</span>
-          <span class="ml map-sea" style="left:42%;top:93%">Яркое море</span>
-
-          <span class="ml map-river" style="left:30%;top:26%;transform:translate(-50%,-50%) rotate(-24deg)">Северная река</span>
-          <span class="ml map-river" style="left:58%;top:65%;transform:translate(-50%,-50%) rotate(24deg)">Восточная река</span>
-          <span class="ml map-river" style="left:34%;top:48%;transform:translate(-50%,-50%) rotate(-24deg)">Юго-западная река</span>
-
-          <div class="map-scale">
-            <div class="sc-bar"><i></i><i></i><i></i><i></i></div>
-            <div class="sc-nums"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000 км</span></div>
-          </div>
-
-          <div class="map-legend">
-            <h4>Условные обозначения</h4>
-            <ul class="lg-cols">
-              <li><span class="lg-ico">🏰</span> Оплот</li>
-              <li><span class="lg-ico">⛰️</span> Горы</li>
-              <li><span class="lg-ico">🌊</span> Река</li>
-              <li><span class="lg-ico">🌲</span> Лес</li>
-              <li><span class="lg-ico">🏜️</span> Пустыня</li>
-              <li><span class="lg-ico">🌿</span> Болото</li>
-              <li><span class="lg-ico">❄️</span> Лёд</li>
-              <li><span class="lg-ico">⚡</span> Шрам</li>
-            </ul>
-            <div class="lg-head">Оплоты</div>
-            <p class="lg-line">1 Сигилл (север) · 2 Синдерхолд (Шрам) · 3 Белдон (юг) · 4 Селахия (восток) · 5 Арчфолл (пролив) · 6 Ластвейл (лес) · 7 Ноктюрн (юго-запад)</p>
-            <div class="lg-head">Зоны</div>
-            <p class="lg-line">Ледяные пустоши · Песчаные пустоши · Шрамированные земли · Полый лес · Заросшие топи · Пустотная зона</p>
-          </div>
-        </div>
-        <div class="outpost" id="pos-sigill" tabindex="0">
-          <div class="tooltip"><strong>Сигилл</strong><span class="sub">Тюрьма Архая Льда</span></div>
-        </div>
-        <div class="outpost" id="pos-cinder" tabindex="0">
-          <div class="tooltip"><strong>Синдерхолд</strong><span class="sub">Крепость в Шраме</span></div>
-        </div>
-        <div class="outpost" id="pos-beldon" tabindex="0">
-          <div class="tooltip"><strong>Белдон</strong><span class="sub">Торговый оплот</span></div>
-        </div>
-        <div class="outpost" id="pos-selakh" tabindex="0">
-          <div class="tooltip"><strong>Селахия</strong><span class="sub">Столица побережья</span></div>
-        </div>
-        <div class="outpost" id="pos-arch" tabindex="0">
-          <div class="tooltip"><strong>Арчфолл</strong><span class="sub">Арка-мост, водопад</span></div>
-        </div>
-        <div class="outpost" id="pos-last" tabindex="0">
-          <div class="tooltip"><strong>Ластвейл</strong><span class="sub">Анклав Зверолюдей</span></div>
-        </div>
-        <div class="outpost" id="pos-noct" tabindex="0">
-          <div class="tooltip"><strong>Ноктюрн</strong><span class="sub">В тени гор</span></div>
-        </div>
-        <div class="outpost" id="pos-void" tabindex="0">
-          <div class="tooltip"><strong>???</strong><span class="sub">Пустотная зона · Остров Забвения</span></div>
-        </div>
+      <div class="outpost" id="pos-sigill">
+        <div class="tooltip"><strong>Сигилл</strong></div>
+      </div>
+      <div class="outpost" id="pos-cinder">
+        <div class="tooltip"><strong>Синдерхолд</strong></div>
+      </div>
+      <div class="outpost" id="pos-beldon">
+        <div class="tooltip"><strong>Белдон</strong></div>
+      </div>
+      <div class="outpost" id="pos-selakh">
+        <div class="tooltip"><strong>Селахия</strong></div>
+      </div>
+      <div class="outpost" id="pos-arch">
+        <div class="tooltip"><strong>Арчфолл</strong></div>
+      </div>
+      <div class="outpost" id="pos-last">
+        <div class="tooltip"><strong>Ластвейл</strong></div>
+      </div>
+      <div class="outpost" id="pos-noct">
+        <div class="tooltip"><strong>Ноктюрн</strong></div>
+      </div>
+      <div class="outpost" id="pos-void">
+        <div class="tooltip"><strong>???</strong></div>
       </div>
     </div>
-    <p class="map-caption">Наведите на золотую точку — оплот раскроется. Контуры и подписи — условные.</p>
   </section>
 
   <!-- ===== ПОДРАЗДЕЛЫ ===== -->
@@ -838,17 +697,6 @@
 
 <script>
   (() => {
-    // Карта: подключение готового изображения
-    const map = document.getElementById("lore-map");
-    const src = map.dataset.mapSrc;
-    if (src) {
-      map.insertAdjacentHTML("afterbegin", `<img class="map-img" src="${src}" alt="Карта Пепельных Земель" />`);
-    }
-    if (map.querySelector("img.map-img")) {
-      map.classList.add("has-map");
-      map.setAttribute("aria-label", "Карта Пепельных Земель");
-    }
-
     // Искры в интро
     const embers = document.getElementById("embers");
     if (embers && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
