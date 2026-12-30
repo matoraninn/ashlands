@@ -195,48 +195,6 @@
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0;
   }
   .lore-map.has-map { aspect-ratio: 16 / 9; }
-  .lore-map.has-map .map-overlay, .lore-map.has-map .map-plaque { display: none; }
-  .lore-map:has(.map-labels) .map-plaque { display: none; }
-  .map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-  .map-overlay .grid { stroke: rgba(201,160,74,.10); stroke-width: 1; fill: none; }
-  .map-overlay .coast { fill: rgba(141,133,122,.08); stroke: rgba(201,160,74,.35); stroke-width: 1.2; stroke-dasharray: 4 3; }
-  .map-overlay .route { fill: none; stroke: rgba(196,71,58,.45); stroke-width: 1.4; stroke-dasharray: 2 5; }
-  .map-overlay .label { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .25em; fill: rgba(221,211,194,.35); }
-  .map-overlay .tick { font-family: "Cinzel", serif; font-size: 9px; fill: rgba(201,160,74,.45); }
-  .map-overlay .compass .ring { fill: none; stroke: rgba(201,160,74,.55); }
-  .map-overlay .compass .pt { fill: rgba(201,160,74,.7); }
-  .map-overlay .compass .pt.dim { fill: rgba(201,160,74,.3); }
-  .map-overlay .compass text { font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; fill: var(--gold-hi); text-anchor: middle; }
-  .map-overlay .compass { transform-origin: 790px 110px; animation: drift 60s linear infinite; }
-  @keyframes drift { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .map-overlay .compass { animation: none; } }
-  .map-overlay .poi { fill: var(--danger); stroke: #160d0b; stroke-width: 1.5; }
-
-  .map-plaque {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
-    text-align: center; padding: 16px 28px; min-width: min(80%, 340px);
-    background: linear-gradient(180deg, rgba(30,26,21,.92), rgba(18,15,12,.92));
-    border: 1px solid var(--gold);
-    box-shadow: 0 0 0 4px rgba(14,13,11,.8), 0 0 0 5px #5a4a2a, 0 10px 30px rgba(0,0,0,.6);
-  }
-  .map-plaque-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(14px, 2.6vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); }
-  .map-plaque-status { margin-top: 6px; font-family: "Cinzel", serif; font-size: 11px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
-  .map-readout {
-    position: absolute; left: 12px; bottom: 10px; z-index: 2;
-    font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .15em; color: var(--gold-hi);
-    background: rgba(14,13,11,.75); border: 1px solid #5a4a2a; padding: 4px 10px;
-    opacity: 0; transition: opacity .2s;
-  }
-  .lore-map:hover .map-readout, .lore-map:focus-visible .map-readout { opacity: 1; }
-  .map-cross { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .2s; }
-  .lore-map:hover .map-cross { opacity: 1; }
-  .map-cross::before, .map-cross::after { content: ""; position: absolute; background: rgba(201,160,74,.28); }
-  .map-cross::before { left: 0; right: 0; top: var(--y, 50%); height: 1px; }
-  .map-cross::after { top: 0; bottom: 0; left: var(--x, 50%); width: 1px; }
-  @media (max-width: 560px) {
-    .lore-map { aspect-ratio: 4 / 3; }
-    .map-plaque { padding: 10px 14px; min-width: 0; width: 72%; }
-  }
   .map-caption { margin: 10px 2px 0; font-size: 12px; color: var(--ash); font-style: italic; text-align: center; }
 
   /* КАРТОЧКИ ПОДРАЗДЕЛОВ */
@@ -601,46 +559,24 @@
     color: rgba(180,212,235,.75);
   }
 
-  .map-pin {
-    position: absolute; transform: translate(-50%, -100%);
-    display: flex; flex-direction: column; align-items: center;
-    pointer-events: none; text-align: center; white-space: nowrap;
-  }
-  .map-pin .pin-ico {
-    width: clamp(14px, 2vw, 22px); height: clamp(14px, 2vw, 22px);
-    color: #f6e6c0; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px rgba(0,0,0,.9));
-    display: block;
-  }
-  .map-pin .pin-name {
-    margin-top: 1px; font-family: "Cinzel", serif; font-weight: 700;
-    font-size: clamp(8px, 1.1vw, 12.5px); letter-spacing: .1em;
-    text-transform: uppercase; color: #fff6e2;
-  }
-  .map-pin .pin-sub {
-    font-family: "Cinzel", serif; font-size: clamp(6px, 0.8vw, 9.5px);
-    letter-spacing: .06em; color: rgba(230,222,206,.8);
-  }
-  .map-pin.pin-void .pin-ico { color: #cfc9e6; }
-
   .map-legend {
-    position: absolute; right: 1.2%; bottom: 1.6%; width: min(17%, 172px);
-    max-height: 62%; overflow: hidden;
-    padding: 6px 7px; font-family: "Cinzel", serif; color: #efe9dd;
+    position: absolute; right: 1.2%; bottom: 1.4%; width: min(21%, 190px);
+    padding: 4px 6px; font-family: "Cinzel", serif; color: #efe9dd;
     background: linear-gradient(180deg, rgba(20,18,15,.88), rgba(12,11,9,.88));
     border: 1px solid rgba(201,160,74,.75);
     box-shadow: 0 0 0 3px rgba(14,13,11,.65), 0 6px 18px rgba(0,0,0,.55);
     pointer-events: none;
   }
   .map-legend h4 {
-    margin: 0 0 4px; font-size: clamp(6.5px, 0.75vw, 9px); letter-spacing: .12em;
+    margin: 0 0 2px; font-size: 8px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--gold-hi);
-    border-bottom: 1px solid rgba(201,160,74,.35); padding-bottom: 2px;
+    border-bottom: 1px solid rgba(201,160,74,.35); padding-bottom: 1px;
   }
-  .map-legend ul { margin: 0 0 4px; padding: 0; list-style: none; }
-  .map-legend li { font-size: clamp(5.5px, 0.6vw, 7.5px); line-height: 1.38; color: rgba(239,233,221,.92); }
-  .map-legend .lg-cols { display: grid; grid-template-columns: repeat(4, auto); gap: 0 6px; }
-  .map-legend .lg-head { margin: 4px 0 2px; font-size: clamp(6px, 0.68vw, 8px); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-  .map-legend .lg-line { margin: 0 0 3px; font-size: clamp(5.5px, 0.6vw, 7.5px); line-height: 1.38; color: rgba(239,233,221,.9); }
+  .map-legend ul { margin: 0 0 2px; padding: 0; list-style: none; }
+  .map-legend li { font-size: 6.5px; line-height: 1.25; color: rgba(239,233,221,.92); }
+  .map-legend .lg-cols { display: grid; grid-template-columns: repeat(4, auto); gap: 0 5px; }
+  .map-legend .lg-head { margin: 2px 0 1px; font-size: 6.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+  .map-legend .lg-line { margin: 0 0 2px; font-size: 6.5px; line-height: 1.25; color: rgba(239,233,221,.9); }
   .map-legend .lg-ico { display: inline-block; width: 1.1em; text-align: center; }
 
   .map-scale {
@@ -659,14 +595,56 @@
   .map-compass-lab { position: absolute; right: 2%; top: 1.8%; width: clamp(40px, 5.4vw, 58px); height: clamp(40px, 5.4vw, 58px); pointer-events: none; opacity: .95; }
   .map-compass-lab text { font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; fill: #f3e6c4; }
 
+  /* ТОЧКИ-ОПЛОТЫ */
+  .outpost {
+    position: absolute; width: 10px; height: 10px;
+    background: #c9a84c; border-radius: 50%;
+    border: 2px solid #1a1a1a; cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 6px rgba(201, 168, 76, 0.6);
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+  .outpost:hover {
+    transform: translate(-50%, -50%) scale(1.8);
+    background: #fff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+    z-index: 10;
+  }
+  .outpost .tooltip {
+    visibility: hidden; opacity: 0;
+    position: absolute; bottom: 160%; left: 50%; transform: translateX(-50%);
+    background: rgba(10, 10, 10, 0.96); color: #d0d0d0;
+    padding: 8px 14px; border: 1px solid #c9a84c; border-radius: 3px;
+    font-size: 0.9rem; white-space: nowrap; pointer-events: none;
+    transition: opacity 0.25s ease; text-align: center;
+    font-family: "Cinzel", serif; letter-spacing: 0.5px;
+  }
+  .outpost .tooltip strong { display: block; color: #c9a84c; font-size: 1rem; margin-bottom: 2px; }
+  .outpost .tooltip .sub { display: block; color: #9a938a; font-size: 0.72rem; font-style: italic; min-height: 0.8em; }
+  .outpost:hover .tooltip, .outpost:focus-visible .tooltip { visibility: visible; opacity: 1; }
+
+  #pos-sigill { top: 20%; left: 48%; }
+  #pos-cinder { top: 36%; left: 66%; }
+  #pos-beldon { top: 84%; left: 55%; }
+  #pos-selakh { top: 60%; left: 86%; }
+  #pos-arch   { top: 74%; left: 76%; }
+  #pos-last   { top: 60%; left: 50%; }
+  #pos-noct   { top: 70%; left: 26%; }
+  #pos-void   { top: 22%; left: 10%; width: 16px; height: 16px; background: transparent; border: none; box-shadow: none; }
+
   @media (max-width: 560px) {
-    .map-legend, .map-scale, .map-compass-lab, .map-river, .map-pin .pin-sub { display: none; }
+    .lore-map { aspect-ratio: 16 / 9; }
+    .map-legend, .map-scale, .map-compass-lab, .map-river { display: none; }
     .map-zone { letter-spacing: .08em; font-size: 8px; }
     .map-sea { letter-spacing: .08em; font-size: 8px; }
-    .map-pin .pin-name { font-size: 8px; letter-spacing: .04em; }
-    .map-pin .pin-ico { width: 12px; height: 12px; }
     .map-title strong { font-size: 12px; letter-spacing: .12em; }
     .map-title span { display: none; }
+    .outpost { width: 7px; height: 7px; border-width: 1px; }
+    #pos-void { width: 11px; height: 11px; }
+    .outpost .tooltip { font-size: 11px; padding: 5px 8px; }
+    .outpost .tooltip strong { font-size: 12px; }
+    .outpost .tooltip .sub { font-size: 9px; }
   }
 </style>
 </head>
@@ -707,46 +685,7 @@
     <h2 id="h-map">Карта мира</h2>
     <div class="map-frame corners">
       <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-      <!--
-        Чтобы вставить готовую карту, используйте ОДИН из вариантов:
-        1) data-map-src: <div class="lore-map" id="lore-map" data-map-src="./img/lore/map.jpg">
-        2) <img>: вставьте внутрь блока <img class="map-img" src="./img/lore/map.jpg" alt="Карта Пепельных Земель" />
-        В обоих случаях сетка, роза ветров и плашка «В разработке» скроются автоматически.
-      -->
-      <div class="lore-map" id="lore-map" data-map-src="" tabindex="0" role="img" aria-label="Карта Пепельных Земель — в разработке">
-        <svg class="map-overlay" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <pattern id="hexgrid" width="34.64" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(1.1)">
-              <path class="grid" d="M17.32 0 L34.64 10 L34.64 30 L17.32 40 L0 30 L0 10 Z M17.32 40 L17.32 60" />
-            </pattern>
-          </defs>
-          <rect width="960" height="600" fill="url(#hexgrid)" />
-          <path class="coast" d="M120 140 C200 90 320 110 380 160 C440 210 520 180 600 150 C680 120 760 170 780 250 C800 330 740 380 700 420 C640 480 540 500 460 470 C380 440 300 480 220 450 C150 420 90 360 100 280 C108 220 80 170 120 140 Z" />
-          <path class="coast" d="M640 470 C680 450 730 470 740 500 C750 530 710 550 680 540 C650 530 620 500 640 470 Z" />
-          <path class="route" d="M210 300 C280 260 340 330 430 300 S580 240 650 300" />
-          <circle class="poi" cx="210" cy="300" r="5" />
-          <circle class="poi" cx="430" cy="300" r="5" />
-          <circle class="poi" cx="650" cy="300" r="5" />
-          <text class="label" x="250" y="220">ПУСТОШИ</text>
-          <text class="label" x="470" y="400">РУИНЫ</text>
-          <g>
-            <text class="tick" x="16" y="24">A</text><text class="tick" x="256" y="24">B</text><text class="tick" x="496" y="24">C</text><text class="tick" x="736" y="24">D</text>
-            <text class="tick" x="8" y="160">1</text><text class="tick" x="8" y="310">2</text><text class="tick" x="8" y="460">3</text>
-          </g>
-          <g class="compass">
-            <circle class="ring" cx="790" cy="110" r="58" stroke-width="1" />
-            <circle class="ring" cx="790" cy="110" r="46" stroke-width=".6" stroke-dasharray="2 3" />
-            <polygon class="pt" points="790,48 798,110 790,118 782,110" />
-            <polygon class="pt dim" points="790,172 798,110 790,102 782,110" />
-            <polygon class="pt dim" points="852,110 790,118 782,110 790,102" />
-            <polygon class="pt dim" points="728,110 790,102 798,110 790,118" />
-            <polygon class="pt dim" points="830,70 794,112 790,110 792,106" />
-            <polygon class="pt dim" points="750,150 786,108 790,110 788,114" />
-            <polygon class="pt dim" points="830,150 788,114 790,110 794,112" />
-            <polygon class="pt dim" points="750,70 792,106 790,110 786,108" />
-            <text x="790" y="40">С</text><text x="790" y="190">Ю</text><text x="866" y="114">В</text><text x="714" y="114">З</text>
-          </g>
-        </svg>
+      <div class="lore-map" id="lore-map" data-map-src="./img/map-bg.png" tabindex="0" role="img" aria-label="Карта Пепельных Земель">
         <div class="map-labels" aria-hidden="true">
           <div class="map-title"><strong>ПЕПЕЛЬНЫЕ ЗЕМЛИ</strong><span>Континент после Катастрофы</span></div>
 
@@ -766,7 +705,7 @@
           <span class="ml map-zone sand" style="left:25%;top:39%">Песчаные пустоши</span>
           <span class="ml map-zone scar" style="left:56%;top:28%">Шрамированные земли</span>
           <span class="ml map-zone forest" style="left:50%;top:73%">Полый лес</span>
-          <span class="ml map-zone swamp" style="left:68%;top:91%">Заросшие топи</span>
+          <span class="ml map-zone swamp" style="left:64%;top:88%">Заросшие топи</span>
 
           <span class="ml map-sea" style="left:77%;top:14%">Море Грёз</span>
           <span class="ml map-sea" style="left:9%;top:52%">Море Теней</span>
@@ -776,48 +715,6 @@
           <span class="ml map-river" style="left:30%;top:26%;transform:translate(-50%,-50%) rotate(-24deg)">Северная река</span>
           <span class="ml map-river" style="left:58%;top:65%;transform:translate(-50%,-50%) rotate(24deg)">Восточная река</span>
           <span class="ml map-river" style="left:34%;top:48%;transform:translate(-50%,-50%) rotate(-24deg)">Юго-западная река</span>
-
-          <span class="map-pin pin-void" style="left:12%;top:17%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 7 7"/><circle cx="12" cy="12" r="2.5"/></svg>
-            <span class="pin-name">Остров Забвения</span>
-            <span class="pin-sub">(Пустотная зона)</span>
-          </span>
-
-          <span class="map-pin" style="left:52%;top:26%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Сигилл</span>
-            <span class="pin-sub">Тюрьма Архая Льда</span>
-          </span>
-          <span class="map-pin" style="left:62%;top:44%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Синдерхолд</span>
-            <span class="pin-sub">Крепость в Шраме</span>
-          </span>
-          <span class="map-pin" style="left:60%;top:86%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Белдон</span>
-            <span class="pin-sub">Торговый оплот</span>
-          </span>
-          <span class="map-pin" style="left:77%;top:47%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Селахия</span>
-            <span class="pin-sub">Столица побережья</span>
-          </span>
-          <span class="map-pin" style="left:74%;top:66%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Арчфолл</span>
-            <span class="pin-sub">Арка-мост, водопад</span>
-          </span>
-          <span class="map-pin" style="left:55%;top:56%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Ластвейл</span>
-            <span class="pin-sub">Анклав Зверолюдей</span>
-          </span>
-          <span class="map-pin" style="left:25%;top:70%">
-            <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l3-2 3 2v11"/><path d="M10 21V7l3-2 3 2v14"/><path d="M16 21V11l2-1.5 2 1.5v10"/><path d="M2 21h20"/></svg>
-            <span class="pin-name">Ноктюрн</span>
-            <span class="pin-sub">В тени гор</span>
-          </span>
 
           <div class="map-scale">
             <div class="sc-bar"><i></i><i></i><i></i><i></i></div>
@@ -836,21 +733,39 @@
               <li><span class="lg-ico">❄️</span> Лёд</li>
               <li><span class="lg-ico">⚡</span> Шрам</li>
             </ul>
-            <div class="lg-head">Оплоты континента</div>
-            <p class="lg-line">1. Сигилл — север, в горах · 2. Синдерхолд — центр-восток · 3. Белдон — юг, у реки · 4. Селахия — восточное побережье · 5. Арчфолл — пролив, арка-мост · 6. Ластвейл — в Полом лесу · 7. Ноктюрн — юго-запад, у реки</p>
-            <div class="lg-head">Постапок-зоны</div>
-            <p class="lg-line">Ледяные пустоши · Песчаные пустоши (без реки) · Шрамированные земли · Полый лес · Заросшие топи · Пустотная зона (Остров Забвения)</p>
+            <div class="lg-head">Оплоты</div>
+            <p class="lg-line">1 Сигилл (север) · 2 Синдерхолд (Шрам) · 3 Белдон (юг) · 4 Селахия (восток) · 5 Арчфолл (пролив) · 6 Ластвейл (лес) · 7 Ноктюрн (юго-запад)</p>
+            <div class="lg-head">Зоны</div>
+            <p class="lg-line">Ледяные пустоши · Песчаные пустоши · Шрамированные земли · Полый лес · Заросшие топи · Пустотная зона</p>
           </div>
         </div>
-        <div class="map-cross" id="map-cross"></div>
-        <div class="map-plaque">
-          <div class="map-plaque-title">Карта Пепельных Земель</div>
-          <div class="map-plaque-status">В разработке</div>
+        <div class="outpost" id="pos-sigill" tabindex="0">
+          <div class="tooltip"><strong>Сигилл</strong><span class="sub">Тюрьма Архая Льда</span></div>
         </div>
-        <div class="map-readout" id="map-readout">B · 2</div>
+        <div class="outpost" id="pos-cinder" tabindex="0">
+          <div class="tooltip"><strong>Синдерхолд</strong><span class="sub">Крепость в Шраме</span></div>
+        </div>
+        <div class="outpost" id="pos-beldon" tabindex="0">
+          <div class="tooltip"><strong>Белдон</strong><span class="sub">Торговый оплот</span></div>
+        </div>
+        <div class="outpost" id="pos-selakh" tabindex="0">
+          <div class="tooltip"><strong>Селахия</strong><span class="sub">Столица побережья</span></div>
+        </div>
+        <div class="outpost" id="pos-arch" tabindex="0">
+          <div class="tooltip"><strong>Арчфолл</strong><span class="sub">Арка-мост, водопад</span></div>
+        </div>
+        <div class="outpost" id="pos-last" tabindex="0">
+          <div class="tooltip"><strong>Ластвейл</strong><span class="sub">Анклав Зверолюдей</span></div>
+        </div>
+        <div class="outpost" id="pos-noct" tabindex="0">
+          <div class="tooltip"><strong>Ноктюрн</strong><span class="sub">В тени гор</span></div>
+        </div>
+        <div class="outpost" id="pos-void" tabindex="0">
+          <div class="tooltip"><strong>???</strong><span class="sub">Пустотная зона · Остров Забвения</span></div>
+        </div>
       </div>
     </div>
-    <p class="map-caption">Контуры, маршрут и метки на схеме — условные.</p>
+    <p class="map-caption">Наведите на золотую точку — оплот раскроется. Контуры и подписи — условные.</p>
   </section>
 
   <!-- ===== ПОДРАЗДЕЛЫ ===== -->
@@ -933,20 +848,6 @@
       map.classList.add("has-map");
       map.setAttribute("aria-label", "Карта Пепельных Земель");
     }
-
-    // Карта: координаты под курсором
-    const cross = document.getElementById("map-cross");
-    const readout = document.getElementById("map-readout");
-    const COLS = "ABCDEFGH", NCOLS = 8, NROWS = 5;
-    map.addEventListener("mousemove", e => {
-      const r = map.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      cross.style.setProperty("--x", (x * 100) + "%");
-      cross.style.setProperty("--y", (y * 100) + "%");
-      const col = COLS[Math.min(NCOLS - 1, Math.floor(x * NCOLS))];
-      const row = Math.min(NROWS, Math.floor(y * NROWS) + 1);
-      readout.textContent = `${col} · ${row}`;
-    });
 
     // Искры в интро
     const embers = document.getElementById("embers");
