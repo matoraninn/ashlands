@@ -200,6 +200,7 @@
     transition: all 0.3s ease;
     box-shadow: 0 0 6px rgba(201, 168, 76, 0.6);
     transform: translate(-50%, -50%);
+    z-index: 2;
   }
   .outpost:hover {
     transform: translate(-50%, -50%) scale(1.8);
@@ -211,15 +212,15 @@
     visibility: hidden;
     opacity: 0;
     position: absolute;
-    bottom: 160%;
+    bottom: 140%;
     left: 50%;
     transform: translateX(-50%);
     background: rgba(10, 10, 10, 0.96);
     color: #d0d0d0;
-    padding: 8px 14px;
-    border: 1px solid #c9a84c;
-    border-radius: 3px;
-    font-size: 0.9rem;
+    padding: 4px 10px;
+    border: 1px solid #555;
+    border-radius: 2px;
+    font-size: 0.8rem;
     white-space: nowrap;
     pointer-events: none;
     transition: opacity 0.25s ease;
@@ -229,14 +230,55 @@
   }
   .outpost .tooltip strong {
     display: block;
+    font-weight: normal;
     color: #c9a84c;
-    font-size: 1rem;
+    font-size: 0.9rem;
     margin-bottom: 2px;
   }
+  .outpost .tooltip a { color: #c9a84c; text-decoration: none; }
+  .outpost .tooltip a:hover { color: #fff; }
   .outpost:hover .tooltip {
     visibility: visible;
     opacity: 1;
   }
+
+  .map-regions {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .region {
+    pointer-events: fill;
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 1.5;
+    transition: fill .25s, stroke .25s;
+    cursor: pointer;
+  }
+  .region:hover {
+    fill: rgba(201,168,76,0.14);
+    stroke: rgba(201,168,76,0.7);
+  }
+  .region-tip {
+    position: fixed;
+    display: none;
+    padding: 4px 10px;
+    background: rgba(10, 10, 10, 0.96);
+    color: #d0d0d0;
+    border: 1px solid #555;
+    border-radius: 2px;
+    font-family: 'Georgia', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    pointer-events: auto;
+    z-index: 50;
+  }
+  .region-tip a { color: #c9a84c; text-decoration: none; margin-left: 8px; font-size: 0.75rem; }
+  .region-tip a:hover { color: #fff; }
 
   /* Позиции точек — подгони вручную под свою подложку */
   #pos-sigill { top: 20%; left: 48%; }
@@ -600,26 +642,37 @@
     <div class="map-container">
       <img src="./img/map-bg.png" alt="Карта Пепельных Земель" class="map-bg">
 
+      <svg class="map-regions" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true">
+        <!-- ЗАГЛУШКИ РЕГИОНОВ. Координаты points пользователь впишет сам после обводки в редакторе. -->
+        <polygon class="region" id="zone-ice"     data-name="Ледяной край"     data-link="./lore-locations.html#ice"     points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-sand"    data-name="Песчаные пустоши" data-link="./lore-locations.html#sand"    points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-scar"    data-name="Шрамированные земли" data-link="./lore-locations.html#scar" points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-forest"  data-name="Полый лес"        data-link="./lore-locations.html#forest"  points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-marsh"   data-name="Заросшие топи"    data-link="./lore-locations.html#marsh"   points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-void"    data-name="???"              data-link=""                          points="0,0 0,0 0,0"/>
+        <polygon class="region" id="zone-arch"    data-name="Архипелаг Селахии" data-link="./lore-locations.html#archipelago" points="0,0 0,0 0,0"/>
+      </svg>
+
       <div class="outpost" id="pos-sigill">
-        <div class="tooltip"><strong>Сигилл</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#sigill">Сигилл</a></div>
       </div>
       <div class="outpost" id="pos-cinder">
-        <div class="tooltip"><strong>Синдерхолд</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#cinder">Синдерхолд</a></div>
       </div>
       <div class="outpost" id="pos-beldon">
-        <div class="tooltip"><strong>Белдон</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#beldon">Белдон</a></div>
       </div>
       <div class="outpost" id="pos-selakh">
-        <div class="tooltip"><strong>Селахия</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#selakh">Селахия</a></div>
       </div>
       <div class="outpost" id="pos-arch">
-        <div class="tooltip"><strong>Арчфолл</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#arch">Арчфолл</a></div>
       </div>
       <div class="outpost" id="pos-last">
-        <div class="tooltip"><strong>Ластвейл</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#last">Ластвейл</a></div>
       </div>
       <div class="outpost" id="pos-noct">
-        <div class="tooltip"><strong>Ноктюрн</strong></div>
+        <div class="tooltip"><a href="./lore-locations.html#noct">Ноктюрн</a></div>
       </div>
       <div class="outpost" id="pos-void">
         <div class="tooltip"><strong>???</strong></div>
@@ -708,6 +761,30 @@
         return `<i class="${i % 3 === 0 ? "ash" : ""}" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--dx:${dx}px"></i>`;
       }).join("");
     }
+
+    // Карта: тултип регионов
+    const tip = document.createElement("div");
+    tip.className = "region-tip";
+    document.body.appendChild(tip);
+    document.querySelectorAll(".map-regions .region").forEach(zone => {
+      zone.addEventListener("mouseenter", () => {
+        const name = zone.dataset.name || "";
+        const link = zone.dataset.link || "";
+        tip.textContent = name;
+        if (link) {
+          const a = document.createElement("a");
+          a.href = link;
+          a.textContent = "Открыть";
+          tip.appendChild(a);
+        }
+        tip.style.display = "block";
+      });
+      zone.addEventListener("mousemove", e => {
+        tip.style.left = (e.clientX + 14) + "px";
+        tip.style.top = (e.clientY + 14) + "px";
+      });
+      zone.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    });
   })();
 </script>
 </body>
