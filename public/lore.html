@@ -290,13 +290,13 @@
   .region-tip a:hover { color: #fff; }
 
   /* Позиции точек — подгони вручную под свою подложку */
-  #pos-sigill { top: 20%; left: 48%; }
-  #pos-cinder { top: 36%; left: 66%; }
-  #pos-beldon { top: 84%; left: 55%; }
-  #pos-selakh { top: 60%; left: 86%; }
-  #pos-arch   { top: 74%; left: 76%; }
-  #pos-last   { top: 60%; left: 50%; }
-  #pos-noct   { top: 70%; left: 26%; }
+  #pos-sigill { top: 19%; left: 42%; }
+  #pos-cinder { top: 38%; left: 62%; }
+  #pos-beldon { top: 81%; left: 65%; }
+  #pos-selakh { top: 59%; left: 74%; }
+  #pos-arch   { top: 65%; left: 65%; }
+  #pos-last   { top: 66%; left: 57%; }
+  #pos-noct   { top: 65%; left: 33%; }
 
   /* КАРТОЧКИ ПОДРАЗДЕЛОВ */
   .lore-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
@@ -792,7 +792,6 @@
 
     // Карта: клик по точке-оплоту
     document.querySelectorAll('.outpost[data-href]').forEach(el => {
-      el.style.cursor = 'pointer';
       el.addEventListener('click', (e) => {
         // не срабатывать, если клик был по ссылке внутри тултипа
         if (e.target.tagName === 'A') return;
