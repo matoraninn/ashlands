@@ -287,9 +287,13 @@
     pointer-events: auto;
     cursor: pointer;
     z-index: 1;
+    transition: background .2s, border-color .2s, color .2s;
   }
-  .region-tip a { color: #c9a84c; text-decoration: none; margin-left: 8px; font-size: 0.75rem; }
-  .region-tip a:hover { color: #fff; }
+  .region-tip:hover {
+    background: rgba(24, 22, 16, 0.98);
+    border-color: #c9a84c;
+    color: #fff;
+  }
 
   /* Позиции точек — подгони вручную под свою подложку */
   #pos-sigill { top: 19%; left: 42%; }
@@ -786,12 +790,6 @@
         const link = zone.dataset.link || "";
         tipLink = link;
         tip.textContent = name;
-        if (link) {
-          const a = document.createElement("a");
-          a.href = link;
-          a.textContent = "Открыть";
-          tip.appendChild(a);
-        }
         tip.style.display = "block";
       });
       zone.addEventListener("mousemove", e => {
