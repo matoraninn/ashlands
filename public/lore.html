@@ -268,8 +268,9 @@
     cursor: pointer;
   }
   .region:hover {
-    fill: rgba(201,168,76,0.14);
-    stroke: rgba(201,168,76,0.7);
+    fill: rgba(255,215,0,0.3);
+    stroke: #ffd700;
+    stroke-width: 2px;
   }
   .region-tip {
     position: fixed;
@@ -284,7 +285,8 @@
     letter-spacing: 0.5px;
     white-space: nowrap;
     pointer-events: auto;
-    z-index: 50;
+    cursor: pointer;
+    z-index: 1;
   }
   .region-tip a { color: #c9a84c; text-decoration: none; margin-left: 8px; font-size: 0.75rem; }
   .region-tip a:hover { color: #fff; }
@@ -770,10 +772,19 @@
     const tip = document.createElement("div");
     tip.className = "region-tip";
     document.body.appendChild(tip);
+    let tipLink = "";
+    let hideTimer = null;
+    const hideTip = () => { tip.style.display = "none"; };
+    const cancelHide = () => { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } };
+    tip.addEventListener("mouseenter", cancelHide);
+    tip.addEventListener("mouseleave", () => { hideTimer = setTimeout(hideTip, 120); });
+    tip.addEventListener("click", () => { if (tipLink) location.href = tipLink; });
     document.querySelectorAll(".map-regions .region").forEach(zone => {
       zone.addEventListener("mouseenter", () => {
+        cancelHide();
         const name = zone.dataset.name || "";
         const link = zone.dataset.link || "";
+        tipLink = link;
         tip.textContent = name;
         if (link) {
           const a = document.createElement("a");
@@ -787,7 +798,7 @@
         tip.style.left = (e.clientX + 14) + "px";
         tip.style.top = (e.clientY + 14) + "px";
       });
-      zone.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+      zone.addEventListener("mouseleave", () => { hideTimer = setTimeout(hideTip, 120); });
     });
 
     // Карта: клик по точке-оплоту
