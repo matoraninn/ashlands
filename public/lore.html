@@ -208,6 +208,15 @@
     box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
     z-index: 10;
   }
+  .outpost::after {
+    content: "";
+    position: absolute;
+    left: -6px; right: -6px;
+    top: -12px;
+    height: 16px;
+    background: transparent;
+    pointer-events: auto;
+  }
   .outpost .tooltip {
     visibility: hidden;
     opacity: 0;
@@ -222,7 +231,7 @@
     border-radius: 2px;
     font-size: 0.8rem;
     white-space: nowrap;
-    pointer-events: none;
+    pointer-events: auto;
     transition: opacity 0.25s ease;
     text-align: center;
     font-family: 'Georgia', serif;
@@ -653,25 +662,25 @@
         <polygon class="region" id="zone-arch"    data-name="Архипелаг Селахии" data-link="./lore-locations.html#archipelago" points="0,0 0,0 0,0"/>
       </svg>
 
-      <div class="outpost" id="pos-sigill">
+      <div class="outpost" id="pos-sigill" data-href="./lore-locations.html#sigill">
         <div class="tooltip"><a href="./lore-locations.html#sigill">Сигилл</a></div>
       </div>
-      <div class="outpost" id="pos-cinder">
+      <div class="outpost" id="pos-cinder" data-href="./lore-locations.html#cinder">
         <div class="tooltip"><a href="./lore-locations.html#cinder">Синдерхолд</a></div>
       </div>
-      <div class="outpost" id="pos-beldon">
+      <div class="outpost" id="pos-beldon" data-href="./lore-locations.html#beldon">
         <div class="tooltip"><a href="./lore-locations.html#beldon">Белдон</a></div>
       </div>
-      <div class="outpost" id="pos-selakh">
+      <div class="outpost" id="pos-selakh" data-href="./lore-locations.html#selakh">
         <div class="tooltip"><a href="./lore-locations.html#selakh">Селахия</a></div>
       </div>
-      <div class="outpost" id="pos-arch">
+      <div class="outpost" id="pos-arch" data-href="./lore-locations.html#arch">
         <div class="tooltip"><a href="./lore-locations.html#arch">Арчфолл</a></div>
       </div>
-      <div class="outpost" id="pos-last">
+      <div class="outpost" id="pos-last" data-href="./lore-locations.html#last">
         <div class="tooltip"><a href="./lore-locations.html#last">Ластвейл</a></div>
       </div>
-      <div class="outpost" id="pos-noct">
+      <div class="outpost" id="pos-noct" data-href="./lore-locations.html#noct">
         <div class="tooltip"><a href="./lore-locations.html#noct">Ноктюрн</a></div>
       </div>
       <div class="outpost" id="pos-void">
@@ -784,6 +793,16 @@
         tip.style.top = (e.clientY + 14) + "px";
       });
       zone.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    });
+
+    // Карта: клик по точке-оплоту
+    document.querySelectorAll('.outpost[data-href]').forEach(el => {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', (e) => {
+        // не срабатывать, если клик был по ссылке внутри тултипа
+        if (e.target.tagName === 'A') return;
+        location.href = el.dataset.href;
+      });
     });
   })();
 </script>
